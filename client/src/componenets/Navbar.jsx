@@ -21,20 +21,25 @@ const Navbar = () => {
           onMouseOver={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >
-          <div className='h-10 w-full text-sm lg:flex items-center justify-center bg-orange-50'>
-            <p>Free Shipping over 500gh and 15 Day returns</p>
+          <div className='h-10 w-full text-[11px] font-bold mx-5'>
+            <p className={`pt-1.5 font-inter text-center lg:text-left ${hovered ? 'text-black' : 'text-white'}`}>Free Shipping over ₵500 and 15 Day returns</p>
           </div>
-          <nav className='flex items-center justify-between mx-4'>
+          <nav className='flex items-center justify-between mx-5 pt-2'>
             <div>
               <Image className='w-30 cursor-pointer' imgSrc={`${hovered ? logoBlack : logoWhite}`}/>
             </div>
             <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
-              <IoIosSearch className={`font-bold text-xl ${hovered ? 'text-black' : 'text-white'}`}/>
-              <IoBagOutline className={`relative font-bold text-xl ${hovered ? 'text-black' : 'text-white'}`}/>
-              {/* <div>
-              </div> */}
+              <IoIosSearch className={`font-bold font-inter text-xl ${hovered ? 'text-black' : 'text-white'}`}/>
+              <div className='relative'>
+                <IoBagOutline className={`font-inter font-bold text-xl ${hovered ? 'text-black' : 'text-white'}`}/>
+                <span className='absolute right-0 bottom-0 text-[10px] text-black font-inter font-semibold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-100 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>0</span>
+              </div>
             </div>
           </nav>
+        </div>
+
+        <div>
+
         </div>
       </div>
     </>
