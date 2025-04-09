@@ -52,6 +52,41 @@ export const products = [
         colors: ["Red", "Green"],
         img: [woman3,woman2],
     },
+    {
+        id: 6,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 7,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 8,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 9,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 10,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
 
 ]
 
