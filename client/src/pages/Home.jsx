@@ -1,8 +1,19 @@
 import React from 'react'
+import ShopGenders from '../componenets/designLayouts/ShopGenders';
+import Week from '../componenets/Week';
+import Carousel from 'react-multi-carousel';
+import 'react-multi-carousel/lib/styles.css';
+
 
 const Home = () => {
   return (
-    <div>Home</div>
+    <>
+      <ShopGenders />
+      <div className='flex gap-1'>
+        <Week />
+      </div>
+    
+    </>
   )
 }
 
