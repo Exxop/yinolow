@@ -1,71 +1,80 @@
-
-import React, { useState } from 'react'
-// import Image from './designLayouts/Image';
-// import { FaPlus } from "react-icons/fa6";
-
+import React, { useState } from 'react';
 import { products } from '../assets';
 import NewProductCard from './ProductCard';
-import Carousel from 'react-multi-carousel';
+import { Swiper, SwiperSlide } from 'swiper/react'; // Make sure to import SwiperSlide correctly
+
+// import required modules
+import { FreeMode, Parallax } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/scrollbar';
 
 
 const WeekTrend = () => {
 
-    const responsivess = {
-        xxl: {
-            // the naming can be any, depends on you.
-            breakpoint: { max: 1496},
-            items: 5,
-          },
-        xl: {
-          // the naming can be any, depends on you.
-          breakpoint: { max: 1240},
-          items: 5,
-        },
-        lg: {
-          breakpoint: { max: 984 },
-          items: 4,
-        },
-        md: {
-          breakpoint: { max: 728 },
-          items: 2,
-        },
-        sm: {
-            breakpoint: { max: 600 },
-            items: 2,
-          },
-        
-        mobile: {
-          breakpoint: { max: 464, min: 0 },
-          items: 1,
-        },
-    };
+    return (
+        <div className='w-full flex'>
+            <Swiper
+                // spaceBetween={80}
+                // slidesPerView={3}
+                draggable={true}
+                freeMode={true}
+                parallax={true}
+      
+                modules={[FreeMode, Parallax]}
+                className="mySwiper"
+                breakpoints={{
+                  3000: {
+                    slidesPerView: 5,
+                    spaceBetween: 20,
+                  },
+                  1496: {
+                    slidesPerView: 4,
+                    spaceBetween: 20,
+                  },
+                  
 
-    const responsive = {
-        desktop: {
-          breakpoint: { max: 3000, min: 1024 },
-          items: 6,
-        },
-        tablet: {
-          breakpoint: { max: 1024, min: 464 },
-          items: 5,
-        },
-        mobile: {
-          breakpoint: { max: 464, min: 0 },
-          items: 3,
-        }
-    };
-    
-    
-        return (
-            <div className='w-63 border-gray-800 mx-5 m-5 relative'>
-                <Carousel responsive={responsive}>
-                    {products?.map((product, index) => (
+                  1240: {
+                    slidesPerView: 5,
+                    spaceBetween: 18,
+                  },
+                  984: {
+                    slidesPerView: 4,
+                    spaceBetween: 140,
+                  },
+
+
+                  728: {
+                    slidesPerView: 4,
+                    spaceBetween: 230,
+                  },
+
+
+
+                  600: {
+                    slidesPerView: 3,
+                    spaceBetween: 80,
+                  },
+                  0: {
+                    slidesPerView: 2,
+                    spaceBetween: 65,
+                  },
+                }}
+                onSwiper={(swiper) => console.log(swiper)}
+                grabCursor={true} // Disable grab cursor
+                simulateTouch={false} // Disable touch and drag behavior
+                touchMoveStopPropagation={false} // Prevents touch move from affecting other elements
+                touchStartPreventDefault={false} // Prevent default touch events
+            >
+                {products?.map((product, index) => (
+                    <SwiperSlide key={index}>
                         <NewProductCard product={product} index={index} />
-                    ))}
-                </Carousel>
-            </div>
-        )
-    
-}
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+        </div>
+    );
+};
 
 export default WeekTrend;
