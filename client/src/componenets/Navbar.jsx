@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
 import ImageBox from './designLayouts/ImageBox';
-import CustomButton from './designLayouts/customButton'
+import CustomButton from './designLayouts/CustomButton'
 import { logoBlack, logoWhite, FirstBanner} from '../assets';
 import { IoBagOutline } from "react-icons/io5";
 import { IoIosSearch } from "react-icons/io";
@@ -35,10 +35,10 @@ const Navbar = () => {
 
   return (
     <>
-      <div className='w-full h-130 bg-white top-0 z-50 border-b-[1px] border-gray-200 mb-5'>
+      <div className='w-full h-148 sm:h-130 bg-white top-0 z-50 border-b-[9px] border-gray-200'>
         {/* Home Banne  */}
-        <div className='banner-container absolute h-130 inset-0 w-full bg-center z-0'>
-          <ImageBox className='bg-center object-cover h-131 sm:scale-100 md:scale-158 md:object-bottom lg:scale-100' imgSrc={FirstBanner} />
+        <div className='banner-container absolute h-full inset-0 w-full bg-center z-0'>
+          <ImageBox className='bg-center object-cover h-148 sm:h-130 sm:scale-100 lg:scale-100' imgSrc={FirstBanner} />
         </div>
 
         {/* APP lOGO  */}
