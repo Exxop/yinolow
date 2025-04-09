@@ -81,3 +81,11 @@ body::-webkit-scrollbar {
 :root {
     --font-size: 16px;
 }
+
+/* Tailwind-style */
+.no-drag {
+    /* user-select: none; Disables text selection */
+    /* user-select: none; Prevents text selection on drag */
+    /* -webkit-user-drag: none; Prevents default drag behavior in some WebKit browsers */
+    /* pointer-events: none; /* Can interfere with clicks, use cautiously */ 
+}
