@@ -15,7 +15,7 @@ const NewProductCard = ({ product, index }) => {
     };
 
   return (
-    <div key={index} className='w-[190px] md:w-[251px] sm:w-[224px] mx-3 mb-5'>
+    <div key={index} className='w-[190px] md:w-[251px] sm:w-[224px] px-5 mb-5'>
 
         <div className='mb-1 relative w-full'
           onMouseEnter={() => setIsHovering(true)}
