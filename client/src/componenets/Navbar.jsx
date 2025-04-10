@@ -51,7 +51,7 @@ const Navbar = () => {
           </div> */}
 
           {/* NAVAGIATION PANEL */}
-          <nav className={`fixed top-0 py-5 flex items-center justify-between pl-5 pr-5 z-10 w-full ${(scrolled || hovered) ? 'bg-white' : 'bg-transparent'}`}>
+          <nav className={`fixed top-0 py-5 flex items-center justify-between px-5 z-1000 w-full ${(scrolled || hovered) ? 'bg-white' : 'bg-transparent'}`}>
             {/* APP LOGO  */}
             <div className='flex items-center justify-center gap-5'>
               <Link>
@@ -77,7 +77,7 @@ const Navbar = () => {
           </nav>
         </div>
 
-        <div className='absolute flex flex-col gap-1 mx-7 inset-0 h-80 bottom-0 left-0 mt-20 z-10 translate-y-[97%] lg:translate-y-[10%] sm:items-center lg:items-start lg:justify-center lg:text-center'>
+        <div className='absolute flex flex-col gap-1 px-5 inset-0 h-80 bottom-0 left-0 mt-20 z-10 translate-y-[97%] lg:translate-y-[10%] sm:items-center lg:items-start lg:justify-center lg:text-center'>
           <h3 className='max-w-full text-white text-[20px] sm:text-[27px] md:text-[30px] font-semibold font-w-500 line-clamp-3 leading-[100%] font-sync uppercase text-center'>
             <p>Grace in Motion</p>
           </h3>
