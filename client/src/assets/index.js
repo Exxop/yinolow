@@ -4,6 +4,7 @@ import logoWhite from "./images/logo/YEENOLOW_white_logo.svg";
 import woman1 from "./images/dress/Everyday_Core_Legging_Carmine_5_800x.jpg";
 import woman2 from "./images/dress/OliviaSculptBraCarmine6_800x.jpg";
 import woman3 from "./images/dress/ELMTSJacketWhddite1_2000x.webp";
+import womenCategory from  "./images/dress/W_Bras.webp";
 // import {} from "./images/dress/OliviaSculptBraCarmine6_800x.jpg"
 
 
@@ -88,6 +89,33 @@ export const products = [
         img: [woman3,woman2],
     },
 
+];
+
+export const category = [
+    {
+        id: 1,
+        img: womenCategory,
+    },
+    {
+        id: 2,
+        img: womenCategory,
+    },
+    {
+        id: 3,
+        img: womenCategory,
+    },
+    {
+        id: 4,
+        img: womenCategory,
+    },
+    {
+        id: 5,
+        img: womenCategory,
+    },
+    {
+        id: 6,
+        img: womenCategory,
+    },
 ]
 
 
