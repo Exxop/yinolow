@@ -5,8 +5,8 @@ import woman1 from "./images/dress/Everyday_Core_Legging_Carmine_5_800x.jpg";
 import woman2 from "./images/dress/OliviaSculptBraCarmine6_800x.jpg";
 import woman3 from "./images/dress/ELMTSJacketWhddite1_2000x.webp";
 import womenCategory from  "./images/dress/W_Bras.webp";
-// import {} from "./images/dress/OliviaSculptBraCarmine6_800x.jpg"
-
+import middleBanner0 from "./images/banner/MiddleBanner0.webp"
+import middleBanner1 from "./images/banner/middleBanner1.webp"
 
 export {
     logoBlack,
@@ -15,6 +15,8 @@ export {
     woman1,
     woman2,
     woman3,
+    middleBanner0,
+    middleBanner1
 };
 
 export const products = [
@@ -91,31 +93,108 @@ export const products = [
 
 ];
 
-export const category = [
+export const collectionsWomen = [
     {
         id: 1,
-        img: womenCategory,
+        name: "Basic Long Sleeve",
+        price: 60,
+        collections: "BRAS",
+        img: [womenCategory,womenCategory],
     },
     {
         id: 2,
-        img: womenCategory,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        collections: "LEGGINGS",
+        img: [womenCategory,womenCategory],
     },
     {
         id: 3,
-        img: womenCategory,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        collections: "SHORTS",
+        img: [womenCategory,womenCategory],
     },
     {
         id: 4,
-        img: womenCategory,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        collections: "PANTS",
+        img: [womenCategory,womenCategory],
     },
     {
         id: 5,
-        img: womenCategory,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        collections: "JACKETS",
+        img: [womenCategory,womenCategory],
     },
     {
         id: 6,
-        img: womenCategory,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        collections: "SHIRTS",
+        img: [womenCategory,womenCategory],
     },
-]
+] 
+
+
+export const collectionsMen = [
+    {
+        id: 1,
+        name: "Basic Long Sleeve",
+        price: 60,
+        collections: "TANKS",
+        img: [womenCategory,womenCategory],
+    },
+    {
+        id: 2,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        collections: "HOODIES",
+        img: [womenCategory,womenCategory],
+    },
+    {
+        id: 3,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        collections: "SHORTS",
+        img: [womenCategory,womenCategory],
+    },
+    {
+        id: 4,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        collections: "PANTS",
+        img: [womenCategory,womenCategory],
+    },
+    {
+        id: 5,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        collections: "WORKOUT",
+        img: [womenCategory,womenCategory],
+    },
+    {
+        id: 6,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        collections: "SHIRTS",
+        img: [womenCategory,womenCategory],
+    },
+] 
+
+
+
 
 
