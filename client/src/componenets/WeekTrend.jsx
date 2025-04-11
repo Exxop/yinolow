@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { products } from '../assets';
 import NewProductCard from './ProductCard';
-import { Swiper, SwiperSlide } from 'swiper/react'; // Make sure to import SwiperSlide correctly
+import { Swiper, SwiperSlide } from 'swiper/react'; 
 
 // import required modules
 import { FreeMode, Parallax } from 'swiper/modules';
