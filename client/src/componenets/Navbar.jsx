@@ -35,7 +35,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className='w-full h-148 sm:h-130 bg-white top-0 z-50 border-b-[9px] border-gray-200'>
+      <div className='w-full h-148 mb-5 sm:h-130 bg-white top-0 z-50 border-b-[9px] border-gray-200'>
         {/* Home Banne  */}
         <div className='banner-container absolute h-full inset-0 w-full bg-center z-0'>
           <ImageBox className='bg-center object-cover h-148 sm:h-130 sm:scale-100 lg:scale-100' imgSrc={FirstBanner} />
@@ -85,9 +85,8 @@ const Navbar = () => {
             <p className='leading-tight sm:leading-7 font-inter'>Sculpt your strength with every stretch, pose, and movement</p>
           </div>
           <CustomButton
-            width="30"
-            height="11"
             text="Shop Women"
+            padding='px-9'
            />
         </div>
       </div>
