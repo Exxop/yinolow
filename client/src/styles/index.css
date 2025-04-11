@@ -71,6 +71,10 @@ body::-webkit-scrollbar {
     display: none;
 }
 
+.mini-products {
+    grid-auto-flow: column;
+}
+
 /* For Chrome, Edge, and Safari */
 ::-webkit-scrollbar {
     width: 0 !important;
