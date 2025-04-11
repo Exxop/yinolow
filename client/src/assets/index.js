@@ -7,7 +7,9 @@ import woman3 from "./images/dress/ELMTSJacketWhddite1_2000x.webp";
 import womenCategory from  "./images/dress/W_Bras.webp";
 import middleBanner0 from "./images/banner/MiddleBanner0.webp"
 import middleBanner1 from "./images/banner/middleBanner1.webp"
+import collectionMenImage from "./images/dress/collectionsMen.webp"
 
+// /home/alaskaboi/git-projects/yenolow/client/src/assets/images/dress/collectionsMen.webp
 export {
     logoBlack,
     logoWhite,
@@ -90,6 +92,148 @@ export const products = [
         colors: ["Red", "Green"],
         img: [woman3,woman2],
     },
+    {
+        id: 11,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 12,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 13,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 14,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 15,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 16,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 17,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 18,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 19,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 20,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 21,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 22,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 23,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 24,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 25,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 26,
+        name: "Basic Long Sleeve",
+        price: 60,
+        colors: ["Red"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 27,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 28,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 29,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+    {
+        id: 30,
+        name: "Longe Shorts",
+        price: 200,
+        colors: ["Red", "Green"],
+        img: [woman3,woman2],
+    },
+
+
 
 ];
 
@@ -150,7 +294,7 @@ export const collectionsMen = [
         name: "Basic Long Sleeve",
         price: 60,
         collections: "TANKS",
-        img: [womenCategory,womenCategory],
+        img: [collectionMenImage,collectionMenImage],
     },
     {
         id: 2,
@@ -158,7 +302,7 @@ export const collectionsMen = [
         price: 200,
         colors: ["Red", "Green"],
         collections: "HOODIES",
-        img: [womenCategory,womenCategory],
+        img: [collectionMenImage,collectionMenImage],
     },
     {
         id: 3,
@@ -166,7 +310,7 @@ export const collectionsMen = [
         price: 60,
         colors: ["Red"],
         collections: "SHORTS",
-        img: [womenCategory,womenCategory],
+        img: [collectionMenImage,collectionMenImage],
     },
     {
         id: 4,
@@ -174,7 +318,7 @@ export const collectionsMen = [
         price: 200,
         colors: ["Red", "Green"],
         collections: "PANTS",
-        img: [womenCategory,womenCategory],
+        img: [collectionMenImage,collectionMenImage],
     },
     {
         id: 5,
@@ -182,7 +326,7 @@ export const collectionsMen = [
         price: 60,
         colors: ["Red"],
         collections: "WORKOUT",
-        img: [womenCategory,womenCategory],
+        img: [collectionMenImage,collectionMenImage],
     },
     {
         id: 6,
@@ -190,7 +334,7 @@ export const collectionsMen = [
         price: 200,
         colors: ["Red", "Green"],
         collections: "SHIRTS",
-        img: [womenCategory,womenCategory],
+        img: [collectionMenImage,collectionMenImage],
     },
 ] 
 
