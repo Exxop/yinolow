@@ -19,6 +19,7 @@
     --color-black: #0D0D0D;
     --color-white: #FFFFFF;
 
+    --breakpoint-m: 300px;
     --breakpoint-sm: 600px;
     --breakpoint-md: 728px;
     --breakpoint-lg: 984px;
@@ -81,15 +82,17 @@ body::-webkit-scrollbar {
     height: 0 !important;
     background: transparent;
 }
+.scrollbar-hide::-webkit-scrollbar {
+    display: none; 
+}
+
+/* Hide scrollbar for WebKit-based browsers and Firefox */
+.scrollbar-hide {
+    -ms-overflow-style: none; /* IE/Edge */
+    scrollbar-width: none; /* Firefox */
+}
+  
 
 :root {
     --font-size: 16px;
-}
-
-/* Tailwind-style */
-.no-drag {
-    /* user-select: none; Disables text selection */
-    /* user-select: none; Prevents text selection on drag */
-    /* -webkit-user-drag: none; Prevents default drag behavior in some WebKit browsers */
-    /* pointer-events: none; /* Can interfere with clicks, use cautiously */ 
 }
