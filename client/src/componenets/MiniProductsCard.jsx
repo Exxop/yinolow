@@ -13,20 +13,22 @@ const MiniProductsCard = ({ product, index }) => {
   
   return (
 
-    // <div key={index} className='w-[150px] h-[185px]'>
-        <div className='relative w-[150px] h-[190px]'
+    <div key={index} 
+    className='w-[125px] h-[185px] m:w-[101px] m:h-[130px] sm:w-[133px] sm:h-[160px] md:h-[163px]
+        lg:w-[152px] lg:h-[187px]'
+    >
+        <div className='relative'
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
         >
             <ImageBox
             imgSrc={isHovering && product.img.length > 1 ? product?.img[1] : product.img[0]}
-            className='image-box h-full w-full object-fit relative object-cover border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag'
-            // draggable="true"  // Makes the image draggable
+            className='image-box h-full w-full object-fit relative object-cover border-1 border-gray-300 rounded-[10px] m:rounded-[8px] cursor-pointer no-drag'
             onDragStart={handleDragStart} 
             />
             <p className='absolute bottom-3 right-2.5 text-[12px] opacity-60 cursor-pointer'><FaPlus /></p>
         </div>
-    // </div>
+    </div>
    
   )
 }
