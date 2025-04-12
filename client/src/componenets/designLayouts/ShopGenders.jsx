@@ -1,21 +1,47 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from "react-router-dom";
 
 
 const ShopGenders = ({ text }) => {
+    const [active , setActive] = useState('women');
+
   return (
-    <div className='flex justify-between sm:items-center px-5 mb-5 sm:bg-red-600 md:bg-amber-300  lg:bg-blue-500'>
+    <div className='flex justify-between sm:items-center px-5 mb-5 m:bg-rose-400 sm:bg-blue-300 md:bg-yellow-300 lg:bg-gray-200 xl:bg-red-800'>
         <div>
             <p className='text-[13px] sm:text-[15px] text-black font-bold font-inter'>Shop</p>
-            <div className='font-sync capitalize font-semibold text-[17px] sm:text-[20px] text-black leading-6 sm:leading-8'>
+            <div className='font-sync capitalize font-semibold text-[18px] sm:text-[18px] md:text-[20px] text-black leading-6 sm:leading-8'>
                 <p>{text}</p>
             </div>
-            <div className='flex justify-center w-35 sm:w-40 h-8 py-1 text-[11px] sm:text-[12px] text-center text-black font-inter font-bold border border-gray-300 rounded-full'>
-                {/* <button className='py-1 px-4 cursor-pointer hover:bg-gray-300 hover:rounded-full'>Women's</button>
-                <button className='py-1 px-4 hover:bg-gray-300 hover:rounded-full  cursor-pointer'>Men's</button> */}
-                <button className='py-1 px-4 cursor-pointer hover:bg-gray-300 hover:rounded-full'>Women's</button>
-                <button className='py-1 px-4 hover:bg-gray-300 hover:rounded-full  cursor-pointer'>Men's</button>
+
+            {/* <div className='flex px-1 w-40 items-center h-8.5 text-[10px] md:text-[11px] lg:text-[11px] text-center text-black font-inter font-bold border border-gray-300 rounded-full cursor-pointer'></div> */}
+
+            
+            <div className='relative flex px-1 w-34  md:w-37 items-center h-8.5 text-[10px] md:text-[11px] lg:text-[11px] text-center text-black font-inter font-bold border border-gray-300 rounded-full cursor-pointer overflow-hidden'>
+                <div
+                    className="absolute top-[2px] left-[2px] h-[calc(100%-4px)] w-[50%]  bg-gray-300 rounded-full transition-transform duration-500 ease-in-out"
+                    style={{
+                    transform: active === 'men' ? 'translateX(calc(100% - 4px))' : 'translateX(0%)',
+                    
+                    }}
+                ></div>
+
+                <div className="relative z-10 flex w-28 items-center justify-between">
+                    <button
+                        onClick={() => setActive('women')}
+                        className={`py-1 px-4 font-semibold rounded-full cursor-pointer transition-all duration-300 `}
+                    >
+                        Women
+                    </button>
+
+                    <button 
+                        onClick={() => setActive('men')}
+                        className={`py-1 -ml-1 px-5 md:px-6 font-semibold rounded-full cursor-pointer transition-all duration-300 `}
+                    >
+                        Men
+                    </button>
+
+                </div>
             </div>
         </div>
         <div className='flex items-center justify-center text-[12px] sm:text-[13px] h-8 w-20 font-inter text-white py-4 px-4 font-semibold whitespace-nowrap bg-black transition-all rounded-full hover:opacity-80 cursor-pointer'>
