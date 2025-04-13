@@ -1,11 +1,7 @@
-
-
 import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { products } from '../assets';
 import MiniProductsCard from './MiniProductsCard';
-
-import { Scrollbar } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/scrollbar';
 
@@ -52,7 +48,7 @@ const MiniProducts = () => {
     }, []);
 
   return (
-    <div className='mb-5 px-5 m:px-3 overflow-x-auto scrollbar-hide'>
+    <div className='mb-5 px-5  overflow-x-auto scrollbar-hide'>
       <Swiper
         key={spaceBetweenValue}
         spaceBetween={spaceBetweenValue}
