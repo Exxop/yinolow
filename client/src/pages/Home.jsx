@@ -16,10 +16,15 @@ const Home = () => {
       <WeekTrend />
       <Trending gender="Women's" text="POPULAR RIGHT NOW"/>
       <CategoryTrend collections={collectionsWomen}/>
-      <MiddleBanner image={middleBanner0} />
+      <MiddleBanner 
+        image={middleBanner0} 
+        className='absolute inset-0 flex flex-col justify-center text-center
+        md:translate-y-37 sm:translate-y-31 m:translate-y-13
+        '
+      />
       <Trending gender="Men's" text="TRENDING"/>
-      <CategoryTrend collections={collectionsMen}/>
-      <MiddleBanner image={middleBanner1} />
+      <CategoryTrend collections={collectionsMen} />
+      <MiddleBanner image={middleBanner1} className='lg:items-start'/>
       <ShopGenders text='THE ESSENTIALS'/>
       <MiniProducts />
     </>
