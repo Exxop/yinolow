@@ -2,6 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { products } from '../assets';
 import MiniProductsCard from './MiniProductsCard';
+
+// Import Swiper.js models
+import { FreeMode, Parallax } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/scrollbar';
 
@@ -48,18 +51,27 @@ const MiniProducts = () => {
     }, []);
 
   return (
-    <div className='mb-5 px-5  overflow-x-auto scrollbar-hide'>
+    <div className='mb-5 px-5 overflow-x-auto scrollbar-hide z-3'>
       <Swiper
         key={spaceBetweenValue}
         spaceBetween={spaceBetweenValue}
+        draggable={true}
+        freeMode={true}
+        parallax={true}
+        modules={[FreeMode, Parallax]}
+        
         onSlideChange={() => console.log('slide change')}
         onSwiper={(swiper) => console.log(swiper)}
         className="!overflow-visible"
+        grabCursor={true} // Disable grab cursor
+        simulateTouch={false} // Disable touch and drag behavior
+        touchMoveStopPropagation={false} // Prevents touch move from affecting other elements
+        touchStartPreventDefault={false} // Prevent default touch events
       >
         {/* Group products into pairs (columns) for 2 rows */}
         {Array.from({ length: Math.ceil(products.length / 2) }).map((_, i) => (
-          <SwiperSlide key={i} className="!w-auto">
-            <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4">
+          <SwiperSlide key={i} className="!w-auto bg-white z-3">
+            <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4 z-3">
               <MiniProductsCard product={products[i * 2]} index={i * 2} />
               {products[i * 2 + 1] && (
                 <MiniProductsCard product={products[i * 2 + 1]} index={i * 2 + 1} />
