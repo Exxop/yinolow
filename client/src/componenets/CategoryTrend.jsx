@@ -6,9 +6,9 @@ import CustomButton from './designLayouts/CustomButton';
 
 const CategoryTrend = ({ collections }) => {
   return (
-    <div className='w-max min-h-[400px] pl-5 mb-5 space-x-5 flex overflow-x-auto whitespace-nowrap'>
+    <div className='w-max min-h-[400px] pl-5 mb-5 space-x-5 flex overflow-x-auto whitespace-nowrap z-3'>
     {collections?.map((product, index) => (
-      <div key={index} className='group relative h-[500px] w-[400px] cursor-pointer overflow-hidden'>
+      <div key={index} className='group relative h-[500px] w-[400px] cursor-pointer overflow-hidden z-3'>
         <ImageBox
           imgSrc={product.img[0]}
           className='block w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-105 origin-center'
