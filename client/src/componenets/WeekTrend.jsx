@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { products } from '../assets';
-import NewProductCard from './ProductCard';
+import NewProductCard from './NewProductCard';
 import { Swiper, SwiperSlide } from 'swiper/react'; 
 
 // import required modules
@@ -12,87 +12,53 @@ import 'swiper/css/scrollbar';
 
 
 const WeekTrend = () => {
+    const [spaceBetweenValue, setSpaceBetweenValue] = useState(0); 
+    
+    useEffect(() => {
+      console.log('useEffect ran');
+      const handleResize = () => {
+        const width = window.innerWidth;
+        console.log('Window width:', width);
+        if (width <= 600) {
+            setSpaceBetweenValue(15);
+            console.log('Mobile');
+        } else if (width >= 601 && width < 727) {
+            setSpaceBetweenValue(16);
+            console.log('small screen');
+        } else if (width >= 728 && width < 983) {
+            setSpaceBetweenValue(16);
+            console.log('Medium screen');
+        } else if (width >= 984 && width < 1239) {
+            setSpaceBetweenValue(18);
+            console.log('Large screen');
+        }else if (width >= 1240 && width < 1495) {
+            setSpaceBetweenValue(19);
+            console.log('X Large screen');
+        }else {
+            setSpaceBetweenValue(19);
+            console.log('2 Extra Large');
+        }
+      };
+
+      handleResize();
+      window.addEventListener('resize', handleResize);
+
+      return () => {
+          window.removeEventListener('resize', handleResize);
+          console.log('resize listener removed');
+      };
+    }, []);
 
     return (
-        <div className='w-full flex'>
+        <div className='w-full px-5 overflow-auto flex scrollbar-hide'>
             <Swiper
-                spaceBetween={30}
-                // slidesPerView={3}
+                key={spaceBetweenValue}
+                spaceBetween={spaceBetweenValue}
                 draggable={true}
                 freeMode={true}
                 parallax={true}
                 modules={[FreeMode, Parallax]}
-                className="mySwiper"
-                // breakpoints={{
-                //   0: {
-                //     slidesPerView: 2,
-                //     spaceBetween: 65,
-                //   },
-                //   400: {
-                //     slidesPerView: 2,
-                //     spaceBetween: 30,
-                //   },
-                //   500: {
-                //     slidesPerView: 3,
-                //     spaceBetween: 130,
-                //   },
-                //   600: {
-                //     slidesPerView: 3,
-                //     spaceBetween: 100,
-                //   },
-                //   750: {
-                //     slidesPerView: 3,
-                //     spaceBetween: 50,
-                //   },
-                //   800: {
-                //     slidesPerView: 3,
-                //     spaceBetween: 5,
-                //   },
-                //   900: {
-                //     slidesPerView: 4,
-                //     spaceBetween: 5,
-                //   },
-
-                // }}
-                breakpoints={{
-                  0: {
-                    slidesPerView: 2,  // Shows 2 items on smaller screens
-                    spaceBetween: 15,  // Smaller space between items
-                  },
-                  400: {
-                    slidesPerView: 2,
-                    spaceBetween: 25,  // Increase space as screen size grows
-                  },
-                  500: {
-                    slidesPerView: 3,
-                    spaceBetween: 40,  // Moderate space between 3 items
-                  },
-                  600: {
-                    slidesPerView: 3,
-                    spaceBetween: 50,  // More space for 3 items
-                  },
-                  750: {
-                    slidesPerView: 4,  // Switch to 4 items
-                    spaceBetween: 60,  // Larger space between 4 items
-                  },
-                  800: {
-                    slidesPerView: 4,
-                    spaceBetween: 130,  // Even more space between 4 items
-                  },
-                  1000: {
-                    slidesPerView: 4,  // 5 items on larger screens
-                    spaceBetween: 100, // More space between items
-                  },
-                  1100: {
-                    slidesPerView: 5,  // 5 items on larger screens
-                    spaceBetween: 150, // More space between items
-                  },
-                  1280: {
-                    slidesPerView: 5,  // 6 items on extra-large screens
-                    spaceBetween: 80, // Maximum space between items
-                  },
-                }}
-               
+                className="!overflow-visible"
                 onSwiper={(swiper) => console.log(swiper)}
                 grabCursor={true} // Disable grab cursor
                 simulateTouch={false} // Disable touch and drag behavior
@@ -100,8 +66,10 @@ const WeekTrend = () => {
                 touchStartPreventDefault={false} // Prevent default touch events
             >
                 {products?.map((product, index) => (
-                    <SwiperSlide key={index}>
-                        <NewProductCard product={product} index={index} />
+                    <SwiperSlide key={index} className='!w-auto'>
+                      <div className='grid grid-rows-1'>
+                          <NewProductCard product={product} index={index} />
+                      </div>
                     </SwiperSlide>
                 ))}
             </Swiper>
