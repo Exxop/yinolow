@@ -8,6 +8,7 @@ const ShopGenders = ({ text }) => {
 
   return (
     <div className='flex justify-between sm:items-center px-5 mb-5 m:bg-rose-400 sm:bg-blue-300 md:bg-yellow-300 lg:bg-gray-200 xl:bg-red-800'>
+    {/* // <div className='flex justify-between sm:items-center bg-white px-5 mb-5'> */}
         <div>
             <p className='text-[13px] sm:text-[15px] text-black font-bold font-inter'>Shop</p>
             <div className='font-sync capitalize font-semibold text-[18px] sm:text-[18px] md:text-[20px] text-black leading-6 sm:leading-8'>
