@@ -4,9 +4,10 @@ import { products } from '../assets';
 import MiniProductsCard from './MiniProductsCard';
 
 // Import Swiper.js models
-import { FreeMode, Parallax } from 'swiper/modules';
+import { Grid, Pagination } from 'swiper/modules';
 import 'swiper/css';
-import 'swiper/css/scrollbar';
+import 'swiper/css/grid';
+import 'swiper/css/pagination';
 
 
 const MiniProducts = () => {
@@ -29,7 +30,8 @@ const MiniProducts = () => {
 
 
             } else if (width >= 984 && width < 1239) {
-                setSpaceBetweenValue(12);
+                // setSpaceBetweenValue(12);
+                setSpaceBetweenValue(22);
                 console.log('Large screen');
 
             }else if (width >= 1240 && width < 1495) {
@@ -51,34 +53,51 @@ const MiniProducts = () => {
     }, []);
 
   return (
-    <div className='mb-5 px-5 overflow-x-auto scrollbar-hide z-3'>
+    <div className='px-5 overflow-x-auto'>
       <Swiper
         key={spaceBetweenValue}
+        // key={`${spaceBetweenValue}`}
         spaceBetween={spaceBetweenValue}
         draggable={true}
+        slidesPerView={'auto'} // Enable horizontal scrolling of slides
+
         freeMode={true}
-        parallax={true}
-        modules={[FreeMode, Parallax]}
+        grid={{
+          rows: 2,
+          fill: 'row', // Ensure items fill rows first
+      }}
+        // parallax={true}
+        modules={[Grid, Pagination]}
+        // scrollbar={true} 
+        // scrollbar={{ draggable: true }}
         
         onSlideChange={() => console.log('slide change')}
         onSwiper={(swiper) => console.log(swiper)}
-        className="!overflow-visible"
-        grabCursor={true} // Disable grab cursor
-        simulateTouch={false} // Disable touch and drag behavior
-        touchMoveStopPropagation={false} // Prevents touch move from affecting other elements
-        touchStartPreventDefault={false} // Prevent default touch events
+        // className="!overflow-visible"
+        className="mySwiper"
       >
+
+        
+          
+
+        {products?.map((product, index) => (
+            <SwiperSlide key={index} >
+                  <MiniProductsCard product={product} index={index} />
+            </SwiperSlide>
+        ))}
+
+        
         {/* Group products into pairs (columns) for 2 rows */}
-        {Array.from({ length: Math.ceil(products.length / 2) }).map((_, i) => (
+        {/* {Array.from({ length: Math.ceil(products.length / 2) }).map((_, i) => (
           <SwiperSlide key={i} className="!w-auto bg-white z-3">
-            <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4 z-3">
+            <div className="grid grid-rows-2  mb-5 overflow-x-auto  md:gap-y-3.5 sm:gap-y-4 z-3">
               <MiniProductsCard product={products[i * 2]} index={i * 2} />
               {products[i * 2 + 1] && (
                 <MiniProductsCard product={products[i * 2 + 1]} index={i * 2 + 1} />
               )}
             </div>
           </SwiperSlide>
-        ))}
+        ))} */}
       </Swiper>
     </div>
   );
