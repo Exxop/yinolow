@@ -2,17 +2,41 @@ import React, { useRef, useEffect, useState }from 'react'
 import { Link } from "react-router-dom";
 import CustomButton from './designLayouts/CustomButton';
 
-// React.forwardRef((props, ref) 
-const Footer = () => {
-  const myRef = useRef()
+
+const useOnScreen = (options) => {
+  const [ref, setRef] = useState(null);
+  // const ref = useRef();
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    console.log('Myref', myRef.current);
-  }, [])
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+    }, options);
+
+    if (ref) {
+      observer.observe(ref);
+    }
+
+    // cleanup
+    return () => {
+      if (ref) {
+        observer.unobserve(ref)
+      }
+    };
+  }, [ref, options]);
+
+  return [setRef, visible];
+}
+
+
+const Footer = () => {
+  const [setRef, visible] = useOnScreen({rootMargin: '-300px'}); //300px after the element is observed
+
+ 
+
   return (
     <>
-      <div  id="footer" className="h-px" />
-        <div ref={myRef} className='bg-white  font-inter text-black relative z-3'>
+        <div ref={setRef} className='bg-white h-400px font-inter text-black relative z-3'>
           <div className='grid grid-cols-4 grid-rows-2'>
             <div className='col-span-3 border p-5'>
               <div>
@@ -58,12 +82,9 @@ const Footer = () => {
 
           </div>
         </div>
-      <div id="footer-bottom-sentinel" className="h-px" />
-
 
       <div
-        // style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 0.3s ease-in-out' }}
-        className={`bg-white py-1 w-full text-black px-5 sticky bottom-0 left-0 z-1
+        className={`${visible ? 'block' : 'hidden'} bg-white py-1 w-full text-black px-5 sticky bottom-0 left-0 z-1
         `}>
         <svg
           viewBox="0 0 600 74"
