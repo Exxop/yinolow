@@ -2,9 +2,36 @@ import {RouterProvider, createBrowserRouter, createRoutesFromElements, Outlet, R
 import Navbar from "./componenets/Navbar";
 import Footer from "./componenets/Footer"
 import Home from './pages/Home';
+import FooterLogo from './componenets/FooterLogo';
+import { useRef, useState } from 'react';
 
 
 const Layout = () => {
+  const footerRef = useRef(null);
+  const logoFooterRef = useRef(null);
+  const [isLogoVisible, setIsLogoVisible] = useState(true);
+
+  useState(() => {
+    const handleScroll = () => {
+      if (footerRef.current && logoFooterRef.current) {
+        const footerTop = footerRef.current.offsetTop;
+        const scrollY = window.scrollY + window.innerHeight;
+
+        if (scrollY > footerTop + 90) {
+          setIsLogoVisible(true);
+        } else {
+          setIsLogoVisible(false)
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    }
+  }, []);
+
   return (
     <div>
       <Navbar />
