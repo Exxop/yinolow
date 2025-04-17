@@ -20,10 +20,12 @@ const WeekTrend = () => {
         const width = window.innerWidth;
         console.log('Window width:', width);
         if (width <= 600) {
-            setSpaceBetweenValue(15);
+            // setSpaceBetweenValue(15);
+            setSpaceBetweenValue(-45);
             console.log('Mobile');
         } else if (width >= 601 && width < 727) {
-            setSpaceBetweenValue(16);
+            // setSpaceBetweenValue(16);
+            setSpaceBetweenValue(-10);
             console.log('small screen');
         } else if (width >= 728 && width < 983) {
             setSpaceBetweenValue(16);
@@ -58,11 +60,11 @@ const WeekTrend = () => {
                 freeMode={true}
                 modules={[FreeMode, Parallax]}
                 className="!overflow-visible"
-                onSwiper={(swiper) => console.log(swiper)}
+                slidesPerView="auto"
                
             >
                 {products?.map((product, index) => (
-                    <SwiperSlide key={index} className='!w-auto'>
+                    <SwiperSlide key={index}  className="min-w-[200px] max-w-[250px]">
                       <div className='grid grid-rows-1'>
                           <NewProductCard product={product} index={index} />
                       </div>
