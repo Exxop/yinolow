@@ -51,39 +51,35 @@ const MiniProducts = () => {
         };
     }, []);
 
-  return (
-    <div className={`px-5 overflow-x-auto scrollbar-hide z-10`}>
+  return ( 
+     // testing old self
+    <div className={`px-5 overflow-hidden scrollbar-hide z-10`}>
       <Swiper
-        key={spaceBetweenValue}
-        spaceBetween={spaceBetweenValue}
-        draggable={true}
-        freeMode={true}
-        modules={[FreeMode]}
-        onSlideChange={() => console.log('slide change')}
-        onSwiper={(swiper) => console.log(swiper)}
-        // className="!overflow-visible"
-        className="mySwiper"
-      >
-        {/* {products?.map((product, index) => (
-            <SwiperSlide key={index} className='!w-auto gap-y-1'>
-                  <MiniProductsCard product={product} index={index} />
-            </SwiperSlide>
-        ))} */}
+          key={spaceBetweenValue}
+          spaceBetween={spaceBetweenValue}
+          draggable={true}
+          freeMode={true}
+          modules={[FreeMode]}
+          // className="!overflow-visible"
+          className="mySwiper" // testing old self
+          slidesPerView="auto"
+        >
 
-        
-        {/* Group products into pairs (columns) for 2 rows */}
-        {Array.from({ length: Math.ceil(products.length / 2) }).map((_, i) => (
-          <SwiperSlide key={i} className="!w-auto bg-white z-10">
-            <div className="grid grid-rows-2  mb-5 overflow-x-auto  md:gap-y-3.5 sm:gap-y-4 z-3">
+          
+      
+           {Array.from({ length: Math.ceil(products.length / 2) }).map((_, i) => (
+          <SwiperSlide key={i}  className="!w-auto bg-white z-10">
+            <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4 z-3">
               <MiniProductsCard product={products[i * 2]} index={i * 2} />
               {products[i * 2 + 1] && (
                 <MiniProductsCard product={products[i * 2 + 1]} index={i * 2 + 1} />
               )}
             </div>
           </SwiperSlide>
-        ))}
+          ))}
       </Swiper>
     </div>
+    
   );
 };
 
