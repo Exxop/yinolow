@@ -15,7 +15,7 @@ const MiniProductsCard = ({ product, index }) => {
 
     <div key={index} 
     className='w-[125px] h-[185px] m:w-[101px] m:h-[130px] sm:w-[133px] sm:h-[160px] md:h-[163px]
-        lg:w-[152px] lg:h-[187px]'
+        lg:w-[152px] lg:h-[187px] touch-pan-y'
     >
         <div className='relative'
             onMouseEnter={() => setIsHovering(true)}
