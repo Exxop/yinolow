@@ -56,14 +56,10 @@ const WeekTrend = () => {
                 spaceBetween={spaceBetweenValue}
                 draggable={true}
                 freeMode={true}
-                parallax={true}
                 modules={[FreeMode, Parallax]}
                 className="!overflow-visible"
                 onSwiper={(swiper) => console.log(swiper)}
-                grabCursor={true} // Disable grab cursor
-                simulateTouch={false} // Disable touch and drag behavior
-                touchMoveStopPropagation={false} // Prevents touch move from affecting other elements
-                touchStartPreventDefault={false} // Prevent default touch events
+               
             >
                 {products?.map((product, index) => (
                     <SwiperSlide key={index} className='!w-auto'>
