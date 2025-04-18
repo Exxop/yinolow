@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
+import { Link } from 'react-router-dom';
 
 
 const WeekTrend = () => {
@@ -66,7 +67,10 @@ const WeekTrend = () => {
                 {products?.map((product, index) => (
                     <SwiperSlide key={index}  className="min-w-[200px] max-w-[250px]">
                       <div className='grid grid-rows-1'>
-                          <NewProductCard product={product} index={index} />
+                        <Link to={`/products/${product.id}/${product.slug}`}>
+                            <NewProductCard product={product} index={index} />
+                        </Link>
+                          
                       </div>
                     </SwiperSlide>
                 ))}
