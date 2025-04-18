@@ -35,61 +35,34 @@ const Navbar = () => {
 
   return (
     <>
-      <div className='w-full h-148 mb-5 sm:h-130 bg-white top-0 z-50 border-b-[9px] border-gray-200'>
-        {/* Home Banne  */}
-        <div className='banner-container absolute h-full inset-0 w-full bg-center z-0'>
-          <ImageBox className='bg-center object-cover h-148 sm:h-130 sm:scale-100 lg:scale-100' imgSrc={FirstBanner} />
-        </div>
-
-        {/* APP lOGO  */}
-        <div className={`w-full transition-colors duration-100 z-50 ${hovered ? 'bg-white' : 'bg-transparent'}`}
-          onMouseOver={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
+        {/* NAVAGIATION PANEL */}
+        <nav className={`fixed top-0 py-5 flex items-center  justify-between px-5 z-10 w-full hover:bg-white  ${(scrolled || hovered) ? 'bg-white border-b border-gray-200' : 'bg-transparent'}`}
+        onMouseOver={() => setHovered(true)}
+        onMouseOut={() => setHovered(false)}
         >
-          {/* <div className='w-full text-[11px] font-bold mx-5'>
-            <p className={`pt-1.5 text-[8px] sm:text-[10px] font-inter text-center tracking-normal font-extrabold opacity-90 lg:text-left ${hovered ? 'text-black' : 'text-white'}`}>Free Shipping over ₵500 and 15 Day returns</p>
-          </div> */}
-
-          {/* NAVAGIATION PANEL */}
-          <nav className={`fixed top-0 py-5 flex items-center justify-between px-5 z-1000 w-full ${(scrolled || hovered) ? 'bg-white' : 'bg-transparent'}`}>
-            {/* APP LOGO  */}
-            <div className='flex items-center justify-center gap-5'>
+          {/* APP LOGO  */}
+          <div className='flex items-center justify-center gap-5'>
+            <Link>
+              <ImageBox className='w-30 cursor-pointer' imgSrc={`${(scrolled || hovered) ? logoBlack : logoWhite}`}/>
+            </Link>
+            <div className={`hidden lg:flex items-center justify-center gap-4 text-[12px] font-inter font-bold opacity-89 ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}>
               <Link>
-                <ImageBox className='w-30 cursor-pointer' imgSrc={`${(scrolled || hovered) ? logoBlack : logoWhite}`}/>
+                <p>Women</p>
               </Link>
-              <div className={`hidden lg:flex items-center justify-center gap-4 text-[12px] font-inter font-bold opacity-89 ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}>
-                <Link>
-                  <p>Women</p>
-                </Link>
-                <Link>
-                  <p>Men</p>
-                </Link>
-              </div>
+              <Link>
+                <p>Men</p>
+              </Link>
             </div>
-
-            <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
-              <IoIosSearch className={`font-bold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
-              <div className='relative'>
-                <IoBagOutline className={`font-inter font-bold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
-                <span className='absolute right-0 bottom-0 text-[10px] text-black font-inter font-semibold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-100 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>0</span>
-              </div>
-            </div>
-          </nav>
-        </div>
-
-        <div className='absolute flex flex-col gap-1 px-5 inset-0 h-80 bottom-0 left-0 mt-20 z-10 translate-y-[97%] lg:translate-y-[10%] sm:items-center lg:items-start lg:justify-center lg:text-center'>
-          <h3 className='max-w-full text-white text-[20px] sm:text-[27px] md:text-[30px] font-semibold font-w-500 line-clamp-3 leading-[100%] font-sync uppercase text-center'>
-            <p>Grace in Motion</p>
-          </h3>
-          <div className='mb-2 text-[12.3px] sm:text-[13px] md:text-[16px] text-center text-white leading-tight font-semibold sm:whitespace-nowrap'>
-            <p className='leading-tight sm:leading-7 font-inter'>Sculpt your strength with every stretch, pose, and movement</p>
           </div>
-          <CustomButton
-            text="Shop Women"
-            padding='px-9'
-           />
-        </div>
-      </div>
+
+          <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
+            <IoIosSearch className={`font-bold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+            <div className='relative'>
+              <IoBagOutline className={`font-inter font-bold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+              <span className='absolute right-0 bottom-0 text-[10px] text-black font-inter font-semibold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-100 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>0</span>
+            </div>
+          </div>
+        </nav>
     </>
   )
 }
