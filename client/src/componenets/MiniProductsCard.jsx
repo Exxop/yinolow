@@ -22,8 +22,8 @@ const MiniProductsCard = ({ product, index }) => {
             onMouseLeave={() => setIsHovering(false)}
         >
             <ImageBox
-            imgSrc={isHovering && product.img.length > 1 ? product?.img[1] : product.img[0]}
-            className='image-box h-full w-full object-fit relative object-cover border-1 border-gray-300 rounded-[10px] m:rounded-[8px] cursor-pointer no-drag'
+            imgSrc={isHovering && product.images.length > 1 ? product?.images[1] : product.images[0]}
+            className='image-box h-full w-full object-fit relative object-cover border-1 border-gray-300 rounded-[10px] m:rounded-[8px] no-drag'
             onDragStart={handleDragStart} 
             />
             <p className='absolute bottom-3 right-2.5 text-[12px] opacity-60 cursor-pointer'><FaPlus /></p>
