@@ -7,6 +7,7 @@ import MiniProductsCard from './MiniProductsCard';
 import { FreeMode } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/grid';
+import { Link } from 'react-router-dom';
 
 
 
@@ -50,7 +51,7 @@ const MiniProducts = () => {
             console.log('resize listener removed');
         };
     }, []);
-
+ 
   return ( 
      // testing old self
     <div className={`px-5 overflow-hidden scrollbar-hide z-10`}>
@@ -69,7 +70,9 @@ const MiniProducts = () => {
       
            {Array.from({ length: Math.ceil(products.length / 2) }).map((_, i) => (
           <SwiperSlide key={i}  className="!w-auto bg-white z-10">
-            <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4 z-3">
+            <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4 z-3 cursor-pointer">
+              {/* <Link to={`/products/${product.id}/${product.slug}`}>
+              </Link> */}
               <MiniProductsCard product={products[i * 2]} index={i * 2} />
               {products[i * 2 + 1] && (
                 <MiniProductsCard product={products[i * 2 + 1]} index={i * 2 + 1} />
