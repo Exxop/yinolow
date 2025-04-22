@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
 import ImageBox from './designLayouts/ImageBox';
-import CustomButton from './designLayouts/CustomButton'
-import { logoBlack, logoWhite, FirstBanner} from '../assets';
+import { logoBlack, logoWhite } from '../assets';
 import { IoBagOutline } from "react-icons/io5";
 import { IoIosSearch } from "react-icons/io";
 
 
-// object-[center_60%]
 
 const Navbar = () => {
   const [hovered, setHovered] = useState(false);
