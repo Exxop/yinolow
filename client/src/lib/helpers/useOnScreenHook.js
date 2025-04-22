@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-
-
 const useOnScreenHook = (options) => {
   
   const [ref, setRef] = useState(null);
