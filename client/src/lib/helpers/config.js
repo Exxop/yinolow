@@ -6,7 +6,7 @@ const checkConfig = (server) =>{
     switch (server) {
         case "production":
             config = {
-                baseUrl: "https://yeenolow.com",
+                baseUrl: "https://yinolow.com",
             };
             break;
         case "local":
