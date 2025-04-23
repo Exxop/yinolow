@@ -54,10 +54,10 @@ const Navbar = () => {
           </div>
 
           <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
-            <IoIosSearch className={`font-bold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+            <IoIosSearch className={`font-extrabold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
             <div className='relative'>
-              <IoBagOutline className={`font-inter font-bold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
-              <span className='absolute right-0 bottom-0 text-[10px] text-black font-inter font-semibold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-100 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>0</span>
+              <IoBagOutline className={`font-inter font-extrabold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+              <span className='absolute right-0 bottom-0 text-[10px] text-black font-inter font-bold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-100 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>0</span>
             </div>
           </div>
         </nav>
