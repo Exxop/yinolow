@@ -17,6 +17,8 @@
 
     /* --color-*: initial; */
     --color-black: #0D0D0D;
+    --color-lightBlack: #444444;
+    --color-customBlack: #5B5B5B;
     --color-white: #FFFFFF;
 
     --breakpoint-m: 300px;
