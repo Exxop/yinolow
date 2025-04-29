@@ -10,8 +10,7 @@ import 'swiper/css';
 import CustomButton from '../componenets/designLayouts/CustomButton';
 
 const ProductDetail = ({}) => {
-  const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
-
+    const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
     const { id }= useParams();
     const product = products.find((p) => p.id === parseInt(id));
     const [selectedColor, setSelectedColor] = useState(product.colors[0]);
@@ -20,41 +19,60 @@ const ProductDetail = ({}) => {
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/${id}`)
   return (
    <div className='realtive min-h-screen'>
-    <Swiper
-    grabCursor={true}
-    freeMode={true}
-    modules={[FreeMode]}
-    slidesPerView="auto"
-    className="w-full"
-    >
+    <div className='h-screen'>
+      <Swiper
+        grabCursor={true}
+        freeMode={true}
+        modules={[FreeMode]}
+        slidesPerView="auto"
+        className="w-full"
+      >
 
-      {product.images.map((image, index) => (
-        <SwiperSlide key={index} className='!w-[500px] active:cursor-grabbing'>
-          <ImageBox imgSrc={image} className='object-cover h-full w-[500px]'/>
-        </SwiperSlide>
-      ))}
-    </Swiper>
-    <div className="detailInfo lg:absolute flex gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border border-gray-300 lg:p-4 p-5 shadow-lg">
-
+        {product.images.map((image, index) => (
+          <SwiperSlide key={index} className='!w-[500px] active:cursor-grabbing'>
+            <ImageBox imgSrc={image} className='object-cover h-full w-[500px]'/>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+   
+    <div className="detailInfo lg:absolute sm:flex gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border border-gray-300 lg:p-4 p-5 shadow-lg">
+     
+      <div className='sm:hidden colorSecletion flex justify-items-start mb-4 gap-2 '>
+            {product?.colors.map((color) => (
+              <button
+              key={color}
+              onClick={() => setSelectedColor(color)}
+              className={`cursor-pointer w-6 h-6 rounded-full border-2 ${selectedColor === color ? `ring-0.2 ring-${selectedColor}` : `border-${color}-300`} bg-${color}-500`}
+              ></button>
+            ))}
+      </div>
+     
       <div className='small-screen flex-1'>
-        <h1 className='text-[14px] font-sync font-extrabold leading-5 text-black uppercase'>{product.name}</h1>
+        <h1 className='text-[13.2px] sm:text-[14px] font-sync font-extrabold leading-5 text-black uppercase'>{product.name}</h1>
         <div className='flex justify-between items-center text-center mt-1 lg:mt-0.5'>
-          <p className='lg:text-[11px] font-inter text-black leading-5 tracking-normal text-[13px] font-extrabold'><span className='font-extrabold'>{selectedColor}</span></p>
+          <div className='flex justify-center items-center'>
+              <p className='text-[12px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span className='font-extrabold'>{selectedColor}</span></p>
+              <span className="mx-2 text-black-500 sm:hidden">•</span>
+              <p className='sm:hidden text-[12px] sm:text-[10.5px] lg:text-[10px] text-black-900 font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
+              <span></span>
+          </div>
+          
           <div className='flex items-center flex-wrap'>
-            <span className='lg:text-[11px] font-inter text-black leading-5 tracking-normal text-[15px] font-extrabold'>₵{product.price}</span>
+            <span className='text-[12px] md:text-[13px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'>₵{product.price}</span>
           </div>
         </div>
-        <p className='font-inter text-black text-[12px] lg:text-[10px] opacity-80 tracking-normal leading-5 capitalize lg:border-b-[0.1px] border-gray-300 mt-1 lg:mt-0 pb-1'>Women's Double layered Shirt</p>
+        <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal leading-5 capitalize lg:border-b-[0.1px] border-gray-300 mt-1 lg:mt-0 pb-1'>Women's Double layered Shirt</p>
       </div>
      
       <div className='small-screen-part2 flex-1'>
         <div className='colors mt-2'>
           <div className='flex justify-between'>
-            <p className='text-[12px] lg:text-[10px] text-black font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
-            <p className='text-[13px] lg:text-[10px] text-black font-bold font-inter  tracking-normal leading-5 opacity-80 capitalize'><span>{selectedColor}</span></p>
+            <p className='hidden sm:block text-[12px] sm:text-[10.5px] lg:text-[10px] text-black font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
+            <p className='hidden sm:block text-[13px] sm:text-[10.5px]  lg:text-[10px] text-black font-bold font-inter  tracking-normal leading-5 opacity-80 capitalize'><span>{selectedColor}</span></p>
           </div>
 
-          <div className='colorSecletion flex justify-items-start mt-4 mb-4 gap-2 '>
+          <div className='hidden colorSecletion sm:flex justify-items-start mt-4 mb-4 gap-2 '>
             {product?.colors.map((color) => (
               <button
               key={color}
@@ -66,7 +84,7 @@ const ProductDetail = ({}) => {
         </div>
         <div className='sizeSelection'>
           <div className='mb-3.5 lg:mb-2'>
-            <p className='text-[11.5px] lg:text-[10px] font-inter font-bold tracking-wide text-black'><span>Size Guide</span></p>
+            <p className='sm:text-[10px] text-[11.5px] lg:text-[10px] font-inter font-bold tracking-wide text-black'><span>Size Guide</span></p>
           </div>
           {allSizes.map((size) => {
             const isAvailable = product.size.includes(size);
@@ -78,8 +96,8 @@ const ProductDetail = ({}) => {
                 onClick={() => isAvailable && setSelectedSize(size)}
                 disabled={!isAvailable}
                 className={`w-12 h-12
-                  lg:w-9 lg:h-9 text-[12.5px] lg:text-[10px] font-inter font-semibold  uppercase 
-                  ml-1.5 lg:ml-0 mr-3.5 lg:mr-1 mb-2.5 rounded-[5px] transition-colors duration-100 cursor-pointer
+                  lg:w-9 lg:h-9 sm:w-11 sm:h-11 sm:text-[10.5px] md:text-[11px] text-[12.5px] lg:text-[10px] font-inter font-semibold  uppercase 
+                  ml-0 lg:ml-0 mr-3.5 lg:mr-1 sm:mr-1 sm:mb-1 lg:mb-2 md:mr-1 rounded-[5px] transition-colors duration-100 cursor-pointer
                   ${isAvailable 
                     ? isSelected 
                       ? 'bg-black text-white' 
@@ -116,20 +134,21 @@ const ProductDetail = ({}) => {
           textSize='text-[15px]'
           minWidth='min-w-[400px]'
           paddingY='py-5.5'
+          border='border-1'
         />
       </div>
  
-        <div className='materialWashingDirect mt-3 border-t-[0.1px] border-gray-300 pt-2'>
-          <p className='text-[11px] font-inter text-black leading-5 tracking-normal md:text-[11px] font-extrabold mb-1'><span>Materials And Washing Directions</span></p>
+        <div className='materialWashingDirect sm:mt-0.5 lg:mt-3 border-t-[0.1px] border-gray-300 pt-2'>
+          <p className='text-[12px] sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold mt-1 lg:mt-0 lg:mb-1 mb-3'><span>Materials And Washing Directions</span></p>
           {product.material.map((material) => (
             <ul className='list-disc pl-4'>
-              <li className='font-inter font-black text-[10px] opacity-80 tracking-normal leading-3.5'>{material}</li>
+              <li className='font-inter font-black text-[12px] sm:text-[10.5px] lg:text-[10px] opacity-70 tracking-normal leading-4.5 lg:leading-3.5'>{material}</li>
             </ul>
           ))}
         </div>
         <div className='description mt-3 border-t-[0.1px]  border-gray-300 pt-2'>
-          <p className='text-[11px] font-inter text-black leading-5 tracking-normal md:text-[11px] font-extrabold '><span>Discription</span></p>
-          <p className='font-inter font-black text-[10px] opacity-80 tracking-normal leading-3.5'>
+          <p className='text-[12px] mt-1 lg:mt-0 sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span>Description</span></p>
+          <p className='font-inter font-black text-[12px] sm:text-[10.5px] lg:text-[10px] opacity-70 tracking-normal leading-4.5 lg:leading-3.5  lg:mt-0 mt-3'>
             {product?.description}
           </p>
         </div>
@@ -137,7 +156,6 @@ const ProductDetail = ({}) => {
       </div>
 
     </div>
-
    </div>
   )
 }
