@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
-import ImageBox from './designLayouts/ImageBox';
-import { logoBlack, logoWhite } from '../assets';
-import { IoBagOutline } from "react-icons/io5";
-import { IoIosSearch } from "react-icons/io";
-
+// import ImageBox from './designLayouts/ImageBox';
+// import { blackLogo, whiteLogo } from '../assets';
+// import { IoBagOutline } from "react-icons/io5";
+// import { IoIosSearch } from "react-icons/io";
+import { IoSearch } from "react-icons/io5";
+import { PiBagSimpleBold } from "react-icons/pi";
 
 
 const Navbar = () => {
@@ -34,15 +35,25 @@ const Navbar = () => {
   return (
     <>
         {/* NAVAGIATION PANEL */}
-        <nav className={`fixed top-0 py-5 flex items-center  justify-between px-5 z-10 w-full hover:bg-white  ${(scrolled || hovered) ? 'bg-white border-b border-gray-200' : 'bg-transparent'}`}
+        <nav className={`fixed top-0 py-5 flex items-center justify-between px-5 z-10 w-full hover:bg-white  ${(scrolled || hovered) ? 'bg-white border-b border-gray-200' : 'bg-transparent'}`}
         onMouseOver={() => setHovered(true)}
         onMouseOut={() => setHovered(false)}
         >
           {/* APP LOGO  */}
-          <div className='flex items-center justify-center gap-5'>
-            <Link>
-              <ImageBox className='w-30 cursor-pointer' imgSrc={`${(scrolled || hovered) ? logoBlack : logoWhite}`}/>
-            </Link>
+          <div className='NAVLOGO flex items-center justify-center gap-5'>
+          <Link to={'/'}>
+            <div className="relative w-fit h-fit">
+              <h1
+                className={`text-2xl font-[BebasNeue] tracking-wide leading-none uppercase scale-y-75 ${
+                  scrolled || hovered ? 'text-black' : 'text-white'
+                }`}
+              >
+                Yinolow
+              </h1>
+            </div>
+          </Link>
+
+         
             <div className={`hidden lg:flex items-center justify-center gap-4 text-[12px] font-inter font-bold opacity-89 ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}>
               <Link>
                 <p>Women</p>
@@ -54,10 +65,10 @@ const Navbar = () => {
           </div>
 
           <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
-            <IoIosSearch className={`font-extrabold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+            <IoSearch  className={`font-extrabold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
             <div className='relative'>
-              <IoBagOutline className={`font-inter font-extrabold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
-              <span className='absolute right-0 bottom-0 text-[10px] text-black font-inter font-bold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-100 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>0</span>
+              <PiBagSimpleBold  className={`font-inter font-extrabold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+              <span className='absolute right-0 top-1 text-[10px] text-black font-inter font-bold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-300 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>1</span>
             </div>
           </div>
         </nav>
