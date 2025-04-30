@@ -1,6 +1,8 @@
-import logoBlack from "./images/logo/YEENOLOW.svg";
+// import logoBlack from "./images/logo/YEENOLOW.svg";
+import blackLogo from "./images/appLogo/BLACKYINOLOW.svg"
+import whiteLogo from "./images/appLogo/WHITEYINOLOW.svg"
 import FirstBanner from "./images/banner/FirstBanner.webp";
-import logoWhite from "./images/logo/YEENOLOW_white_logo.svg";
+// import logoWhite from "./images/logo/YEENOLOW_white_logo.svg";
 import woman1 from "./images/dress/Everyday_Core_Legging_Carmine_5_800x.jpg";
 import woman2 from "./images/dress/OliviaSculptBraCarmine6_800x.jpg";
 import woman3 from "./images/dress/ELMTSJacketWhddite1_2000x.webp";
@@ -11,14 +13,16 @@ import collectionMenImage from "./images/dress/collectionsMen.webp"
 
 // /home/alaskaboi/git-projects/yenolow/client/src/assets/images/dress/collectionsMen.webp
 export {
-    logoBlack,
-    logoWhite,
+    // logoBlack,
+    // logoWhite,
     FirstBanner,
     woman1,
     woman2,
     woman3,
     middleBanner0,
-    middleBanner1
+    middleBanner1,
+    blackLogo, 
+    whiteLogo
 };
 
 export const products = [
@@ -29,16 +33,30 @@ export const products = [
         price: 60,
         colors: ["Red"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 2,
-        name: "Amplify Contour legging",
+        name: "Bascis Tee",
         slug: "Amplify_Contour_legging",
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 3,
@@ -47,7 +65,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 4,
@@ -56,7 +81,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 5,
@@ -65,7 +97,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 6,
@@ -74,7 +113,14 @@ export const products = [
         price: 60,
         colors: ["Red"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 7,
@@ -83,7 +129,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 8,
@@ -92,7 +145,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 9,
@@ -101,7 +161,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 10,
@@ -110,7 +177,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 11,
@@ -119,7 +193,14 @@ export const products = [
         price: 60,
         colors: ["Red"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 12,
@@ -128,7 +209,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 13,
@@ -137,7 +225,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 14,
@@ -146,7 +241,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 15,
@@ -155,7 +257,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 16,
@@ -164,7 +273,14 @@ export const products = [
         price: 60,
         colors: ["Red"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 17,
@@ -173,7 +289,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 18,
@@ -182,7 +305,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 19,
@@ -191,7 +321,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 20,
@@ -200,7 +337,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 21,
@@ -209,7 +353,14 @@ export const products = [
         price: 60,
         colors: ["Red"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 22,
@@ -218,7 +369,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 23,
@@ -227,7 +385,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 24,
@@ -236,7 +401,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 25,
@@ -245,7 +417,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 26,
@@ -254,7 +433,14 @@ export const products = [
         price: 60,
         colors: ["Red"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 27,
@@ -263,7 +449,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 28,
@@ -272,7 +465,14 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+
     },
     {
         id: 29,
@@ -281,7 +481,13 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
     },
     {
         id: 30,
@@ -290,7 +496,12 @@ export const products = [
         price: 200,
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['XXS', 'XS', 'S', 'M', 'L','XL'],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ]
     },
 
 
