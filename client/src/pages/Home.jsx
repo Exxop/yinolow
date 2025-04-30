@@ -12,7 +12,7 @@ import MiniProducts from '../componenets/MiniProducts';
 const Home = () => {
   return (
     <>
-      <ShopGenders text='NEW THIS WEEK' gender1="Women" gender2={"Men"}/>
+      <ShopGenders text1='Shop' text2='NEW THIS WEEK' button1="Women" button2="Men" info='Shop All'/>
       <WeekTrend />
       <Trending gender="Women's" text="POPULAR RIGHT NOW"/>
       <CategoryTrend collections={collectionsWomen}/>
@@ -27,7 +27,7 @@ const Home = () => {
         propClassName='items-start justify-center  lg:items-center lg:lg:justify-end lg:mb-7.5'
       />
 
-      <ShopGenders text='THE ESSENTIALS' gender1="Women" gender2={"Men"}/>
+      <ShopGenders text1='Shop' text2='THE ESSENTIALS' button1="Women" button2={"Men"} info='Shop All'/>
       <MiniProducts />
     </>
   )
