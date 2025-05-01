@@ -44,7 +44,7 @@ const ShopGenders = ({ title, subtitle, buttons = [], info }) => {
 
       {/* Info Button */}
       {info && (
-        <div className="flex items-center justify-center text-[12px] sm:text-[13px] h-8 w-20 font-inter text-white py-4 px-4 font-semibold whitespace-nowrap bg-black transition-all rounded-full hover:opacity-80 cursor-pointer">
+        <div className="flex items-center justify-center text-[12px] sm:text-[13px] h-8 w-20 font-inter text-white py-4 px-4 font-semibold whitespace-nowrap bg-black transition-all rounded-full hover:opacity-80 cursor-pointer z-0">
           <Link>
             <p>{info}</p>
           </Link>
