@@ -3,15 +3,16 @@
 @import url("https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap");
 @font-face {
     font-family: Helvetica;
-    src: url('public/fonts/Helvetica.ttf') format('truetype');
+    src: url('/fonts/Helvetica.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 } 
 @font-face {
     font-family: BebasNeue;
-    src: url('public/fonts/BebasNeue-Regular.ttf') format('truetype');
+    src: url('/fonts/BebasNeue-Regular.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 } 
 /* /home/alaskaboi/git-projects/yenolow/client/public/fonts/BebasNeue-Regular.ttf */
 @import "tailwindcss";
@@ -19,6 +20,7 @@
 @theme {
     --font-inter: Inter, Helvetica, sans-serif;
     --font-sync: Syncopate, Helvetica, serif;
+    --font-bebas: BebasNeue;
     --font-body: Inter, Helvetica, sans-serif;
     --font-size: 12px;
 
