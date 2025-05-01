@@ -35,7 +35,7 @@ const Navbar = () => {
   return (
     <>
         {/* NAVAGIATION PANEL */}
-        <nav className={`fixed top-0 py-5 flex items-center justify-between px-5 z-10 w-full hover:bg-white  ${(scrolled || hovered) ? 'bg-white border-b border-gray-200' : 'bg-transparent'}`}
+        <nav className={`fixed top-0 py-5 flex items-center justify-between px-5 z-100 w-full hover:bg-white  ${(scrolled || hovered) ? 'bg-white border-b border-gray-200' : 'bg-transparent'}`}
         onMouseOver={() => setHovered(true)}
         onMouseOut={() => setHovered(false)}
         >
@@ -44,7 +44,7 @@ const Navbar = () => {
           <Link to={'/'}>
             <div className="relative w-fit h-fit">
               <h1
-                className={`text-2xl font-[BebasNeue] tracking-wide leading-none uppercase scale-y-75 ${
+                className={`text-2xl font-bebas tracking-wide leading-none uppercase scale-y-75 ${
                   scrolled || hovered ? 'text-black' : 'text-white'
                 }`}
               >
