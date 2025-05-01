@@ -9,6 +9,7 @@ import { FreeMode} from 'swiper/modules';
 import 'swiper/css';
 import CustomButton from '../componenets/designLayouts/CustomButton';
 import RecommendedButton from '../componenets/designLayouts/RecommendedButton';
+import RecommendedProducts from '../componenets/RecommendedProducts';
 
 const ProductDetail = ({}) => {
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
@@ -162,7 +163,8 @@ const ProductDetail = ({}) => {
       <div className='mt-4'>
         <RecommendedButton text={'You might also like'} button1='Recommended' button2='Recently Viewed'/>
 
-        <div>
+        <div className=''>
+          <RecommendedProducts products={products}/>
         </div>
       </div>
       
