@@ -9,7 +9,6 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/scrollbar';
-import { Link } from 'react-router-dom';
 import useFetchHook from '../lib/helpers/useFetchHook';
 
 
@@ -62,24 +61,12 @@ const WeekTrend = () => {
                 slidesPerView="auto"
                
             >
-                {/* {data?.map((product, index) => (
-                    <SwiperSlide key={index}  className="min-w-[200px] max-w-[250px]">
-                      <div className='grid grid-rows-1'>
-                        <Link to={`/products/${product.id}/${product.slug}`}>
-                            <NewProductCard product={product} index={index} />
-                        </Link>
-                          
-                      </div>
-                    </SwiperSlide>
-                ))} */}
                 {products
                     ?.filter((product) => product?.images?.length > 0)
                     .map((product, index) => (
                         <SwiperSlide key={index} className="min-w-[200px] max-w-[250px]">
                         <div className="grid grid-rows-1">
-                            <Link to={`/products/${product.id}/${product.slug}`}>
                             <NewProductCard product={product} index={index} />
-                            </Link>
                         </div>
                         </SwiperSlide>
                     ))}
