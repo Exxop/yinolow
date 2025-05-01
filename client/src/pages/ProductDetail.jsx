@@ -143,8 +143,8 @@ const ProductDetail = ({}) => {
     
             <div className='materialWashingDirect sm:mt-0.5 lg:mt-3 border-t-[0.1px] border-gray-300 pt-2'>
               <p className='text-[12px] sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold mt-1 lg:mt-0 lg:mb-1 mb-3'><span>Materials And Washing Directions</span></p>
-              {product.material.map((material) => (
-                <ul className='list-disc pl-4'>
+              {product.material.map((material, index) => (
+                <ul key={index} className='list-disc pl-4'>
                   <li className='font-inter font-black text-[12px] sm:text-[10.5px] lg:text-[10px] opacity-70 tracking-normal leading-4.5 lg:leading-3.5'>{material}</li>
                 </ul>
               ))}
