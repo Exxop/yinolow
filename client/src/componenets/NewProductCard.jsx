@@ -4,79 +4,107 @@ import { FaAngleLeft } from "react-icons/fa";
 import { FaAngleRight } from "react-icons/fa";
 
 import ImageBox from './designLayouts/ImageBox';
+import { Link } from 'react-router-dom';
 
 
 const NewProductCard = ({ product, index, wrapperClass='' }) => {
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [hoverPreviewIndex, setHoverPreviewIndex] = useState(null);
 
     // Function to prevent default drag behavior
     const handleDragStart = (e) => {
       e.preventDefault();  
     };
 
+    // Determine which image to show:
+    const getImageToShow = () => {
+      if (isHovering && product.images.length > 1) {
+        const nextIndex = (currentImageIndex + 1) % product.images.length;
+        return product.images[nextIndex];
+      }
+      return product.images[currentImageIndex];
+    };
+
+    //Determine next and previous image using righ/left arrows
+    const showNextImage = () => {
+      setCurrentImageIndex((prev) => (prev + 1) % product.images.length);
+    }
+
+    const showPreviousImage = () => {
+      setCurrentImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length)
+    }
+
   return (
     <div key={index} className={`mb-5 ${wrapperClass}`}>
-    {/* <div key={index} className='m:w-[190px] md:w-[245px] sm:w-[224px] mb-5'> */}
-
-      {/* <div className={`group mb-1 
-      relative overflow-hidden 
-      m:w-[190px] m:h-[240px] 
-      sm:w-[224px] sm:h-[280px] 
-      md:w-[245px] md:h-[316px] 
-      lg:h-[316px] lg:w-[248px]
-      ${wrapperClass}`
-    } */}
-
-      {/* <div className={`group mb-1 
-      relative overflow-hidden 
-      w-full aspect-[3/4] max-w-[250px] mx-auto
-      `} */}
     <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] ${wrapperClass}`}
 
       onMouseEnter={() => setIsHovering(true)} 
       onMouseLeave={() => setIsHovering(false)}>
-          <ImageBox
-            imgSrc={isHovering && product.images.length > 1 ? product?.images[1] : product.images[0]}
-            className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag'
-            // draggable="true"  // Makes the image draggable
-            onDragStart={handleDragStart} 
-          />
+          <Link to={`/products/${product.id}/${product.slug}`}>
+            <ImageBox
+              imgSrc={getImageToShow()}
+              // imgSrc={
+              //   isHovering && hoverPreviewIndex !== null
+              //   ? product.images[hoverPreviewIndex]
+              //   : product.images[currentImageIndex]
+              // }
+              className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag '
+              // draggable="true"  // Makes the image draggable
+              onDragStart={handleDragStart} 
+              onMouseEnter={() => setIsHovering(true)}
+              onMouseLeave={() => setIsHovering(false)}
+            />
+          </Link>
           <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
           <p className='lg:hidden absolute bottom-5 right-5 text-[13px] opacity-60 cursor-pointer'><FaPlus /></p>
 
-          <div className='absolute bottom-10.5 flex justify-between w-full h-6'>
-            <p className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-200 rounded-full bg-stone-50 lg:flex ml-3 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}><FaAngleLeft /></p>                  
-            <p className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-200 rounded-full bg-stone-50 lg:flex mr-3 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}`}><FaAngleRight /></p> 
+          <div className='next-picture absolute bottom-11.5 flex justify-between w-full h-6'>
+            <p 
+            onClick={(e) => {
+              e.stopPropagation(); // prevent bubbling to parent
+              e.preventDefault()
+              showPreviousImage();
+            }}
+            className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-300 rounded-full bg-white lg:flex ml-4 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}>
+              <FaAngleLeft /></p>                  
+            <p 
+            onClick={(e) => {
+              e.stopPropagation(); // prevent bubbling to parent
+              e.preventDefault()
+              showNextImage();
+            }}
+            
+            className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-300 rounded-full bg-white lg:flex mr-4 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}`}><FaAngleRight /></p> 
           </div>
-          
-          <div className={`hidden absolute lg:flex flex-col justify-center inset-0  w-full transform transition-all duration-500 ease-in-out
-           ${
-            hoverDressSizes
-              ? 'translate-y-22'
-              : isHovering
-              ? 'translate-y-45'
-              : 'translate-y-55'
-            }
-          
-           `}
-
-          
-           >
-              <div className={`w-57 z-1 h-auto lg:inline-block items-center text-center space-x-1 bg-stone-50 rounded-[10px] transform translate-x-3 transition-all duration-500 ease-in-out cursor-pointer`}
+     
+          <div className={`
+              absolute bottom-[0px] 
+              w-[calc(100%-30px)] mx-[15px]
+              transition-transform duration-300 ease-in-out
+               ${hoverDressSizes
+                  ? 'translate-y-[-13px]' // fully shown, with 3px gap
+                  : isHovering
+                  ? 'translate-y-[calc(100%-34px)]' // show 8px slice of the top of the child div
+                  : 'translate-y-full' // fully hidden
+                }
+            `}
+            >
+              <div className={`hidden w-full z-1 lg:inline-block items-center text-center space-x-1 bg-white rounded-[10px] transform transition-all duration-500 ease-in-out border-1 border-gray-300 px-2 cursor-pointer`}
                 onMouseEnter={() => setHoverDressSizes(true)} 
                 onMouseLeave={() => setHoverDressSizes(false)}
             >
 
-                <div className=' border-b-1 border-gray-200 pt-2 flex justify-between items-center text-center leading-5 px-3'>
+                <div className='border-b-1 border-gray-300 pt-2 flex justify-between items-center text-center leading-5'>
                   <span className='capitalize text-[9px] text-black font-sync font-semibold mb-1'>QUICK ADD</span>
-                  <p className='mb-1 text-[10px] text-black font-bold p-1 rounded-[3px] hover:bg-[rgba(13,13,13,0.5)]'><FaPlus /></p>
+                  <p className='mb-1 text-[10px] text-black font-bold p-1 rounded-[0px] hover:bg-[rgba(13,13,13,0.5)]'><FaPlus /></p>
                 </div>
 
                   {['SM', 'M', 'L', 'XL','XS','XXS','XXL'].map((size) => (
                     <button
                       key={size}
-                      className={`w-8 h-8 text-black font-inter font-semibold text-[10px] hover:bg-[rgba(13,13,13,0.2)] text-opacity-[80] m-1 rounded-lg focus:outline-none cursor-pointer ${hoverDressSizes ? 'inline-block opacity-100' : ''}`}
+                      className={`w-9 h-9 text-black font-inter font-semibold text-[9px] hover:bg-[rgba(13,13,13,0.2)] text-opacity-[80] m-1 rounded-sm focus:outline-none cursor-pointer ${hoverDressSizes ? 'inline-block opacity-100' : ''}`}
                       // onClick={() => addToCart(size)} // Call a function when clicked
                     >
                       {size}
@@ -89,14 +117,17 @@ const NewProductCard = ({ product, index, wrapperClass='' }) => {
 
       <div>
           <h3 className='text-[14px] font-inter font-semibold opacity-90'>{product.title}</h3>
-          <div className='flex relative items-center text-[10px] font-inter font-bold gap-1 opacity-70'>
-          {/* <p className='text-[10px] font-inter font-bold'>{product?.colors[0]}</p> */}
-          <p className='text-[10px] font-inter font-bold'>Red</p>
-          <span className='absolute bottom-[-1px] left-4.5 text-[18px] mx-1 font-bold'>.</span>
-          <p className='ml-2'>4</p>
-          <p className='text-[10px] font-inter font-bold'>Colors</p>
+          <h3 className='text-[13.4px] text-black font-inter font-bold capitalize'>Amplify Contour Short 5"</h3>
+          <div className="color-selection flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 leading-none opacity-70">
+            <p>{product.color}</p>
+
+            <span className="text-[18px] font-bold">·</span>
+
+            <p>{product.colors.length}</p>
+            <p>Colors</p>
           </div>
-          <p className='text-[10px] sm:text-[10px] text-black font-inter font-extrabold'>₵{product.price}</p>
+
+          <p className='text-[10px] sm:text-[10px]  opacity-100 tracking-wide font-inter font-bold'>₵{product.price}</p>
       </div>
     </div>
   )
