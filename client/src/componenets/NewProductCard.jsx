@@ -6,7 +6,7 @@ import { FaAngleRight } from "react-icons/fa";
 import ImageBox from './designLayouts/ImageBox';
 
 
-const NewProductCard = ({ product, index }) => {
+const NewProductCard = ({ product, index, wrapperClass='' }) => {
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
 
@@ -16,12 +16,29 @@ const NewProductCard = ({ product, index }) => {
     };
 
   return (
-    <div key={index} className='m:w-[190px] md:w-[245px] sm:w-[224px] mb-5'>
+    <div key={index} className={`mb-5 ${wrapperClass}`}>
+    {/* <div key={index} className='m:w-[190px] md:w-[245px] sm:w-[224px] mb-5'> */}
 
-      <div className='group mb-1 relative overflow-hidden m:w-[190px] sm:w-[224px] md:w-[245px] lg:w-[248px] m:h-[240px] sm:h-[280px] md:h-[316px] lg:h-[316px]' onMouseEnter={() => setIsHovering(true)} onMouseLeave={() => setIsHovering(false)}>
+      {/* <div className={`group mb-1 
+      relative overflow-hidden 
+      m:w-[190px] m:h-[240px] 
+      sm:w-[224px] sm:h-[280px] 
+      md:w-[245px] md:h-[316px] 
+      lg:h-[316px] lg:w-[248px]
+      ${wrapperClass}`
+    } */}
+
+      {/* <div className={`group mb-1 
+      relative overflow-hidden 
+      w-full aspect-[3/4] max-w-[250px] mx-auto
+      `} */}
+    <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] ${wrapperClass}`}
+
+      onMouseEnter={() => setIsHovering(true)} 
+      onMouseLeave={() => setIsHovering(false)}>
           <ImageBox
             imgSrc={isHovering && product.images.length > 1 ? product?.images[1] : product.images[0]}
-            className='image-box h-full object-fit relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag'
+            className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag'
             // draggable="true"  // Makes the image draggable
             onDragStart={handleDragStart} 
           />
