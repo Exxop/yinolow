@@ -40,7 +40,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["wig", "heels"],
 
     },
     {
@@ -57,7 +58,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["wig", "heels"],
 
     },
     {
@@ -74,7 +76,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["wig", "heels"],
 
     },
     {
@@ -91,7 +94,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shoe", "socks"],
 
     },
     {
@@ -108,7 +112,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shoe", "socks"],
 
     },
     {
@@ -125,7 +130,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shoe", "socks"],
 
     },
     {
@@ -142,7 +148,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shoe", "socks"],
 
     },
     {
@@ -159,7 +166,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shoe", "socks"],
 
     },
     {
@@ -176,7 +184,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["underwear", "sleeve"],
 
     },
     {
@@ -193,7 +202,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["underwear", "sleeve"],
 
     },
     {
@@ -210,7 +220,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["underwear", "sleeve"],
 
     },
     {
@@ -227,7 +238,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["Bra", "gym"],
 
     },
     {
@@ -244,7 +256,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["Bra", "gym"],
 
     },
     {
@@ -261,7 +274,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["Bra", "gym"],
 
     },
     {
@@ -278,7 +292,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["condom", "shorts"],
 
     },
     {
@@ -295,7 +310,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["condom", "shorts"],
 
     },
     {
@@ -312,7 +328,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "shorts"],
 
     },
     {
@@ -329,7 +346,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "shorts"],
 
     },
     {
@@ -346,7 +364,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "shorts"],
 
     },
     {
@@ -363,7 +382,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "leggings"],
 
     },
     {
@@ -380,8 +400,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
-
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["leggings", "casual", "cotton"],
     },
     {
         id: 22,
@@ -397,7 +417,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shirt", "cotton"],
 
     },
     {
@@ -414,7 +435,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["cotton"],
 
     },
     {
@@ -431,7 +453,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["shirt", "casual"],
 
     },
     {
@@ -448,7 +471,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "leggings"],
 
     },
     {
@@ -465,7 +489,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "leggings"],
 
     },
     {
@@ -482,7 +507,8 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. '
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "leggings"],
 
     },
 ];
