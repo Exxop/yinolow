@@ -7,10 +7,11 @@ import ImageBox from './designLayouts/ImageBox';
 import { Link } from 'react-router-dom';
 
 
-const NewProductCard = ({ product, index, wrapperClass='' }) => {
+const NewProductCard = ({ product, index, wrapperClass='', onOpen }) => {
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [clickPlusIcon, setClickPlusIcon] = useState(null);
     const [hoverPreviewIndex, setHoverPreviewIndex] = useState(null);
 
     // Function to prevent default drag behavior
@@ -58,7 +59,15 @@ const NewProductCard = ({ product, index, wrapperClass='' }) => {
             />
           </Link>
           <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
-          <p className='lg:hidden absolute bottom-5 right-5 text-[13px] opacity-60 cursor-pointer'><FaPlus /></p>
+          {/* <p className='lg:hidden absolute bottom-5 right-5 text-[13px] opacity-60 cursor-pointer'
+          
+          ><FaPlus /></p> */}
+          <button
+            onClick={onOpen}
+            className='lg:hidden absolute bottom-5 right-5 text-[13px] opacity-60 cursor-pointer'
+          >
+            <FaPlus />
+          </button>
 
           <div className='next-picture absolute bottom-11.5 flex justify-between w-full h-6'>
             <p 
@@ -117,7 +126,7 @@ const NewProductCard = ({ product, index, wrapperClass='' }) => {
 
       <div>
           <h3 className='text-[14px] font-inter font-semibold opacity-90'>{product.title}</h3>
-          <h3 className='text-[13.4px] text-black font-inter font-bold capitalize'>Amplify Contour Short 5"</h3>
+          <h3 className='text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize'>Amplify Contour Short 5"</h3>
           <div className="color-selection flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 leading-none opacity-70">
             <p>{product.color}</p>
 
