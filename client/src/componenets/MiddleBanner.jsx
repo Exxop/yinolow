@@ -6,10 +6,10 @@ import CustomButton from './designLayouts/CustomButton'
 const MiddleBanner = ({ image, propClassName }) => {
   return (
     <div className="w-full px-5 mb-5 z-3">
-      <div className="relative overflow-hidden z-3">
+      <div className="relative overflow-hidden z-3 group">
         <ImageBox 
           imgSrc={image}
-          className="w-full h-auto object-cover transition-transform duration-[1500ms] group-hover:scale-105"
+          className="w-full h-auto object-cover transition-transform duration-[1500ms] group-hover:scale-105 origin-center"
         />
         
         <div className={`absolute inset-0 flex flex-col px-5 ${propClassName}`}>
