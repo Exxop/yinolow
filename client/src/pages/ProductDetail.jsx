@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 // import useFetchHook from '../lib/helpers/useFetchHook';
 import { useParams } from 'react-router-dom';
 import { products } from '../assets';
@@ -17,6 +17,28 @@ const ProductDetail = ({}) => {
     const product = products.find((p) => p.id === parseInt(id));
     const [selectedColor, setSelectedColor] = useState(product.colors[0]);
     const [selectedSize, setSelectedSize] = useState(null);
+    const [activeTab, setActiveTab] = useState('recommended');
+    const [recentlyViewed, setRecentlyViewed] = useState([]);
+    const [active, setActive] = useState('recommended');
+
+    const recommended = products.filter(p => 
+      p.id !== product.id &&  // exclude current product
+      p.tags?.some(tag => product.tags?.includes(tag))
+    );
+
+    
+    React.useEffect(() => {
+      if (!product) return;
+      const viewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+      const filtered = viewed.filter((p) => p.id !== product.id);
+      const updated = [product, ...filtered].slice(0, 10) ;// limit to 10
+      localStorage.setItem('recentlyViewed', JSON.stringify(updated));
+    }, [product]);
+
+    useEffect(() => {
+      const stored = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+      setRecentlyViewed(stored);
+    }, [activeTab]);
 
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/${id}`)
   return (
@@ -160,16 +182,22 @@ const ProductDetail = ({}) => {
 
         </div>
       </div>
+      {/* Recommended and recently Viewed  */}
       <div className='mt-4'>
-        <RecommendedButton text={'You might also like'} button1='Recommended' button2='Recently Viewed'/>
+        <RecommendedButton
+          text={'You might also like'}
+           button1='Recommended' 
+           button2='Recently Viewed'
+          active={activeTab}
+          setActive={setActiveTab}
+          />
 
         <div className=''>
-          <RecommendedProducts products={products}/>
+          {/* <RecommendedProducts products={products}/> */}
+          <RecommendedProducts products={activeTab === 'recommended' ? recommended : recentlyViewed}/>
         </div>
       </div>
       
-    
-    
     </>
    
   )
