@@ -11,11 +11,11 @@ import CustomButton from '../componenets/designLayouts/CustomButton';
 import RecommendedButton from '../componenets/designLayouts/RecommendedButton';
 import RecommendedProducts from '../componenets/RecommendedProducts';
 
-const ProductDetail = ({}) => {
+const ProductDetail = ({product: propProduct }) => {
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
     const { id }= useParams();
-    const product = products.find((p) => p.id === parseInt(id));
-    const [selectedColor, setSelectedColor] = useState(product.colors[0]);
+    const product = propProduct || products.find((p) => p.id === parseInt(id));
+    const [selectedColor, setSelectedColor] = useState(product.color);
     const [selectedSize, setSelectedSize] = useState(null);
     const [activeTab, setActiveTab] = useState('recommended');
     const [recentlyViewed, setRecentlyViewed] = useState([]);
@@ -43,8 +43,10 @@ const ProductDetail = ({}) => {
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/${id}`)
   return (
     <>
-      <div className='realtive min-h-screen'>
-        <div className='h-screen'>
+     {/* min-h-screen */}
+      <div className='relative'>
+        {/* h-screen  */}
+        <div className=''>
           <Swiper
             grabCursor={true}
             freeMode={true}
