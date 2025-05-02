@@ -6,7 +6,8 @@ const RecommendedProducts = ({ products }) => {
   return (
     <div className='
         grid
-        gap-5
+        gap-x-5
+        lg:gap-y-5
         px-4
         max-w-[1440px] 
         grid-cols-2 
