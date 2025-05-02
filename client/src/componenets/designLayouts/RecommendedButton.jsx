@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 
-const RecommendedButton = ({text, button1, button2}) => {
-     const [active , setActive] = useState('recommended');
+// onTabChange, activeTab
+const RecommendedButton = ({text, button1, button2, active, setActive }) => {
+  const [activeTab, setActiveTab] = useState('recommended');
      
   return (
     // <div className='flex justify-between sm:items-center px-5 mb-5 m:bg-rose-400 sm:bg-blue-300 md:bg-yellow-300 lg:bg-gray-200 xl:bg-red-800'>
@@ -67,6 +68,7 @@ const RecommendedButton = ({text, button1, button2}) => {
             </button>
             <button
               onClick={() => setActive('recently viewed')}
+             
               className="flex-1 py-1 text-center font-semibold rounded-full transition-all duration-300 cursor-pointer"
             >
               {button2}
