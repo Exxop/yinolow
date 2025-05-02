@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import ShopGenders from '../componenets/designLayouts/ShopGenders';
 import WeekTrend from '../componenets/WeekTrend';
 import Trending from '../componenets/designLayouts/Trending';
@@ -10,6 +10,19 @@ import MiniProducts from '../componenets/MiniProducts';
 
 
 const Home = () => {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  // user clicks plus icon on product
+  const handleOpenModal = (product) => {
+    setSelectedProduct(product);
+    console.log('click')
+  };
+
+  const handleCloseModal = () => {
+    setSelectedProduct(null);
+  };
+
+
   return (
     <>
       <ShopGenders 
@@ -21,7 +34,7 @@ const Home = () => {
         ]} 
         info='Shop All'
       />
-      <WeekTrend />
+      <WeekTrend onProductClick={handleOpenModal}/>
       <Trending gender="Women's" text="POPULAR RIGHT NOW"/>
       <CategoryTrend collections={collectionsWomen}/>
       <MiddleBanner 
@@ -44,6 +57,19 @@ const Home = () => {
         info='Shop All'
       />
       <MiniProducts />
+
+      {/* Modal Overlay with less opacity */}
+      {selectedProduct && (
+        <div
+        className="fixed inset-0 bg-opacity-1 z-9999"
+        onClick={handleCloseModal}
+        style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }} // Using rgba for transparency
+
+        >
+          {/* Content inside the modal */}
+          <pROD
+        </div>
+      )}
     </>
   )
 }
