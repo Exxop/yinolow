@@ -12,7 +12,7 @@ import 'swiper/css/scrollbar';
 import useFetchHook from '../lib/helpers/useFetchHook';
 
 
-const WeekTrend = () => {
+const WeekTrend = ({ onProductClick }) => {
     const [spaceBetweenValue, setSpaceBetweenValue] = useState(0);
 
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/`)
@@ -66,7 +66,11 @@ const WeekTrend = () => {
                     .map((product, index) => (
                         <SwiperSlide key={index} className="min-w-[200px] max-w-[250px]">
                         <div className="grid grid-rows-1">
-                            <NewProductCard product={product} index={index} />
+                            <NewProductCard 
+                                product={product} 
+                                index={index} 
+                                onOpen={() => onProductClick(product)}
+                            />
                         </div>
                         </SwiperSlide>
                     ))}
