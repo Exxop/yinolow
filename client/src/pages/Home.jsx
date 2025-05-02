@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import ShopGenders from '../componenets/designLayouts/ShopGenders';
 import WeekTrend from '../componenets/WeekTrend';
 import Trending from '../componenets/designLayouts/Trending';
@@ -6,6 +6,8 @@ import CategoryTrend from '../componenets/CategoryTrend';
 import { collectionsWomen, collectionsMen, middleBanner0, middleBanner1 } from '../assets';
 import MiddleBanner from '../componenets/MiddleBanner';
 import MiniProducts from '../componenets/MiniProducts';
+import ProductDetail from './ProductDetail';
+import Footer from '../componenets/Footer';
 
 
 
@@ -21,6 +23,22 @@ const Home = () => {
   const handleCloseModal = () => {
     setSelectedProduct(null);
   };
+
+  // lock the background scroll when overlay maodal activated
+  useEffect(() => {
+    // Run only in browser
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      if (selectedProduct) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+  
+      return () => {
+        document.body.style.overflow = '';
+      };
+    }
+  }, [selectedProduct]);
 
 
   return (
@@ -61,13 +79,20 @@ const Home = () => {
       {/* Modal Overlay with less opacity */}
       {selectedProduct && (
         <div
-        className="fixed inset-0 bg-opacity-1 z-9999"
+        className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden"
         onClick={handleCloseModal}
         style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }} // Using rgba for transparency
 
         >
           {/* Content inside the modal */}
-          <pROD
+          <div 
+          className='relative mt-16 rounded-t-lg w-full bg-white overflow-y-auto max-h-[90vh]'
+          onClick={(e) => e.stopPropagation()}
+          >
+            <ProductDetail product={selectedProduct}/>
+            <div className='pb-3 h-4'></div>
+          </div>
+          
         </div>
       )}
     </>
