@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useOutletContext } from 'react-router-dom';
 import ShopGenders from '../componenets/designLayouts/ShopGenders';
 import WeekTrend from '../componenets/WeekTrend';
 import Trending from '../componenets/designLayouts/Trending';
@@ -8,10 +9,12 @@ import MiddleBanner from '../componenets/MiddleBanner';
 import MiniProducts from '../componenets/MiniProducts';
 import ProductDetail from './ProductDetail';
 import ModalOverlay from '../componenets/designLayouts/ModalOverlay';
+import SearchModalOverlay from '../componenets/designLayouts/SearchModalOverlay';
 
 
 
-const Home = () => {
+const Home = ({ search }) => {
+  const { clickSearch, handleCloseSearchModal } = useOutletContext();
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   // user clicks plus icon on product
@@ -57,7 +60,7 @@ const Home = () => {
         ]} 
         info='Shop All'
       />
-      <MiniProducts />
+      <MiniProducts onProductClick={handleOpenModal}/>
 
       {/* Modal Overlay with less opacity */}
       {selectedProduct && (
@@ -65,6 +68,14 @@ const Home = () => {
             <ProductDetail product={selectedProduct}/>
         </ModalOverlay>
       )}
+
+      {clickSearch && (
+        <SearchModalOverlay onClose={handleCloseSearchModal}>
+
+        </SearchModalOverlay>
+      )}
+      
+      
     </>
   );
 };
