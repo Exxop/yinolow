@@ -10,6 +10,8 @@ import 'swiper/css';
 import CustomButton from '../componenets/designLayouts/CustomButton';
 import RecommendedButton from '../componenets/designLayouts/RecommendedButton';
 import RecommendedProducts from '../componenets/RecommendedProducts';
+import useOnScreenHook from '../lib/helpers/useOnScreenHook';
+import useIsMobile from "../lib/helpers/screenDetection"
 
 const ProductDetail = ({product: propProduct }) => {
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
@@ -19,14 +21,23 @@ const ProductDetail = ({product: propProduct }) => {
     const [selectedSize, setSelectedSize] = useState(null);
     const [activeTab, setActiveTab] = useState('recommended');
     const [recentlyViewed, setRecentlyViewed] = useState([]);
-    const [active, setActive] = useState('recommended');
+    // const [visible, setVisible] = useState(false);
+    const [setRef, visible] = useOnScreenHook({threshold: 0})
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
+    const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 1024);
+    const isMobiles = useIsMobile(); // true if screen <= 600
 
+
+
+    
+
+    // filter recommended data based on product tags
     const recommended = products.filter(p => 
       p.id !== product.id &&  // exclude current product
       p.tags?.some(tag => product.tags?.includes(tag))
     );
 
-    
+    // recently viewed data stored in localstorage
     React.useEffect(() => {
       if (!product) return;
       const viewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
@@ -35,10 +46,27 @@ const ProductDetail = ({product: propProduct }) => {
       localStorage.setItem('recentlyViewed', JSON.stringify(updated));
     }, [product]);
 
+    // stored recently viewed data to useState
     useEffect(() => {
       const stored = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
       setRecentlyViewed(stored);
     }, [activeTab]);
+
+    useEffect(() => {
+      const handleResize = () => {
+        setIsMobile(window.innerWidth <= 600);
+        setIsLargeScreen(window.innerWidth >= 1024);
+      };
+      window.addEventListener("resize", handleResize);
+      return () => window.removeEventListener("resize", handleResize);
+    }, []);
+
+    // 
+    // useEffect(() => {
+    //   const observer = new IntersectionObserver(([entry]) => {
+    //     setVisible(entry.isIntersecting);
+    //   })
+    // })
 
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/${id}`)
   return (
@@ -57,7 +85,7 @@ const ProductDetail = ({product: propProduct }) => {
 
             {product.images.map((image, index) => (
               <SwiperSlide key={index} className='!w-[500px] active:cursor-grabbing'>
-                <ImageBox imgSrc={image} className='object-cover h-full w-[500px]'/>
+                <ImageBox imgSrc={image} width={500} className='object-cover h-full w-[500px]'/>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -110,7 +138,7 @@ const ProductDetail = ({product: propProduct }) => {
               </div>
             </div>
             <div className='sizeSelection'>
-              <div className='mb-3.5 lg:mb-2'>
+              <div ref={setRef} className='mb-3.5 lg:mb-2'>
                 <p className='sm:text-[10px] text-[11.5px] lg:text-[10px] font-inter font-bold tracking-wide text-black'><span>Size Guide</span></p>
               </div>
               {allSizes.map((size) => {
@@ -119,6 +147,7 @@ const ProductDetail = ({product: propProduct }) => {
 
                 return (
                   <button
+                    // ref={setRef}
                     key={size}
                     onClick={() => isAvailable && setSelectedSize(size)}
                     disabled={!isAvailable}
@@ -151,19 +180,42 @@ const ProductDetail = ({product: propProduct }) => {
               />
             </div>
 
-            {/* For small screens: fixed at bottom center */}
-            <div className="fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-50 lg:hidden flex justify-center">
-            <CustomButton 
-              text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
-              bgColor='bg-black' 
-              textColor='text-white' 
-              padding='py-3' 
-              textSize='text-[15px]'
-              minWidth='min-w-[400px]'
-              paddingY='py-5.5'
-              border='border-1'
-            />
-          </div>
+            {/* Button for small screens: fixed at bottom center */}
+            {/* <div className="fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-50 lg:hidden flex justify-center">
+              <CustomButton 
+                text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
+                bgColor='bg-black' 
+                textColor='text-white' 
+                padding='py-3' 
+                textSize='text-[15px]'
+                minWidth='min-w-[360px] md:min-w-[400px]'
+                paddingY='py-4 md:py-4.5'
+                border='border-1'
+              />
+            </div> */}
+           {!isLargeScreen && (isMobile ? visible : true) && (
+              <div 
+              className={`
+                fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-50
+                lg:hidden flex justify-center
+                transition-all duration-500 ease-in-out
+                ${isMobiles && visible ? 'translate-y-0 opacity-100' : isMobiles ? 'translate-y-20 opacity-0 pointer-events-none' : ''}
+              `}  
+              >
+                <CustomButton 
+                  text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
+                  bgColor='bg-black' 
+                  textColor='text-white' 
+                  padding='py-3' 
+                  textSize='text-[15px]'
+                  minWidth='min-w-[360px] md:min-w-[400px]'
+                  paddingY='py-4 md:py-4.5'
+                  border='border-1'
+                />
+              </div>
+            )}
+
+
     
             <div className='materialWashingDirect sm:mt-0.5 lg:mt-3 border-t-[0.1px] border-gray-300 pt-2'>
               <p className='text-[12px] sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold mt-1 lg:mt-0 lg:mb-1 mb-3'><span>Materials And Washing Directions</span></p>
