@@ -26,10 +26,10 @@ const WeekTrend = ({ onProductClick }) => {
         console.log('Window width:', width);
         if (width < 600) {
             // setSpaceBetweenValue(-35);
-            setSpaceBetweenValue(-45);
+            setSpaceBetweenValue(10);
         } else if (width >= 600 && width < 727) {
             // setSpaceBetweenValue(16);
-            setSpaceBetweenValue(-10);
+            setSpaceBetweenValue(10);
         } else if (width >= 727 && width < 983) {
             setSpaceBetweenValue(16);
         } else if (width >= 984 && width < 1239) {
@@ -58,7 +58,15 @@ const WeekTrend = ({ onProductClick }) => {
     }, []);
 
     return (
-        <div className='w-full px-5 overflow-auto flex scrollbar-hide'>
+        <div className='
+        w-full
+        h-full
+        px-5 
+        overflow-x-auto 
+        flex 
+        scrollbar-hide 
+        ' 
+        >
             <Swiper
                 key={spaceBetweenValue}
                 spaceBetween={spaceBetweenValue}
@@ -72,13 +80,28 @@ const WeekTrend = ({ onProductClick }) => {
                 {products
                     ?.filter((product) => product?.images?.length > 0)
                     .map((product, index) => (
-                        <SwiperSlide key={index} className="min-w-[200px] max-w-[250px]">
+                        // <SwiperSlide key={index} className="min-w-[200px] max-w-[250px] max-h-[314px]">
+                        
+                        <SwiperSlide key={index} className="!w-auto flex items-start min-h-fit h-fit">
                         <div className="grid grid-rows-1">
                             <NewProductCard 
                                 product={product} 
                                 index={index} 
                                 onOpen={() => onProductClick(product)}
                                 isLoading={loading}
+                                wrapperClass='
+                                w-[199px] h-[249px]
+                                sm:w-[222px] sm:h-[280px]
+                                md:w-[249px] md:h-[314px]
+                                '
+
+                                // wrapperClass='
+                                // w-[197px]
+                                // sm:w-[222px]
+                                // md:w-[249px]
+                                // aspect-[3/4]  // Or whatever ratio works for you
+                                // max-h-[314px]  // Optional cap
+                                // '
                             />
                         </div>
                         </SwiperSlide>
