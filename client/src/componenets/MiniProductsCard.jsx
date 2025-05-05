@@ -5,7 +5,7 @@ import { Skeleton } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 
-const MiniProductsCard = ({ product, index, isLoading=false }) => {
+const MiniProductsCard = ({ product, index, isLoading=false, onOpen }) => {
     const [isHovering, setIsHovering] = useState(false);
 
     // Function to prevent default drag behavior
@@ -16,8 +16,25 @@ const MiniProductsCard = ({ product, index, isLoading=false }) => {
   return (
 
     <div key={index} 
-    className='w-[125px] h-[185px] m:w-[101px] m:h-[130px] sm:w-[133px] sm:h-[160px] md:h-[163px]
-        lg:w-[152px] lg:h-[187px] touch-pan-y'
+    // className='
+    // w-[125px] h-[185px]
+    //  m:w-[125px] m:h-[160px] 
+    // sm:w-[135px] sm:h-[170px] 
+    // md:w-[149px] md:h-[188px]
+    // lg:w-[152px] lg:h-[190px] 
+    // touch-pan-y'
+        className='
+        w-[60px] h-[80px]
+        m:w-[65px] m:h-[80px] 
+        ms:w-[92px] ms:h-[120px]
+        msl:w-[100px] msl:h-[135px]
+        ml:w-[125px] ml:h-[160px]
+        sm:w-[135px] sm:h-[170px] 
+        md:w-[149px] md:h-[188px]
+        lg:w-[152px] lg:h-[190px] 
+        touch-pan-y
+        '
+    // className="w-full aspect-[4/5] max-w-[152px] touch-pan-y"
     >
         <div className='relative w-full h-full'
             onMouseEnter={() => setIsHovering(true)}
@@ -45,13 +62,21 @@ const MiniProductsCard = ({ product, index, isLoading=false }) => {
                 <Link to={`/products/${product.id}/${product.slug}`}>
                     <ImageBox
                         imgSrc={isHovering && product.images.length > 1 ? product?.images[1] : product.images[0]}
-                        className='image-box h-full w-full object-fit relative object-cover border-1 border-gray-300 rounded-[10px] m:rounded-[8px] no-drag'
+                        className='image-box h-full w-full relative object-cover border-1 border-gray-300 rounded-[10px] m:rounded-[8px] no-drag'
                         onDragStart={handleDragStart} 
                     />
                 </Link>
-                <p className='absolute bottom-3 right-2.5 text-[12px] opacity-60 cursor-pointer'>
+                <button
+                    onClick={onOpen}
+                    className='absolute 
+                    bottom-0 right-0 
+                    ml:bottom-0.5 ml:right-0.5 
+                    text-[12px] p-3 
+                    opacity-60 cursor-pointer'
+                    aria-label="Open product details"
+                >
                     <FaPlus />
-                </p>
+                </button>
             </>
         )}
            
