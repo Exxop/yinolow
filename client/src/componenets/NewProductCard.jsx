@@ -47,7 +47,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
         onMouseLeave={() => setIsHovering(false)}>
 
           {isLoading ? (
-             <div className="relative w-full h-full z-200">
+             <div className="relative w-full h-full">
              <Skeleton
                variant="rectangular"
                width="100%"
@@ -55,12 +55,12 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
                animation="wave"
                sx={{
                  bgcolor: 'grey.400',
-                 zIndex: 200,
+                 zIndex: 100,
                  position: 'relative',
                  borderRadius: '10px',
                }}
              />
-             <div className="absolute inset-0 flex text-[14px] items-center justify-center text-black font-bebas tracking-wider leading-0.5 text-lg z-300">
+             <div className="absolute inset-0 flex text-[14px] items-center justify-center text-black font-bebas tracking-wider leading-0.5 text-lg z-120">
                YINOLOW
              </div>
            </div>
@@ -141,46 +141,11 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             </div>
       </div>
       
-      {/* <div className=''>
-        <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize
-          ${isLoading ? 'mb-0' : 'mb-[1px]'}
-        `}>
-          {isLoading ? 
-          (<Skeleton width="90%" height={15} className="!m-0 !p-0 leading-none" /> ) 
-          : (
-            'Amplify Contour Short 5"'
-          )}
-        </h3>
-
-        {isLoading 
-          ? (
-          <Skeleton width={100} height={5} className="leading-none"/>
-        ) : (
-            <div className={`color-selection flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 leading-none opacity-70
-              `}>
-              <span>{product.color}</span>
-              <span className="text-[18px] font-bold leading-none">·</span>
-              <p className="m-0 p-0">{product?.colors?.length}</p>
-              <span>Colors</span>
-            </div>
-          )
-        }
-
-        <span 
-          className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
-            !isLoading ? 'mt-[4px]' : 'mt-[0px]'
-          }`}>    
-          {isLoading ? <Skeleton width={50} height={8} className="!m-0 !p-0 !mt-0 leading-none"/> : <>₵{product?.price}</>}
-        </span>
-      </div> */}
       <div className="">
         <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize`}>
-          {isLoading ? (
-            // <Skeleton
-            //   width="90%"
-            //   height={15}
-            //   className="!m-0 !p-0 leading-none block " 
-            // />
+          {isLoading 
+          ? 
+          (
             <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
           ) : (
             'Amplify Contour Short 5"'
@@ -192,12 +157,9 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             !isLoading ? 'mt-[0px]' : 'mt-[0px] mb-[1px]'
           }`}
         >
-          {isLoading ? (
-            // <Skeleton
-            //   width="40%"
-            //   height={5}
-            //   className="p-0 leading-none block"
-            // />
+          {isLoading 
+          ? 
+          (
             <Skeleton variant='rectangle' width='40%' height={6} className='mt-1 leading-none' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
           ) : (
             <div className='flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 opacity-70'>
@@ -208,34 +170,14 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             </div>
           )}
         </div>
-        
-
-        {/* {isLoading ? (
-          <Skeleton
-            width={100}
-            height={8}
-            className="!m-0 !p-0 !mt-0 !mb-0 leading-none block"
-          />
-        ) : (
-          <div className="color-selection flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 leading-none opacity-70">
-            <span>{product.color}</span>
-            <span className="text-[18px] font-bold leading-none">·</span>
-            <p className="m-0 p-0">{product?.colors?.length}</p>
-            <span>Colors</span>
-          </div>
-        )} */}
-
+      
         <span
           className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
             !isLoading ? 'mt-[3px]' : ''
           }`}
         >
           {isLoading ? (
-            // <Skeleton
-            //  width="20%"
-            //   height={8}
-            //   className="!m-0 !p-0 !mt-0 leading-none block"
-            // />
+  
             <Skeleton variant='rectangle' width="20%" height={6} className='!m-0 !p-0 !mt-1 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
           ) : (
             <>₵{product?.price}</>
