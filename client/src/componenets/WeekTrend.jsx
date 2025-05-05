@@ -14,6 +14,7 @@ import useFetchHook from '../lib/helpers/useFetchHook';
 
 const WeekTrend = ({ onProductClick }) => {
     const [spaceBetweenValue, setSpaceBetweenValue] = useState(0);
+    const [loading, setLoading] = useState(true);
 
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/`)
     // console.log(data);
@@ -49,6 +50,13 @@ const WeekTrend = ({ onProductClick }) => {
       };
     }, []);
 
+    useEffect(() => {
+        const timer = setTimeout(() => {
+          setLoading(false);
+        }, 300000); // simulate loading for 1.5 seconds
+        return () => clearTimeout(timer);
+    }, []);
+
     return (
         <div className='w-full px-5 overflow-auto flex scrollbar-hide'>
             <Swiper
@@ -70,6 +78,7 @@ const WeekTrend = ({ onProductClick }) => {
                                 product={product} 
                                 index={index} 
                                 onOpen={() => onProductClick(product)}
+                                isLoading={loading}
                             />
                         </div>
                         </SwiperSlide>
