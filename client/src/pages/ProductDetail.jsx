@@ -21,7 +21,6 @@ const ProductDetail = ({product: propProduct }) => {
     const [selectedSize, setSelectedSize] = useState(null);
     const [activeTab, setActiveTab] = useState('recommended');
     const [recentlyViewed, setRecentlyViewed] = useState([]);
-    // const [visible, setVisible] = useState(false);
     const [setRef, visible] = useOnScreenHook({threshold: 0})
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
     const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 1024);
@@ -196,7 +195,7 @@ const ProductDetail = ({product: propProduct }) => {
            {!isLargeScreen && (isMobile ? visible : true) && (
               <div 
               className={`
-                fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-50
+                fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-200
                 lg:hidden flex justify-center
                 transition-all duration-500 ease-in-out
                 ${isMobiles && visible ? 'translate-y-0 opacity-100' : isMobiles ? 'translate-y-20 opacity-0 pointer-events-none' : ''}
@@ -211,6 +210,7 @@ const ProductDetail = ({product: propProduct }) => {
                   minWidth='min-w-[360px] md:min-w-[400px]'
                   paddingY='py-4 md:py-4.5'
                   border='border-1'
+                  
                 />
               </div>
             )}
