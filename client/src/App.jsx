@@ -13,6 +13,10 @@ import FooterLogo from './componenets/FooterLogo';
 import { useRef, useState } from 'react';
 import ProductDetail from './pages/ProductDetail';
 import Hero from './componenets/Hero';
+import 'lazysizes';
+import 'lazysizes/plugins/attrchange/ls.attrchange'; // Optional, watches for attribute changes
+import { SkeletonTheme } from 'react-loading-skeleton';
+
 
 
 
@@ -49,7 +53,7 @@ const router = createBrowserRouter(
 function App() {
   return (
     <div className="font-bodyFont">
-      <RouterProvider router={router} />
+        <RouterProvider router={router} />
     </div>
   )
 };
