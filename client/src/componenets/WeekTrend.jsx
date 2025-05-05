@@ -53,7 +53,7 @@ const WeekTrend = ({ onProductClick }) => {
     useEffect(() => {
         const timer = setTimeout(() => {
           setLoading(false);
-        }, 300000); // simulate loading for 1.5 seconds
+        }, 3000); // simulate loading for 1.5 seconds
         return () => clearTimeout(timer);
     }, []);
 
