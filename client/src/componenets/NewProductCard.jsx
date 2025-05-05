@@ -1,6 +1,4 @@
 import React, { useState } from 'react'
-// import Skeleton from 'react-loading-skeleton';
-import 'react-loading-skeleton/dist/skeleton.css';
 import { Skeleton } from "@mui/material"
 
 import { FaPlus } from 'react-icons/fa6';
@@ -41,8 +39,8 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
     }
 
   return (
-    <div key={index} className={`mb-5 ${wrapperClass}`}>
-      <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] ${wrapperClass}`}
+    <div key={index} className={`mb-5 !bg-white`}>
+      <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] touch-pan-x ${wrapperClass}`}
         onMouseEnter={() => setIsHovering(true)} 
         onMouseLeave={() => setIsHovering(false)}>
 
@@ -80,7 +78,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
             <button
               onClick={onOpen}
-              className='lg:hidden absolute bottom-5 right-5 p-3 text-[13px] opacity-60 cursor-pointer hover:bg-gray-100 rounded-full transition'
+              className='lg:hidden absolute bottom-5 right-5 md:bottom-2 md:right-2 p-3 text-[13px] opacity-60 cursor-pointer hover:bg-gray-100 rounded-full transition'
               aria-label="Open product details"
             >
               <FaPlus />
@@ -141,14 +139,14 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             </div>
       </div>
       
-      <div className="">
+      <div className=" ">
         <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize`}>
           {isLoading 
           ? 
           (
             <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
           ) : (
-            'Amplify Contour Short 5"'
+            'Amplif Contour Short 5"'
           )}
         </h3>
 
