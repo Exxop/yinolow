@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 
 const MiniProducts = () => {
     const [spaceBetweenValue, setSpaceBetweenValue] = useState(0); 
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         console.log('useEffect ran');
@@ -51,6 +52,13 @@ const MiniProducts = () => {
             console.log('resize listener removed');
         };
     }, []);
+
+    useEffect(() => {
+            const timer = setTimeout(() => {
+              setLoading(false);
+            }, 3000); // simulate loading for 1.5 seconds
+            return () => clearTimeout(timer);
+    }, []);
  
   return ( 
      // testing old self
@@ -73,9 +81,9 @@ const MiniProducts = () => {
             <div className="grid grid-rows-2 md:gap-y-3.5 sm:gap-y-4 z-3 cursor-pointer">
               {/* <Link to={`/products/${product.id}/${product.slug}`}>
               </Link> */}
-              <MiniProductsCard product={products[i * 2]} index={i * 2} />
+              <MiniProductsCard product={products[i * 2]} index={i * 2} isLoading={loading}/>
               {products[i * 2 + 1] && (
-                <MiniProductsCard product={products[i * 2 + 1]} index={i * 2 + 1} />
+                <MiniProductsCard product={products[i * 2 + 1]} index={i * 2 + 1} isLoading={loading}/>
               )}
             </div>
           </SwiperSlide>
