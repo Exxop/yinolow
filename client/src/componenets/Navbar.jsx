@@ -8,7 +8,7 @@ import { IoSearch } from "react-icons/io5";
 import { PiBagSimpleBold } from "react-icons/pi";
 
 
-const Navbar = () => {
+const Navbar = ({ onSearchClick }) => {
   const [hovered, setHovered] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -65,7 +65,13 @@ const Navbar = () => {
           </div>
 
           <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
-            <IoSearch  className={`font-extrabold font-inter text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
+            <button
+            onClick={onSearchClick}
+              className={`font-extrabold font-inter text-xl cursor-pointer ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}
+            >
+               <IoSearch  />
+            </button>
+           
             <div className='relative'>
               <PiBagSimpleBold  className={`font-inter font-extrabold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
               <span className='absolute right-0 top-1 text-[10px] text-black font-inter font-bold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-300 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>1</span>
