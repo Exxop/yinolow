@@ -41,7 +41,7 @@ const ModalOverlay = ({ onClose, children }) => {
             
             {/* Content inside the modal */}
             <div 
-            className='relative mt-16 rounded-t-lg w-full bg-white overflow-y-auto max-h-[90vh]'
+            className='relative mt-16 !rounded-t-[22px] w-full lg:rounded-none overflow-y-auto max-h-[90vh]'
             onClick={(e) => e.stopPropagation()}
             >
                 {children}
