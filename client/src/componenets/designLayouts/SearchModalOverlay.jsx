@@ -41,7 +41,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
             className='relative mt-16 !rounded-t-[22px] w-full lg:rounded-none overflow-y-auto max-h-[90vh]'
             onClick={(e) => e.stopPropagation()}
             >
-                <div className='bg-blue'>
+                {/* <div className='bg-blue'>
                     <div>
                         <input
                             type="text"
@@ -58,7 +58,8 @@ const SearchModalOverlay = ({ onClose, children }) => {
                     <h3 className='uppercase'>Trending Products</h3>
                     {children}
                 </div>
-                <div className='pb-3 h-4'></div>
+                <div className='pb-3 h-4'></div> */}
+                {children}
             </div>
         </div>
     </>
