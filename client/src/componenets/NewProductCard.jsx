@@ -9,7 +9,7 @@ import ImageBox from './designLayouts/ImageBox';
 import { Link } from 'react-router-dom';
 
 
-const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false }) => {
+const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false, grid = false }) => {
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -39,7 +39,10 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
     }
 
   return (
-    <div key={index} className={`mb-5 !bg-white`}>
+    <div 
+      key={index} 
+      className={`${grid ? '' : 'mb-5'} !bg-white`}
+    >
       <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] touch-pan-x ${wrapperClass}`}
         onMouseEnter={() => setIsHovering(true)} 
         onMouseLeave={() => setIsHovering(false)}>
@@ -75,10 +78,26 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             </Link>
           )}
             
-            <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
+            {!grid && (
+              <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
+            )}
+            
+
             <button
               onClick={onOpen}
-              className='lg:hidden absolute bottom-5 right-5 md:bottom-2 md:right-2 p-3 text-[13px] opacity-60 cursor-pointer hover:bg-gray-100 rounded-full transition'
+              className='
+              lg:hidden
+              absolute 
+              bottom-5 right-5 
+              m:bottom-[0.5px] m:right-[0.5px] 
+              sm:bottom-[4px] sm:right-[4px]
+              md:bottom-2 md:right-2 
+              p-3 
+              text-[13px] 
+              opacity-60 cursor-pointer
+              hover:bg-gray-100 
+              rounded-full 
+              transition'
               aria-label="Open product details"
             >
               <FaPlus />
@@ -138,50 +157,52 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
 
             </div>
       </div>
-      
-      <div className=" ">
-        <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize`}>
-          {isLoading 
-          ? 
-          (
-            <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
-          ) : (
-            'Amplif Contour Short 5"'
-          )}
-        </h3>
+      {/* use grid boolean to hide product info for ONLY four grid feature  */}
+      {!grid && (
+        <div className=" ">
+          <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize`}>
+            {isLoading 
+            ? 
+            (
+              <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
+            ) : (
+              'Amplif Contour Short 5"'
+            )}
+          </h3>
 
-        <div
-          className={` ${
-            !isLoading ? 'mt-[0px]' : 'mt-[0px] mb-[1px]'
-          }`}
-        >
-          {isLoading 
-          ? 
-          (
-            <Skeleton variant='rectangle' width='40%' height={6} className='mt-1 leading-none' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
-          ) : (
-            <div className='flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 opacity-70'>
-              <span>{product.color}</span>
-              <span className="text-[18px] font-bold leading-none">·</span>
-              <p className="p-0">{product?.colors?.length}</p>
-              <span>Colors</span>
-            </div>
-          )}
+          <div
+            className={` ${
+              !isLoading ? 'mt-[0px]' : 'mt-[0px] mb-[1px]'
+            }`}
+          >
+            {isLoading 
+            ? 
+            (
+              <Skeleton variant='rectangle' width='40%' height={6} className='mt-1 leading-none' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
+            ) : (
+              <div className='flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 opacity-70'>
+                <span>{product.color}</span>
+                <span className="text-[18px] font-bold leading-none">·</span>
+                <p className="p-0">{product?.colors?.length}</p>
+                <span>Colors</span>
+              </div>
+            )}
+          </div>
+        
+          <span
+            className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
+              !isLoading ? 'mt-[3px]' : ''
+            }`}
+          >
+            {isLoading ? (
+    
+              <Skeleton variant='rectangle' width="20%" height={6} className='!m-0 !p-0 !mt-1 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
+            ) : (
+              <>₵{product?.price}</>
+            )}
+          </span>
         </div>
-      
-        <span
-          className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
-            !isLoading ? 'mt-[3px]' : ''
-          }`}
-        >
-          {isLoading ? (
-  
-            <Skeleton variant='rectangle' width="20%" height={6} className='!m-0 !p-0 !mt-1 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
-          ) : (
-            <>₵{product?.price}</>
-          )}
-        </span>
-      </div>
+       )}
 
     </div>
   )
