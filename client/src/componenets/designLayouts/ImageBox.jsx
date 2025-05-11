@@ -6,7 +6,7 @@ const ImageBox = ({ imgSrc, className, draggable = true ,alt = '', width, height
   const props = {
     className: `lazyload ${className}`,
     'data-src': imgSrc,
-    alt: alt || 'image',
+    alt: alt|| 'image',
     draggable,
     ...(width && { width }),
     ...(height && { height })
