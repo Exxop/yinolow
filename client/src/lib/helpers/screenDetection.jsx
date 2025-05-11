@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-const useIsMobile = (maxWidth = 500) => {
-  const [isMobiles, setIsMobiles] = useState(window.innerWidth <= maxWidth);
+const useIsMobile = (maxWidth = 600) => {
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= maxWidth);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth <= maxWidth);
@@ -9,7 +9,7 @@ const useIsMobile = (maxWidth = 500) => {
     return () => window.removeEventListener('resize', handleResize);
   }, [maxWidth]);
 
-  return isMobiles;
+  return isMobile;
 };
 
 export default useIsMobile;
