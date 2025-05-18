@@ -5,7 +5,7 @@ import { TfiLayoutGrid2Alt } from "react-icons/tfi";
 import useIsMobile  from "../lib/helpers/screenDetection"
 
 
-const TrendingProducts = ({ products }) => {
+const TrendingProducts = ({ products, onProductClick }) => {
     const [loading, setLoading] = useState(true);
     const [layout, setLayout] = useState('four'); // default to 2-column
     const isMobile = useIsMobile();
@@ -58,6 +58,7 @@ const TrendingProducts = ({ products }) => {
                     product={product}
                     isLoading={loading}
                     grid={isGrid}
+                    onClick={() => onProductClick(product)} // forward click event
                     wrapperClass='
                     w-full 
                     aspect-[4/5]
