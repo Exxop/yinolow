@@ -2,7 +2,12 @@ import React from 'react'
 import { products } from '../assets';
 import TrendingProducts from './TrendingProducts'
 
-const SearchProducts = () => {
+const SearchProducts = ({ onProductClick }) => {
+
+    const handleClick = (product) => {
+        onProductClick(product); // this handles both: open product + close overlay
+    };
+
   return (
     <div className='bg-white p-5'>
 
@@ -18,7 +23,7 @@ const SearchProducts = () => {
             </div>
             <div className='searches mt-7 grid grid-cols-2 pb-4 border-b border-gray-300'>
                 <div >
-                    <h3 className='font-sync text-black font-bold text-[10.5px] tracking-normal leading-1.5 uppercase'>
+                    <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
                         Popular searches
                     </h3>
                     <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[11px]'>
@@ -30,7 +35,7 @@ const SearchProducts = () => {
                     </ul>
                 </div>
                 <div>
-                    <h3 className='font-sync text-black font-bold text-[10.5px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
+                    <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
                     <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[11px]'>
                         <li>Leggings</li>
                         <li>Core Tee</li>
@@ -41,10 +46,10 @@ const SearchProducts = () => {
             </div>  
         </div>
         <div className='mt-4'>
-            <h3 className='font-sync text-black font-bold text-[10.5px] tracking-normal leading-1.5 uppercase'>
+            <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
                 Trending Products
             </h3>
-            <TrendingProducts products={products} />
+            <TrendingProducts products={products} onProductClick={onProductClick}/>
         </div>
     
     </div>
