@@ -9,7 +9,8 @@ import ImageBox from './designLayouts/ImageBox';
 import { Link } from 'react-router-dom';
 
 
-const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false, grid = false }) => {
+const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false, grid = false, onClick }) => {
+// const NewProductCard = ({ product, onClick, wrapperClass, ...props }) => {
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -74,6 +75,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
                 onDragStart={handleDragStart} 
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
+                onClick={onclick}
               />
             </Link>
           )}
@@ -160,13 +162,13 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
       {/* use grid boolean to hide product info for ONLY four grid feature  */}
       {!grid && (
         <div className=" ">
-          <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize`}>
+          <h3 className={`title text-[11.9px]  md:text-[13.3px] font-proximanova text-black font-bold uppercase`}>
             {isLoading 
             ? 
             (
               <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
             ) : (
-              'Amplif Contour Short 5"'
+              'Amplify Contour Legging'
             )}
           </h3>
 
@@ -190,7 +192,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
           </div>
         
           <span
-            className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
+            className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-proximanova font-semibold ${
               !isLoading ? 'mt-[3px]' : ''
             }`}
           >
