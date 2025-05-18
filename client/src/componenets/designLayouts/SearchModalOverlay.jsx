@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react'
 
+import ModalPortal from '../ModalPortal';
+
 const SearchModalOverlay = ({ onClose, children }) => {
 
     useEffect(() => {
@@ -21,7 +23,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
     }, [onClose]);
 
   return (
-    <>
+    <ModalPortal>
         <div
             className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }}
@@ -62,7 +64,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
                 {children}
             </div>
         </div>
-    </>
+    </ModalPortal >
   )
 }
 
