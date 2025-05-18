@@ -10,22 +10,24 @@ import MiniProducts from '../componenets/MiniProducts';
 import ProductDetail from './ProductDetail';
 import ModalOverlay from '../componenets/designLayouts/ModalOverlay';
 import SearchModalOverlay from '../componenets/designLayouts/SearchModalOverlay';
+import SearchProducts from '../componenets/SearchProducts';
 
 
 
 const Home = ({ search }) => {
-  const { clickSearch, handleCloseSearchModal } = useOutletContext();
+  // const { clickSearch, handleCloseSearchModal, handleOpenModal  } = useOutletContext();
+  const { handleOpenModal  } = useOutletContext();
   const [selectedProduct, setSelectedProduct] = useState(null);
 
   // user clicks plus icon on product
-  const handleOpenModal = (product) => {
-    setSelectedProduct(product);
-    console.log('click')
-  };
+  // const handleOpenModal = (product) => {
+  //   setSelectedProduct(product);
+  //   console.log('click')
+  // };
 
-  const handleCloseModal = () => {
-    setSelectedProduct(null);
-  };
+  // const handleCloseModal = () => {
+  //   setSelectedProduct(null);
+  // };
 
   return (
     <>
@@ -62,20 +64,26 @@ const Home = ({ search }) => {
       />
       <MiniProducts onProductClick={handleOpenModal}/>
 
-      {/* Modal Overlay with less opacity */}
+
+         {/* Modal Overlay with less opacity */}
+     
+
+      {/* {clickSearch && (
+        <SearchModalOverlay onClose={handleCloseSearchModal}>
+          <SearchProducts 
+              onProductClick={(product) => {
+                handleOpenModal(product);            // open product modal
+                handleCloseSearchModal();            // close search overlay
+              }}
+          />
+        </SearchModalOverlay>
+      )}
+
       {selectedProduct && (
         <ModalOverlay onClose={handleCloseModal}>
             <ProductDetail product={selectedProduct}/>
         </ModalOverlay>
-      )}
-
-      {clickSearch && (
-        <SearchModalOverlay onClose={handleCloseSearchModal}>
-
-        </SearchModalOverlay>
-      )}
-      
-      
+      )} */}
     </>
   );
 };
