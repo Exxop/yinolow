@@ -94,14 +94,6 @@ const WeekTrend = ({ onProductClick }) => {
                                 sm:w-[222px] sm:h-[280px]
                                 md:w-[249px] md:h-[314px]
                                 '
-
-                                // wrapperClass='
-                                // w-[197px]
-                                // sm:w-[222px]
-                                // md:w-[249px]
-                                // aspect-[3/4]  // Or whatever ratio works for you
-                                // max-h-[314px]  // Optional cap
-                                // '
                             />
                         </div>
                         </SwiperSlide>
