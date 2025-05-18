@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 // import ProductDetail from '../../pages/ProductDetail';
 
+import ModalPortal from '../ModalPortal';
+
 
 const ModalOverlay = ({ onClose, children }) => {
 
@@ -24,9 +26,9 @@ const ModalOverlay = ({ onClose, children }) => {
     }, [onClose]);
 
   return (
-    <>
+    <ModalPortal>
         <div
-            className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden"
+            className="fixed inset-0 bg-opacity-1 z-900 w-full overflow-hidden"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }}
             onClick={onClose}
             role="button"
@@ -48,7 +50,7 @@ const ModalOverlay = ({ onClose, children }) => {
                 <div className='pb-3 h-4'></div>
             </div>
         </div>
-    </>
+    </ ModalPortal >
   );
 };
 
