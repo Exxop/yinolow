@@ -1,8 +1,16 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 // import { products } from "../assets"
 import NewProductCard from './NewProductCard'
 
 const RecommendedProducts = ({ products }) => {
+  const [loading, setLoading] = useState(true);
+
+   useEffect(() => {
+      const timer = setTimeout(() => {
+        setLoading(false);
+      }, 10000); // simulate loading for 1.5 seconds
+      return () => clearTimeout(timer);
+  }, []);
   return (
     <div className='
         grid
@@ -21,6 +29,7 @@ const RecommendedProducts = ({ products }) => {
             key={index} 
             product={product} 
             index={index}
+            isLoading={loading}
             wrapperClass='
             w-full 
             aspect-[4/5]
