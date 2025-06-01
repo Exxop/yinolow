@@ -1,55 +1,94 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { products } from '../assets';
 import TrendingProducts from './TrendingProducts'
 
-const SearchProducts = ({ onProductClick }) => {
+const SearchProducts = ({ onProductClick, searchTerm }) => {
+    // const [searchTerm, setSearchTerm] = useState('');
 
     const handleClick = (product) => {
         onProductClick(product); // this handles both: open product + close overlay
     };
 
-  return (
-    <div className='bg-white p-5'>
+    const filteredProducts = products.filter((product) => product.name.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase()));
 
-        <div className='bg-blue'>
-            <div>
-                <input
-                    type="text"
-                    placeholder="Search products..."
-                    className="w-full font-inter text-[13.5px] py-2 border-b border-gray-300  !outline-none  text-gray-700
-                    placeholder:font-inter placeholder:text-[13.5px]
-                    "
-                />
-            </div>
-            <div className='searches mt-7 grid grid-cols-2 pb-4 border-b border-gray-300'>
+    const showTrending = searchTerm?.trim() === '' || filteredProducts.length === 0;
+
+    const trimmedSearch = searchTerm.trim();
+    const isSearchEmpty = trimmedSearch === '';
+    const hasResults = filteredProducts.length > 0;
+
+    const shouldShowTrending = isSearchEmpty;
+
+  return (
+    <div className='bg-white p-5 '>
+
+        <div>
+             {/* Popular & Recent Searches */}
+            <div className='mt-2 md:mt-3 grid grid-cols-2 pb-4 border-b border-gray-300'>
                 <div >
                     <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
                         Popular searches
                     </h3>
-                    <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[11px]'>
-                        <li>Revive Legging</li>
-                        <li>Core Tee</li>
-                        <li>Push Tank</li>
-                        <li>Amplify Contour Legging Tee</li>
+                    <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[12px]'>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Revive Legging</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Core Tee</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Push Tank</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Amplify Contour Legging Tee</li>
 
                     </ul>
                 </div>
                 <div>
                     <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
-                    <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[11px]'>
-                        <li>Leggings</li>
-                        <li>Core Tee</li>
-                        <li>Push Tank</li>
-                        <li>Amplify Contour Legging Tee</li>
+                    <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[12px]'>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Leggings</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Core Tee</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Push Tank</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Amplify Contour Legging Tee</li>
                     </ul>
                 </div>
             </div>  
         </div>
+
+        {/* Product List */}
         <div className='mt-4'>
-            <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
+            {/* <div className={`${isSearchEmpty ? '' : 'border-b border-gray-300 pb-3 mb-3'}`}>
+                <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
+
+                    {isSearchEmpty 
+                        ? 'Trending Products' 
+                        : hasResults 
+                            ? `${filteredProducts.length} result${filteredProducts.length > 1 ? 's' : ''} found` 
+                            : "We're sorry but no results could be found"}
+                </h3>
+            </div> */}
+
+            {/* Heading Section */}
+            {isSearchEmpty ? (
+                // Trending Products 
+                <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
                 Trending Products
-            </h3>
-            <TrendingProducts products={products} onProductClick={onProductClick}/>
+                </h3>
+            ) : hasResults ? (
+                // X Results Found 
+                <div className='border-b border-gray-300 pb-4 mb-4'>
+                    <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 capitalize'>
+                        {`${filteredProducts.length} Product${filteredProducts.length > 1 ? 's' : ''}`}
+                    </h3>
+                </div>
+            ) : (
+                // No results (centered with border)
+                <div className='border-b border-gray-300 pb-4 mb-4'>
+                    <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase text-center'>
+                        We're sorry, but no results could be found
+                    </h3>
+                </div>
+            )}
+
+            <TrendingProducts 
+                products={showTrending ? products : filteredProducts} 
+                onProductClick={onProductClick}
+            />
+            
         </div>
     
     </div>
