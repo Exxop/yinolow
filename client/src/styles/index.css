@@ -14,13 +14,40 @@
     font-style: normal;
     font-display: swap;
 } 
+@font-face {
+    font-family: 'proximanova';
+    src: url('/fonts/proximanova_bold.otf') format('opentype'); /* use 'opentype' for .otf */
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
 /* /home/alaskaboi/git-projects/yenolow/client/public/fonts/BebasNeue-Regular.ttf */
 @import "tailwindcss";
+
+.font-sync {
+    font-family: var(--font-sync);
+}
+.font-inter {
+    font-family: var(--font-inter);
+}
+.font-bebas {
+    font-family: var(--font-bebas);
+}
+.font-proximanova {
+    font-family: var(--font-proximanova);
+}
+
+.root {
+    font-size: 12px;
+    font-family: Inter, Helvetica, sans-serif;
+}
 
 @theme {
     --font-inter: Inter, Helvetica, sans-serif;
     --font-sync: Syncopate, Helvetica, serif;
     --font-bebas: BebasNeue;
+    --font-proximanova: proximanova, sans-serif;
     --font-body: Inter, Helvetica, sans-serif;
     --font-size: 12px;
 
@@ -30,7 +57,11 @@
     --color-customBlack: #5B5B5B;
     --color-white: #FFFFFF;
 
-    --breakpoint-m: 300px;
+    /* --breakpoint-m: 300px; */
+    --breakpoint-m: 200px;
+    --breakpoint-ms: 300px;
+    --breakpoint-msl: 400px;
+    --breakpoint-ml: 500px;
     --breakpoint-sm: 600px;
     --breakpoint-md: 728px;
     --breakpoint-lg: 984px;
@@ -47,6 +78,8 @@
 .swiper-slide {
     text-align:left;
     font-size: 18px;
+
+    width: auto !important;  
     /* background: #fff; */
 
     /* Center slide text vertically */
