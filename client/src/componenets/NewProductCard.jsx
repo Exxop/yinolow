@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useOutletContext } from 'react-router-dom';
 import { Skeleton } from "@mui/material"
 
 import { FaPlus } from 'react-icons/fa6';
@@ -10,7 +11,7 @@ import { Link } from 'react-router-dom';
 
 
 const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false, grid = false, onClick }) => {
-// const NewProductCard = ({ product, onClick, wrapperClass, ...props }) => {
+    // const { handleCloseModal } = useOutletContext();
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -75,7 +76,8 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
                 onDragStart={handleDragStart} 
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
-                onClick={onclick}
+                onClick={onClick}
+                
               />
             </Link>
           )}
@@ -168,7 +170,8 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             (
               <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
             ) : (
-              'Amplify Contour Legging'
+              // 'Amplify Contour Legging'
+              product.name
             )}
           </h3>
 
