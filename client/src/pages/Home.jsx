@@ -63,27 +63,6 @@ const Home = ({ search }) => {
         info='Shop All'
       />
       <MiniProducts onProductClick={handleOpenModal}/>
-
-
-         {/* Modal Overlay with less opacity */}
-     
-
-      {/* {clickSearch && (
-        <SearchModalOverlay onClose={handleCloseSearchModal}>
-          <SearchProducts 
-              onProductClick={(product) => {
-                handleOpenModal(product);            // open product modal
-                handleCloseSearchModal();            // close search overlay
-              }}
-          />
-        </SearchModalOverlay>
-      )}
-
-      {selectedProduct && (
-        <ModalOverlay onClose={handleCloseModal}>
-            <ProductDetail product={selectedProduct}/>
-        </ModalOverlay>
-      )} */}
     </>
   );
 };
