@@ -316,7 +316,7 @@ export const products = [
     },
     {
         id: 17,
-        name: "Longe Shorts",
+        name: "Marvel Shorts",
         slug: "Longe_Shorts",
         price: 200,
         color: "Green",
@@ -334,28 +334,10 @@ export const products = [
     },
     {
         id: 18,
-        name: "Longe Shorts",
+        name: "Jacket Shorts",
         slug: "Longe_Shorts",
         price: 200,
         color: "Red",
-        colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
-        images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['S', 'M', 'L','XL'],
-        material: [
-            '85% Polyamide, 15% Spandex',
-            'We recommend washing inside-out on cold setting',
-            'Hand to dry'
-        ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["casual", "shorts"],
-
-    },
-    {
-        id: 19,
-        name: "Longe Shorts",
-        slug: "Longe_Shorts",
-        price: 200,
-        color: "Yellow",
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'M', 'L','XL'],
@@ -388,27 +370,10 @@ export const products = [
     },
     {
         id: 21,
-        name: "Basics Long Sleeve",
-        slug: "Basics_Long_Sleeve",
-        price: 60,
-        color: "Green",
-        colors: ["Red, Green"],
-        images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['S', 'M', 'L','XL'],
-        material: [
-            '85% Polyamide, 15% Spandex',
-            'We recommend washing inside-out on cold setting',
-            'Hand to dry'
-        ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["leggings", "casual", "cotton"],
-    },
-    {
-        id: 22,
         name: "Longe Shorts",
         slug: "Longe_Shorts",
         price: 200,
-        color: "Red",
+        color: "Green",
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'M', 'L','XL'],
@@ -418,7 +383,25 @@ export const products = [
             'Hand to dry'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["shirt", "cotton"],
+        tags: ["casual", "leggings"],
+
+    },
+    {
+        id: 22,
+        name: "Longe Shorts",
+        slug: "Longe_Shorts",
+        price: 200,
+        color: "Green",
+        colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
+        images: [woman3,woman1,collectionMenImage, woman1, woman3],
+        size: ['S', 'M', 'L','XL'],
+        material: [
+            '85% Polyamide, 15% Spandex',
+            'We recommend washing inside-out on cold setting',
+            'Hand to dry'
+        ],
+        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        tags: ["casual", "leggings"],
 
     },
     {
@@ -426,7 +409,7 @@ export const products = [
         name: "Longe Shorts",
         slug: "Longe_Shorts",
         price: 200,
-        color: "Red",
+        color: "Green",
         colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'M', 'L','XL'],
@@ -436,7 +419,7 @@ export const products = [
             'Hand to dry'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["cotton"],
+        tags: ["casual", "leggings"],
 
     },
     {
@@ -454,63 +437,10 @@ export const products = [
             'Hand to dry'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["shirt", "casual"],
-
-    },
-    {
-        id: 25,
-        name: "Longe Shorts",
-        slug: "Longe_Shorts",
-        price: 200,
-        color: "Green",
-        colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
-        images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['S', 'M', 'L','XL'],
-        material: [
-            '85% Polyamide, 15% Spandex',
-            'We recommend washing inside-out on cold setting',
-            'Hand to dry'
-        ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
 
     },
-    {
-        id: 26,
-        name: "Basics Long Sleeve",
-        slug: "Basics_Long_Sleeve",
-        price: 60,
-        color: "Red",
-        colors: ["Red", "Yellow"],
-        images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['S', 'M', 'L','XL'],
-        material: [
-            '85% Polyamide, 15% Spandex',
-            'We recommend washing inside-out on cold setting',
-            'Hand to dry'
-        ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["casual", "leggings"],
 
-    },
-    {
-        id: 27,
-        name: "Longe Shorts",
-        slug: "Longe_Shorts",
-        price: 200,
-        color: "Green",
-        colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
-        images: [woman3,woman1,collectionMenImage, woman1, woman3],
-        size: ['S', 'M', 'L','XL'],
-        material: [
-            '85% Polyamide, 15% Spandex',
-            'We recommend washing inside-out on cold setting',
-            'Hand to dry'
-        ],
-        description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
-        tags: ["casual", "leggings"],
-
-    },
 ];
 
 export const collectionsWomen = [
