@@ -1,8 +1,9 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import ModalPortal from '../ModalPortal';
 
 const SearchModalOverlay = ({ onClose, children }) => {
+    const [searchTerm, setSearchTerm] = useState('');
 
     useEffect(() => {
         const originalOverflow = document.body.style.overflow;
@@ -24,7 +25,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
 
   return (
     <ModalPortal>
-        <div
+        <div 
             className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }}
             onClick={onClose}
@@ -37,31 +38,27 @@ const SearchModalOverlay = ({ onClose, children }) => {
                 }
             }}
             >
-            
-            {/* Content inside the modal */}
             <div 
-            className='relative mt-16 !rounded-t-[22px] w-full lg:rounded-none overflow-y-auto max-h-[90vh]'
-            onClick={(e) => e.stopPropagation()}
+                className='relative mt-16 !rounded-t-[22px] w-full lg:rounded-none max-h-[90vh] bg-white flex flex-col'
+                onClick={(e) => e.stopPropagation()}
             >
-                {/* <div className='bg-blue'>
-                    <div>
-                        <input
-                            type="text"
-                            placeholder="Search products..."
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-700"
-                        />
-                    </div>
-                    <div className='searches bg-amber-300'>
+                {/* Sticky search bar outside scrollable section */}
+                <div className="sticky top-0 z-20 bg-white px-5 pt-5 pb-0">
+                    <input
+                        type="text"
+                        placeholder="Search products..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="w-full font-inter text-[13.5px] py-2 pb-3 md:pb-4 border-b border-gray-300 outline-none text-gray-700
+                        placeholder:font-inter placeholder:text-[15px]"
+                    />
+                </div>
 
-                    </div>
-                    
+                {/* Scrollable content */}
+                <div className="overflow-y-auto pb-5" style={{ maxHeight: 'calc(90vh - 64px)' }}>
+                    {/* 👇 Inject searchTerm into children */}
+                    {React.cloneElement(children, { searchTerm })}
                 </div>
-                <div className='bg-green-300'>
-                    <h3 className='uppercase'>Trending Products</h3>
-                    {children}
-                </div>
-                <div className='pb-3 h-4'></div> */}
-                {children}
             </div>
         </div>
     </ModalPortal >
