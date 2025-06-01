@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 // import useFetchHook from '../lib/helpers/useFetchHook';
 import { useParams, useOutletContext } from 'react-router-dom';
-// import { useOutletContext } from 'react-router-dom';
 import { products } from '../assets';
 import ImageBox from '../componenets/designLayouts/ImageBox';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -13,11 +12,9 @@ import RecommendedButton from '../componenets/designLayouts/RecommendedButton';
 import RecommendedProducts from '../componenets/RecommendedProducts';
 import useOnScreenHook from '../lib/helpers/useOnScreenHook';
 import useIsMobile from "../lib/helpers/screenDetection"
-// import SearchProducts from '../componenets/SearchProducts';
-// import SearchModalOverlay from '../componenets/designLayouts/SearchModalOverlay';
+
 
 const ProductDetail = ({product: propProduct }) => {
-  // const { handleCloseSearchModal } = useOutletContext();
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
     const { id }= useParams();
     const product = propProduct || products.find((p) => p.id === parseInt(id));
@@ -30,9 +27,6 @@ const ProductDetail = ({product: propProduct }) => {
     const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 1024);
     const isMobiles = useIsMobile(); // true if screen <= 600
 
-
-
-    
 
     // filter recommended data based on product tags
     const recommended = products.filter(p => 
@@ -247,13 +241,6 @@ const ProductDetail = ({product: propProduct }) => {
             </div>
           </div>
         </div>
-       
-
-        {/* {clickSearch && (
-        <SearchModalOverlay onClose={handleCloseSearchModal}>
-          <SearchProducts />
-        </SearchModalOverlay>
-        )} */}
       </>
    
   )
