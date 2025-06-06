@@ -7,7 +7,7 @@ const ShopGenders = ({ title, subtitle, buttons = [], info }) => {
   const [active, setActive] = useState(buttons[0]?.value || '');
 
   return (
-    <div className="flex justify-between sm:items-center px-5 mb-5 m:bg-rose-400 sm:bg-blue-300 md:bg-yellow-300 lg:bg-gray-200 xl:bg-red-800">
+    <div className="flex justify-between sm:items-center px-5 mb-5  m:bg-rose-400 sm:bg-blue-300 md:bg-yellow-300 lg:bg-gray-200 xl:bg-red-800">
       <div>
         {/* Title */}
         <p className="text-[13px] sm:text-[15px] text-black font-bold font-inter">{title}</p>
