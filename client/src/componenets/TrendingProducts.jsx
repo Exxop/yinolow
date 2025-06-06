@@ -3,9 +3,10 @@ import NewProductCard from './NewProductCard'
 import { TfiLayoutGrid4Alt } from "react-icons/tfi";
 import { TfiLayoutGrid2Alt } from "react-icons/tfi";
 import useIsMobile  from "../lib/helpers/screenDetection"
+// import { Skeleton } from '@mui/material';
 
 
-const TrendingProducts = ({ products, onProductClick }) => {
+const TrendingProducts = ({ products, onProductClick, isLoading }) => {
     const [loading, setLoading] = useState(true);
     const [layout, setLayout] = useState('four'); // default to 2-column
     const isMobile = useIsMobile();
@@ -25,20 +26,6 @@ const TrendingProducts = ({ products, onProductClick }) => {
   return (
     <div className='relative mt-1'>
         <div 
-        // className='
-        //     relative
-        //     mt-5
-        //     grid
-        //     gap-x-5
-        //     lg:gap-y-5
-            
-        //     max-w-[1440px] 
-        //     grid-cols-2 
-        //     sm:grid-cols-3 
-        //     md:grid-cols-2 
-        //     lg:grid-cols-3 
-        //     xl:grid-cols-5
-        //     '
         className={`
             mt-5
             grid 
@@ -51,20 +38,37 @@ const TrendingProducts = ({ products, onProductClick }) => {
           `}
         
         >
-            {products.map((product, index) => (
-                <NewProductCard 
-                    key={index}
-                    index={index}
-                    product={product}
-                    isLoading={loading}
-                    grid={isGrid}
-                    onClick={() => onProductClick(product)} // forward click event
-                    wrapperClass='
-                    w-full 
-                    aspect-[4/5]
-                    '
-                />
-            ))}
+
+          {(isLoading ? Array.from({ length: 16 }) : products).map((product, index) => (
+            <NewProductCard
+              key={index}
+              index={index}
+              product={isLoading ? undefined : product}
+              isLoading={isLoading}
+              grid={isGrid}
+              onClick={() => onProductClick(product)} // forward click event
+              wrapperClass='
+              w-full 
+              aspect-[4/5]
+              '
+            
+            />))}
+       
+          {/* {products.map((product, index) => (
+              <NewProductCard 
+                  key={index}
+                  index={index}
+                  product={product}
+                  isLoading={loading}
+                  grid={isGrid}
+                  onClick={() => onProductClick(product)} // forward click event
+                  wrapperClass='
+                  w-full 
+                  aspect-[4/5]
+                  '
+              />
+          ))} */}
+        
         </div>
 
 
