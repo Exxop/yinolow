@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react'
 
 import ModalPortal from '../ModalPortal';
+import SearchProducts from '../SearchProducts';
 
 const SearchModalOverlay = ({ onClose, children }) => {
+// const SearchModalOverlay = ({ onClose }) => {
     const [searchTerm, setSearchTerm] = useState('');
+
 
     useEffect(() => {
         const originalOverflow = document.body.style.overflow;
@@ -22,6 +25,11 @@ const SearchModalOverlay = ({ onClose, children }) => {
             window.removeEventListener('keydown', handleEsc);
         };
     }, [onClose]);
+
+    // const handleSearchInput = (e) => {
+    //     setSearchTerm(e.target.value);
+    //     setIsLoading(true); 
+    // };
 
   return (
     <ModalPortal>
@@ -49,9 +57,17 @@ const SearchModalOverlay = ({ onClose, children }) => {
                         placeholder="Search products..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
+                        // onChange={handleSearchInput}
                         className="w-full font-inter text-[13.5px] py-2 pb-3 md:pb-4 border-b border-gray-300 outline-none text-gray-700
                         placeholder:font-inter placeholder:text-[15px]"
                     />
+
+                    {/* <SearchProducts 
+                        searchTerm={searchTerm}
+                        filteredProducts={filteredProducts}
+                        isLoading={isLoading}
+                        onProductClick={(product) => console.log('Clicked:', product)}
+                    /> */}
                 </div>
 
                 {/* Scrollable content */}
