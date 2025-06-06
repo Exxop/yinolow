@@ -16,6 +16,17 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
+    const {
+      name = '',
+      price = '',
+      color = '',
+      colors = [],
+      images = [],
+      id = '',
+      slug = ''
+    } = product || {};
+    
+
     // Function to prevent default drag behavior
     const handleDragStart = (e) => {
       e.preventDefault();  
@@ -23,7 +34,9 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
 
     // Determine which image to show:
     const getImageToShow = () => {
-      if (isLoading || !product?.images?.length) return null; //skelton inclusion
+      // if (isLoading || !product?.images?.length) return null; //skelton inclusion
+      if (isLoading || !images.length) return null;
+
       if (isHovering && product.images.length > 1) {
         const nextIndex = (currentImageIndex + 1) % product.images.length;
         return product.images[nextIndex];
@@ -68,7 +81,8 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
              </div>
            </div>
           ) : (
-            <Link to={`/products/${product.id}/${product.slug}`}>
+            // <Link to={`/products/${product.id}/${product.slug}`}>
+            <Link to={`/products/${id}/${slug}`}>
               <ImageBox
                 imgSrc={getImageToShow()}
                 className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag '
