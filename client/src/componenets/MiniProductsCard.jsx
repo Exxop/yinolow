@@ -16,13 +16,6 @@ const MiniProductsCard = ({ product, index, isLoading=false, onOpen }) => {
   return (
 
     <div key={index} 
-    // className='
-    // w-[125px] h-[185px]
-    //  m:w-[125px] m:h-[160px] 
-    // sm:w-[135px] sm:h-[170px] 
-    // md:w-[149px] md:h-[188px]
-    // lg:w-[152px] lg:h-[190px] 
-    // touch-pan-y'
         className='
         w-[60px] h-[80px]
         m:w-[65px] m:h-[80px] 
