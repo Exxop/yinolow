@@ -1,15 +1,33 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { products } from '../assets';
 import TrendingProducts from './TrendingProducts'
 
 const SearchProducts = ({ onProductClick, searchTerm }) => {
+    const [filteredProducts, setFilteredProducts] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
     // const [searchTerm, setSearchTerm] = useState('');
+    
+      
 
     const handleClick = (product) => {
         onProductClick(product); // this handles both: open product + close overlay
     };
 
-    const filteredProducts = products.filter((product) => product.name.toLocaleLowerCase().includes(searchTerm.toLocaleLowerCase()));
+    useEffect(() => {
+        const trimmed = searchTerm.trim();
+    
+        setIsLoading(true); // show loading while filtering
+    
+        const delay = setTimeout(() => {
+          const results = products.filter((product) =>
+            product.name.toLowerCase().includes(trimmed.toLowerCase())
+          );
+          setFilteredProducts(results);
+          setIsLoading(false);
+        }, 400); // simulate "thinking"
+    
+        return () => clearTimeout(delay); // cancel timeout if user types again
+    }, [searchTerm]);
 
     const showTrending = searchTerm?.trim() === '' || filteredProducts.length === 0;
 
@@ -38,7 +56,7 @@ const SearchProducts = ({ onProductClick, searchTerm }) => {
                     </ul>
                 </div>
                 <div>
-                    <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
+                    <h3 className='recent-search font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
                     <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[12px]'>
                         <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Leggings</li>
                         <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Core Tee</li>
@@ -51,16 +69,6 @@ const SearchProducts = ({ onProductClick, searchTerm }) => {
 
         {/* Product List */}
         <div className='mt-4'>
-            {/* <div className={`${isSearchEmpty ? '' : 'border-b border-gray-300 pb-3 mb-3'}`}>
-                <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
-
-                    {isSearchEmpty 
-                        ? 'Trending Products' 
-                        : hasResults 
-                            ? `${filteredProducts.length} result${filteredProducts.length > 1 ? 's' : ''} found` 
-                            : "We're sorry but no results could be found"}
-                </h3>
-            </div> */}
 
             {/* Heading Section */}
             {isSearchEmpty ? (
@@ -87,6 +95,7 @@ const SearchProducts = ({ onProductClick, searchTerm }) => {
             <TrendingProducts 
                 products={showTrending ? products : filteredProducts} 
                 onProductClick={onProductClick}
+                isLoading={isLoading} // pass to show skeletons
             />
             
         </div>
