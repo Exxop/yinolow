@@ -2,19 +2,35 @@ import React, { useEffect, useState } from 'react'
 import { products } from '../assets';
 import TrendingProducts from './TrendingProducts'
 
-const SearchProducts = ({ onProductClick, searchTerm }) => {
+const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
+// const SearchProducts = ({ onProductClick }) => {
     const [filteredProducts, setFilteredProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
+    const [recentSearches, setRecentSearches] = useState([]);
+
     // const [searchTerm, setSearchTerm] = useState('');
     
-      
+    const handleRecentSearchClick = (term) => {
+        setSearchTerm(term)
+    }
 
     const handleClick = (product) => {
         onProductClick(product); // this handles both: open product + close overlay
     };
 
+    // Load recent searches from localStorage
+    useEffect(() => {
+        const stored = localStorage.getItem('recentSearches');
+        if (stored) {
+        setRecentSearches(JSON.parse(stored));
+        }
+    }, []);
+
+
+    // Filter products when searchTerm changes
     useEffect(() => {
         const trimmed = searchTerm.trim();
+        if (trimmed === '') return;
     
         setIsLoading(true); // show loading while filtering
     
@@ -24,6 +40,13 @@ const SearchProducts = ({ onProductClick, searchTerm }) => {
           );
           setFilteredProducts(results);
           setIsLoading(false);
+
+          // Update recent searches (avoid duplicates, keep max 5)
+          setRecentSearches((prev) => {
+            const updated = [trimmed, ...prev.filter(term => term !== trimmed)].slice(0, 4);
+            localStorage.setItem('recentSearches', JSON.stringify(updated));
+            return updated;
+          });
         }, 400); // simulate "thinking"
     
         return () => clearTimeout(delay); // cancel timeout if user types again
@@ -35,11 +58,10 @@ const SearchProducts = ({ onProductClick, searchTerm }) => {
     const isSearchEmpty = trimmedSearch === '';
     const hasResults = filteredProducts.length > 0;
 
-    const shouldShowTrending = isSearchEmpty;
+    // const shouldShowTrending = isSearchEmpty;
 
   return (
     <div className='bg-white p-5 '>
-
         <div>
              {/* Popular & Recent Searches */}
             <div className='mt-2 md:mt-3 grid grid-cols-2 pb-4 border-b border-gray-300'>
@@ -48,20 +70,37 @@ const SearchProducts = ({ onProductClick, searchTerm }) => {
                         Popular searches
                     </h3>
                     <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[12px]'>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Revive Legging</li>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Core Tee</li>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Push Tank</li>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Amplify Contour Legging Tee</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px] cursor-pointer'>Revive Legging</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px] cursor-pointer'>Core Tee</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px] cursor-pointer'>Push Tank</li>
+                        <li className='text-black font-inter font-normal tracking-normal text-[12px] cursor-pointer'>Amplify Contour Legging Tee</li>
 
                     </ul>
                 </div>
                 <div>
                     <h3 className='recent-search font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
+
+                    
+
                     <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[12px]'>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Leggings</li>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Core Tee</li>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Push Tank</li>
-                        <li className='text-black font-inter font-normal tracking-normal text-[12px]'>Amplify Contour Legging Tee</li>
+                        {recentSearches.length === 0 ? (
+                            <>
+                            <li className='cursor-pointer'>Leggings</li>
+                            <li className='cursor-pointer'>Core Tee</li>
+                            <li className='cursor-pointer'>Push Tank</li>
+                            <li className='cursor-pointer'>Amplify Contour Legging Tee</li>
+                            </>
+                        ) : (
+                            recentSearches.map((term, index) => (
+                            <li 
+                            key={index} 
+                            className="text-black font-inter font-normal tracking-normal text-[12px] cursor-pointer"
+                            onClick={() => handleRecentSearchClick(term)}
+                            >
+                                {term}
+                            </li>
+                            ))
+                        )}
                     </ul>
                 </div>
             </div>  
