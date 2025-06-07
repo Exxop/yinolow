@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useOutletContext } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 import { Skeleton } from "@mui/material"
 
 import { FaPlus } from 'react-icons/fa6';
@@ -12,6 +12,7 @@ import { Link } from 'react-router-dom';
 
 const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false, grid = false, onClick }) => {
     // const { handleCloseModal } = useOutletContext();
+    const navigate = useNavigate();
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -25,6 +26,13 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
       id = '',
       slug = ''
     } = product || {};
+
+    // const handleCardClick = () => {
+    //   if (onClick) {
+    //     onclick(product); // close overlay + open modal
+    //   }
+    //   navigate(`/products/${product.id}/${product.slug}`) // ⬅️ Go to product page
+    // }
     
 
     // Function to prevent default drag behavior
@@ -82,7 +90,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
            </div>
           ) : (
             // <Link to={`/products/${product.id}/${product.slug}`}>
-            <Link to={`/products/${id}/${slug}`}>
+            // <Link to={`/products/${id}/${slug}`}>
               <ImageBox
                 imgSrc={getImageToShow()}
                 className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag '
@@ -90,10 +98,17 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
                 onDragStart={handleDragStart} 
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
-                onClick={onClick}
+                // onClick={onClick}
+                onClick={(e) => {
+                  console.log("Clicked product:", product);
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onClick?.(product);
+                  navigate(`/products/${product.id}/${product.slug}`);
+                }}
                 
               />
-            </Link>
+            // </Link>
           )}
             
             {!grid && (
