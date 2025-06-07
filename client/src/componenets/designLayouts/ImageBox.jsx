@@ -1,6 +1,19 @@
 import React from "react";
 
-const ImageBox = ({ imgSrc, className, draggable = true ,alt = '', width, height, srcSet, sizes}) => {
+const ImageBox = ({ 
+  imgSrc, 
+  className, 
+  draggable = true,
+  alt = '', 
+  width, 
+  height, 
+  srcSet, 
+  sizes,
+  onClick,
+  onDragStart,
+  onMouseEnter,
+  onMouseLeave,
+}) => {
   // return <img className={className} src={imgSrc} alt={imgSrc} draggable={draggable} />
  
   const props = {
@@ -9,7 +22,11 @@ const ImageBox = ({ imgSrc, className, draggable = true ,alt = '', width, height
     alt: alt|| 'image',
     draggable,
     ...(width && { width }),
-    ...(height && { height })
+    ...(height && { height }),
+    onClick,
+    onDragStart,
+    onMouseEnter,
+    onMouseLeave
   };
   
   return <img {...props} />;
