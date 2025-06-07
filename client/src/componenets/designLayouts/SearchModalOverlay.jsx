@@ -51,29 +51,45 @@ const SearchModalOverlay = ({ onClose, children }) => {
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Sticky search bar outside scrollable section */}
-                <div className="sticky top-0 z-20 bg-white px-5 pt-5 pb-0">
-                    <input
-                        type="text"
-                        placeholder="Search products..."
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                        // onChange={handleSearchInput}
-                        className="w-full font-inter text-[13.5px] py-2 pb-3 md:pb-4 border-b border-gray-300 outline-none text-gray-700
-                        placeholder:font-inter placeholder:text-[15px]"
-                    />
+                <div className="sticky top-0 z-20 bg-white px-5 pt-5 pb-0 relative">
+                <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full font-inter text-[13.5px] py-2 pb-3 md:pb-4 border-b border-gray-300 outline-none text-gray-700
+                            placeholder:font-inter placeholder:text-[15px] pr-14" // space for "Clear"
+                />
 
-                    {/* <SearchProducts 
-                        searchTerm={searchTerm}
-                        filteredProducts={filteredProducts}
-                        isLoading={isLoading}
-                        onProductClick={(product) => console.log('Clicked:', product)}
-                    /> */}
+                {searchTerm.trim() !== '' && (
+                    <button
+                    onClick={() => setSearchTerm('')}
+                    className="absolute right-7 bottom-3 text-[12px] text-gray-500 cursor-pointer hover:text-black font-inter transition"
+                    >
+                    Clear
+                    </button>
+                )}
                 </div>
+
 
                 {/* Scrollable content */}
                 <div className="overflow-y-auto pb-5" style={{ maxHeight: 'calc(90vh - 64px)' }}>
                     {/* 👇 Inject searchTerm into children */}
-                    {React.cloneElement(children, { searchTerm })}
+                    {/* {React.cloneElement(children, {
+                         searchTerm, 
+                         setSearchTerm
+                    })} */}
+                    {React.cloneElement(children, {
+                        ...children.props,    // preserve the original props including onProductClick
+
+                        searchTerm, 
+                        setSearchTerm,
+                        onProductClick: (product) => {
+                            onClose();              // closes search overlay
+                            children.props.onProductClick?.(product); // forward to original handler
+                        }
+                    })}
+
                 </div>
             </div>
         </div>
