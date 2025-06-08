@@ -12,8 +12,9 @@ import RecommendedButton from '../componenets/designLayouts/RecommendedButton';
 import RecommendedProducts from '../componenets/RecommendedProducts';
 import useOnScreenHook from '../lib/helpers/useOnScreenHook';
 import useIsMobile from "../lib/helpers/screenDetection"
+import { showProductAddedToast } from '../lib/helpers/toastHelpers';
 
-
+showProductAddedToast
 const ProductDetail = ({product: propProduct }) => {
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
     const { id }= useParams();
@@ -57,6 +58,8 @@ const ProductDetail = ({product: propProduct }) => {
       window.addEventListener("resize", handleResize);
       return () => window.removeEventListener("resize", handleResize);
     }, []);
+
+   
 
     // 
     // useEffect(() => {
@@ -137,7 +140,12 @@ const ProductDetail = ({product: propProduct }) => {
                 </div>
                 <div className='sizeSelection'>
                   <div ref={setRef} className='mb-3.5 lg:mb-2'>
-                    <p className='sm:text-[10px] text-[11.5px] lg:text-[10px] font-inter font-bold tracking-wide text-black'><span>Size Guide</span></p>
+                    <button 
+                      className='sm:text-[10px] text-[11.5px] lg:text-[10px] font-inter font-bold tracking-wide text-black cursor-pointer'
+                    >
+                      Size Guide
+                    </button>
+                    
                   </div>
                   {allSizes.map((size) => {
                     const isAvailable = product.size.includes(size);
@@ -165,16 +173,30 @@ const ProductDetail = ({product: propProduct }) => {
                   })}
                 </div>
 
+
                 {/* For large screens: keep original placement */}
                 <div className='hidden customButton lg:block z-100'>
                   <CustomButton 
-                    text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
-                    bgColor='bg-black' 
-                    textColor='text-white' 
-                    padding='px-6' 
-                    textSize='text-[13px]'
-                    minWidth='min-w-[280px]'
-                    paddingY='py-[11.5px]'
+                      text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
+                      bgColor='bg-black' 
+                      textColor='text-white' 
+                      padding='px-6' 
+                      textSize='text-[13px]'
+                      minWidth='min-w-[280px]'
+                      paddingY='py-[11.5px]'
+                      onClick={() => {
+                        if (!selectedSize) return; 
+                          // toast.error('Please select a size.');
+                        //   return;
+                        
+                        showProductAddedToast({
+                          image: product.images[0],
+                          name: product.name,
+                          size: selectedSize,
+                          color: selectedColor
+                        })
+                      }}
+                    
                   />
                 </div>
 
@@ -197,6 +219,18 @@ const ProductDetail = ({product: propProduct }) => {
                       minWidth='min-w-[360px] md:min-w-[400px]'
                       paddingY='py-4 md:py-4.5'
                       border='border-1'
+                      onClick={() => {
+                        if (!selectedSize) return; 
+                          // toast.error('Please select a size.');
+                        //   return;
+                        
+                        showProductAddedToast({
+                          image: product.images[0],
+                          name: product.name,
+                          size: selectedSize,
+                          color: selectedColor
+                        })
+                      }}
                       
                     />
                   </div>
