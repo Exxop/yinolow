@@ -1,133 +1,236 @@
-// import React, { useState } from 'react'
-// import { FaPlus } from 'react-icons/fa6';
-// import { FaAngleLeft } from "react-icons/fa";
-// import { FaAngleRight } from "react-icons/fa";
+import React, { useState } from 'react'
+// import Skeleton from 'react-loading-skeleton';
+import 'react-loading-skeleton/dist/skeleton.css';
+import { Skeleton } from "@mui/material"
 
-// import ImageBox from './designLayouts/ImageBox';
+import { FaPlus } from 'react-icons/fa6';
+import { FaAngleLeft } from "react-icons/fa";
+import { FaAngleRight } from "react-icons/fa";
+
+import ImageBox from './designLayouts/ImageBox';
+import { Link } from 'react-router-dom';
 
 
-// const NewProductCard = ({ product, index }) => {
-//     const [isHovering, setIsHovering] = useState(false);
-//     const [hoverDressSizes, setHoverDressSizes] = useState(false);
+const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false }) => {
+    const [isHovering, setIsHovering] = useState(false);
+    const [hoverDressSizes, setHoverDressSizes] = useState(false);
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-//     // Function to prevent default drag behavior
-//     const handleDragStart = (e) => {
-//       e.preventDefault();  // Prevents the default drag behavior
-//     };
+    // Function to prevent default drag behavior
+    const handleDragStart = (e) => {
+      e.preventDefault();  
+    };
 
-//   return (
-//     <div key={index} className='w-[190px] md:w-[251px] sm:w-[224px] mb-5'>
+    // Determine which image to show:
+    const getImageToShow = () => {
+      if (isLoading || !product?.images?.length) return null; //skelton inclusion
+      if (isHovering && product.images.length > 1) {
+        const nextIndex = (currentImageIndex + 1) % product.images.length;
+        return product.images[nextIndex];
+      }
+      return product.images[currentImageIndex];
+    };
 
-//         <div className='mb-1 relative w-full'
-//           onMouseEnter={() => setIsHovering(true)}
-//           onMouseLeave={() => setIsHovering(false)}
-//         >
-//             <ImageBox
-//               imgSrc={isHovering && product.img.length > 1 ? product?.img[1] : product.img[0]}
-//               className='image-box h-[315px] object-fit relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag'
-//               // draggable="true"  // Makes the image draggable
-//               onDragStart={handleDragStart} 
-//             />
-//             <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 cursor-pointer rounded-sm opacity-60 z-10'>NEW</p>
-//             <p className='lg:hidden absolute bottom-5 right-5 text-[13px] opacity-60 cursor-pointer'><FaPlus /></p>
+    //Determine next and previous image using righ/left arrows
+    const showNextImage = () => {
+      setCurrentImageIndex((prev) => (prev + 1) % product.images.length);
+    }
 
-//             <div className='absolute bottom-5 flex justify-between w-full h-6'>
-//               <p className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-200 rounded-full bg-stone-50 lg:flex ml-3 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}><FaAngleLeft /></p>                  
-//               <p className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-200 rounded-full bg-stone-50 lg:flex mr-3 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}`}><FaAngleRight /></p> 
-//             </div>
+    const showPreviousImage = () => {
+      setCurrentImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length)
+    }
+
+  return (
+    <div key={index} className={`mb-5 ${wrapperClass}`}>
+      <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] ${wrapperClass}`}
+        onMouseEnter={() => setIsHovering(true)} 
+        onMouseLeave={() => setIsHovering(false)}>
+
+          {isLoading ? (
+            // <Skeleton className="w-full h-full !rounded-[10px] z-200" enableAnimation={true} highlightColor='#f9f9f9' borderRadius='5px' baseColor='#f5f5f5' containerClassName='rectangle'/>
+            <Skeleton variant='rectangle' width='100%' height='100%' className='w-full h-full z-200' animation="wave" sx={{ bgcolor: 'grey.400', zIndex: '200', position: 'relative', borderRadius: '10px',}}/>
+          ) : (
+            <Link to={`/products/${product.id}/${product.slug}`}>
+              <ImageBox
+                imgSrc={getImageToShow()}
+                className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag '
+                // draggable="true"  // Makes the image draggable
+                onDragStart={handleDragStart} 
+                onMouseEnter={() => setIsHovering(true)}
+                onMouseLeave={() => setIsHovering(false)}
+              />
+            </Link>
+
+          )}
             
-//             <div className='current-div absolute bottom-25  w-full bg-amber-300 '
-//               onMouseEnter={() => setHoverDressSizes(true)}
-//               onMouseLeave={() => setHoverDressSizes(false)}
-//             >
-//                 <div 
-//                     className={`absolute w-57 z-1 h-auto lg:inline-block items-center text-center space-x-1 bg-stone-50 rounded-[10px] transform translate-x-3 transition-all duration-500 ease-in-out
-//                         ${!isHovering && !hoverDressSizes ? 'top-2 opacity-0 pointer-events-none' : ''}
-//                       ${isHovering && !hoverDressSizes ? 'top-17 opacity-100 pointer-events-auto' : ''}
-//                       ${hoverDressSizes ? 'top-5 opacity-100 pointer-events-auto' : ''
-//                     }
-                      
-//                     `}
-                  
-//                 >
-//                   <div className='border-b-1 border-gray-200 pt-2 flex justify-between items-center text-center leading-5 px-3'>
-//                     <span className='capitalize text-[9px] text-black font-sync font-semibold mb-1'>QUICK ADD</span>
-//                     <p className='mb-1 text-[10px] text-black font-bold p-1 rounded-[3px] hover:bg-[rgba(13,13,13,0.5)]'><FaPlus /></p>
-//                   </div>
+            <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
+            <button
+              onClick={onOpen}
+              className='lg:hidden absolute bottom-5 right-5 p-3 text-[13px] opacity-60 cursor-pointer hover:bg-gray-100 rounded-full transition'
+              aria-label="Open product details"
+            >
+              <FaPlus />
+            </button>
 
-                 
+            <div className='next-picture absolute bottom-11.5 flex justify-between w-full h-6'>
+              <p 
+              onClick={(e) => {
+                e.stopPropagation(); // prevent bubbling to parent
+                e.preventDefault()
+                showPreviousImage();
+              }}
+              className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-300 rounded-full bg-white lg:flex ml-4 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}>
+                <FaAngleLeft /></p>                  
+              <p 
+              onClick={(e) => {
+                e.stopPropagation(); // prevent bubbling to parent
+                e.preventDefault()
+                showNextImage();
+              }}
+              
+              className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-300 rounded-full bg-white lg:flex mr-4 transition-all duration-500 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'}`}><FaAngleRight /></p> 
+            </div>
+      
+            <div className={`
+                absolute bottom-[0px] 
+                w-[calc(100%-30px)] mx-[15px]
+                transition-transform duration-300 ease-in-out
+                ${hoverDressSizes
+                    ? 'translate-y-[-13px]' // fully shown, with 3px gap
+                    : isHovering
+                    ? 'translate-y-[calc(100%-34px)]' // show 8px slice of the top of the child div
+                    : 'translate-y-full' // fully hidden
+                  }
+              `}
+              >
+                <div className={`hidden w-full z-1 lg:inline-block items-center text-center space-x-1 bg-white rounded-[10px] transform transition-all duration-500 ease-in-out border-1 border-gray-300 px-2 cursor-pointer`}
+                  onMouseEnter={() => setHoverDressSizes(true)} 
+                  onMouseLeave={() => setHoverDressSizes(false)}
+              >
 
-//                     {['SM', 'M', 'L', 'XL','XS','XXS','XXL'].map((size) => (
-//                       <button
-//                         key={size}
-//                         className={`w-8 h-8 text-black font-inter font-semibold text-[10px] hover:bg-[rgba(13,13,13,0.2)] text-opacity-[80] m-1 rounded-lg focus:outline-none cursor-pointer ${hoverDressSizes ? 'inline-block opacity-100' : ''}`}
-//                         onClick={() => addToCart(size)} // Call a function when clicked
-//                       >
-//                         {size}
-//                       </button>
-//                     ))}
-//                 </div>
-//               </div>
-//             </div>
+                  <div className='border-b-1 border-gray-300 pt-2 flex justify-between items-center text-center leading-5'>
+                    <span className='capitalize text-[9px] text-black font-sync font-semibold mb-1'>QUICK ADD</span>
+                    <p className='mb-1 text-[10px] text-black font-bold p-1 rounded-[0px] hover:bg-[rgba(13,13,13,0.5)]'><FaPlus /></p>
+                  </div>
 
-//         <div>
-//             <h3 className='text-[14px] font-inter font-semibold opacity-90'>{product.name}</h3>
-//             <div className='flex relative items-center text-[10px] font-inter font-bold gap-1 opacity-70'>
-//             <p className='text-[10px] font-inter font-bold'>{product?.colors[0]}</p>
-//             <span className='absolute bottom-[-1px] left-4.5 text-[18px] mx-1 font-bold'>.</span>
-//             <p className='ml-2'>4</p>
-//             <p className='text-[10px] font-inter font-bold'>Colors</p>
-//             </div>
-//             <p className='text-[10px] sm:text-[10px] text-black font-inter font-extrabold'>₵{product.price}</p>
-//         </div>
-//     </div>
-//   )
-// }
+                    {['SM', 'M', 'L', 'XL','XS','XXS','XXL'].map((size) => (
+                      <button
+                        key={size}
+                        className={`w-9 h-9 text-black font-inter font-semibold text-[9px] hover:bg-[rgba(13,13,13,0.2)] text-opacity-[80] m-1 rounded-sm focus:outline-none cursor-pointer ${hoverDressSizes ? 'inline-block opacity-100' : ''}`}
+                        // onClick={() => addToCart(size)} // Call a function when clicked
+                      >
+                        {size}
+                      </button>
+                    ))}
+                </div>
 
-// export default NewProductCard;
+            </div>
+      </div>
+      
+      {/* <div className=''>
+        <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize
+          ${isLoading ? 'mb-0' : 'mb-[1px]'}
+        `}>
+          {isLoading ? 
+          (<Skeleton width="90%" height={15} className="!m-0 !p-0 leading-none" /> ) 
+          : (
+            'Amplify Contour Short 5"'
+          )}
+        </h3>
 
+        {isLoading 
+          ? (
+          <Skeleton width={100} height={5} className="leading-none"/>
+        ) : (
+            <div className={`color-selection flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 leading-none opacity-70
+              `}>
+              <span>{product.color}</span>
+              <span className="text-[18px] font-bold leading-none">·</span>
+              <p className="m-0 p-0">{product?.colors?.length}</p>
+              <span>Colors</span>
+            </div>
+          )
+        }
 
+        <span 
+          className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
+            !isLoading ? 'mt-[4px]' : 'mt-[0px]'
+          }`}>    
+          {isLoading ? <Skeleton width={50} height={8} className="!m-0 !p-0 !mt-0 leading-none"/> : <>₵{product?.price}</>}
+        </span>
+      </div> */}
+      <div className="">
+        <h3 className={`title text-[12px] md:text-[13.4px] text-black font-inter font-bold capitalize`}>
+          {isLoading ? (
+            // <Skeleton
+            //   width="90%"
+            //   height={15}
+            //   className="!m-0 !p-0 leading-none block " 
+            // />
+            <Skeleton variant='rectangle' width="90%" height={15} className='!m-0 !p-0 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '2px'}}  />
+          ) : (
+            'Amplify Contour Short 5"'
+          )}
+        </h3>
 
+        <div
+          className={` ${
+            !isLoading ? 'mt-[0px]' : 'mt-[0px] mb-[1px]'
+          }`}
+        >
+          {isLoading ? (
+            // <Skeleton
+            //   width="40%"
+            //   height={5}
+            //   className="p-0 leading-none block"
+            // />
+            <Skeleton variant='rectangle' width='40%' height={6} className='mt-1 leading-none' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
+          ) : (
+            <div className='flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 opacity-70'>
+              <span>{product.color}</span>
+              <span className="text-[18px] font-bold leading-none">·</span>
+              <p className="p-0">{product?.colors?.length}</p>
+              <span>Colors</span>
+            </div>
+          )}
+        </div>
+        
 
-//   {/* <div className='bg-green-400 grid col-span-3 border-1 border-gray-300 p-5'>
-//               <div className='lg:grid lg:grid-cols-5'>
+        {/* {isLoading ? (
+          <Skeleton
+            width={100}
+            height={8}
+            className="!m-0 !p-0 !mt-0 !mb-0 leading-none block"
+          />
+        ) : (
+          <div className="color-selection flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 leading-none opacity-70">
+            <span>{product.color}</span>
+            <span className="text-[18px] font-bold leading-none">·</span>
+            <p className="m-0 p-0">{product?.colors?.length}</p>
+            <span>Colors</span>
+          </div>
+        )} */}
 
-//                 <div className='bg-sky-200 '>
-//                   <p>Help</p>
-//                   <div className='grid grid-cols-1'>
-//                     <Link to="#">Help Center</Link>
-//                     <Link to="#">Contact Us</Link>
-//                     <Link to="#">Track My Order</Link>
-//                     <Link to="#">Start a Return</Link>
-//                   </div>
-//                 </div>
+        <span
+          className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
+            !isLoading ? 'mt-[3px]' : ''
+          }`}
+        >
+          {isLoading ? (
+            // <Skeleton
+            //  width="20%"
+            //   height={8}
+            //   className="!m-0 !p-0 !mt-0 leading-none block"
+            // />
+            <Skeleton variant='rectangle' width="20%" height={6} className='!m-0 !p-0 !mt-1 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
+          ) : (
+            <>₵{product?.price}</>
+          )}
+        </span>
+      </div>
 
-//                 <div className='bg-indigo-600'>
-//                   <h3>More</h3>
-//                   <div className='grid grid-cols-1'>
-//                     <Link to="#">MORE 1</Link>
-//                     <Link to="#">MORE 1</Link>
-//                     <Link to="#">MORE 1</Link>
-//                     <Link to="#">MORE 1</Link>
-//                   </div>
-//                 </div>
+    </div>
+  )
+}
 
-//                 <div className='bg-red-400 col-span-3'>
-//                   <span className='text-[11px] tracking-normal leading-1 font-inter font-bold text-black '>Address</span>
-//                   <p className='text-black font-inter text-[12px] tracking-normal font-normal leading-4'>13394 South Gessner Road, Missouri City Texas 77346, United States</p>
-//                 </div>
-
-//               </div>
-//             </div> */}
-
-
-
-
-//  {/* APP lOGO  */}
-// <div className={`w-full transition-colors duration-100 z-50 ${hovered ? 'bg-white' : 'bg-transparent'}`}
-//  onMouseOver={() => setHovered(true)}
-//  onMouseLeave={() => setHovered(false)}
-// >
-
-
-// </div>
+export default NewProductCard;
