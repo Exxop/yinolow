@@ -34,7 +34,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
   return (
     <ModalPortal>
         <div 
-            className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden"
+            className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden bg-white"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }}
             onClick={onClose}
             role="button"
@@ -47,11 +47,11 @@ const SearchModalOverlay = ({ onClose, children }) => {
             }}
             >
             <div 
-                className='relative mt-16 !rounded-t-[22px] w-full lg:rounded-none max-h-[90vh] bg-white flex flex-col'
+                className='relative mt-16 !rounded-t-[22px] lg:rounded-none max-h-[90vh] flex flex-col md:grid md:grid-cols-1 bg-white  w-full'
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Sticky search bar outside scrollable section */}
-                <div className="sticky top-0 z-20 bg-white px-5 pt-5 pb-0 relative">
+                <div className="sticky top-0 z-20  px-5 pt-5 pb-0 relative md:w-fit bg-white ">
                 <input
                     type="text"
                     placeholder="Search products..."
@@ -79,6 +79,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
                          searchTerm, 
                          setSearchTerm
                     })} */}
+                    {/* <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5"> */}
                     {React.cloneElement(children, {
                         ...children.props,    // preserve the original props including onProductClick
 
@@ -89,6 +90,7 @@ const SearchModalOverlay = ({ onClose, children }) => {
                             children.props.onProductClick?.(product); // forward to original handler
                         }
                     })}
+                    {/* </div> */}
 
                 </div>
             </div>
