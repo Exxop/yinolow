@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { products } from '../assets';
 import TrendingProducts from './TrendingProducts'
 
+
 const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
 // const SearchProducts = ({ onProductClick }) => {
     const [filteredProducts, setFilteredProducts] = useState([]);
@@ -58,14 +59,16 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
     const isSearchEmpty = trimmedSearch === '';
     const hasResults = filteredProducts.length > 0;
 
-    // const shouldShowTrending = isSearchEmpty;
 
   return (
-    <div className='bg-white p-5 '>
-        <div>
+    <div className='bg-white p-5 md:grid md:grid-cols-2'>
+    {/* <div className="w-full md:grid md:grid-cols-2 md:gap-5"> */}
+
+        {/* here  */}
+        <div>  
              {/* Popular & Recent Searches */}
-            <div className='mt-2 md:mt-3 grid grid-cols-2 pb-4 border-b border-gray-300'>
-                <div >
+            <div className='mt-2 md:mt-3 grid grid-cols-2 md:grid-cols-1 md:gap-7 pb-4 border-b border-gray-300'>
+                <div className='popular-searches'>
                     <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
                         Popular searches
                     </h3>
@@ -77,10 +80,8 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
 
                     </ul>
                 </div>
-                <div>
-                    <h3 className='recent-search font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
-
-                    
+                <div className='recent-searches'>
+                    <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>Recent searches</h3>
 
                     <ul className='mt-2 text-black font-inter font-normal tracking-normal text-[12px]'>
                         {recentSearches.length === 0 ? (
@@ -107,7 +108,9 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
         </div>
 
         {/* Product List */}
-        <div className='mt-4'>
+        {/* Right column */}
+        {/* <div className='mt-4 md:mt-0'> */}
+        <div className='mt-4 md:mt-0'>
 
             {/* Heading Section */}
             {isSearchEmpty ? (
@@ -136,6 +139,7 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
                 onProductClick={onProductClick}
                 isLoading={isLoading} // pass to show skeletons
             />
+           
             
         </div>
     
