@@ -5,32 +5,32 @@ import ResponsiveLogo from './designLayouts/ResponsiveLogo';
 
 import useOnScreenHook from "../lib/helpers/useOnScreenHook"
 
-const useOnScreen = (options) => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 727);
-  const [ref, setRef] = useState(null);
-  const [visible, setVisible] = useState(false);
-  // const [mobileVisible, setMobileVisible] = useState(false);
+// const useOnScreen = (options) => {
+//   const [isMobile, setIsMobile] = useState(window.innerWidth <= 727);
+//   const [ref, setRef] = useState(null);
+//   const [visible, setVisible] = useState(false);
+//   // const [mobileVisible, setMobileVisible] = useState(false);
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting);
-      setMobileVisible(entry.isIntersecting);
-    }, options);
+//   useEffect(() => {
+//     const observer = new IntersectionObserver(([entry]) => {
+//       setVisible(entry.isIntersecting);
+//       setMobileVisible(entry.isIntersecting);
+//     }, options);
 
-    if (ref) {
-      observer.observe(ref);
-    }
+//     if (ref) {
+//       observer.observe(ref);
+//     }
 
-    // cleanup
-    return () => {
-      if (ref) {
-        observer.unobserve(ref)
-      }
-    };
-  }, [ref, options]);
+//     // cleanup
+//     return () => {
+//       if (ref) {
+//         observer.unobserve(ref)
+//       }
+//     };
+//   }, [ref, options]);
 
-  return [setRef, visible];
-}
+//   return [setRef, visible];
+// }
 
 
 const Footer = () => {
