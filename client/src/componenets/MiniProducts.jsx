@@ -24,22 +24,22 @@ const MiniProducts = ({ onProductClick }) => {
               setSpaceBetweenValue(9);
             } else if (width >= 441 && width <= 600) {
                 setSpaceBetweenValue(9);
-                console.log('MObile');
+                // console.log('MObile');
             } else if (width >= 601 && width < 727) {
                 setSpaceBetweenValue(10);
-                console.log('small screen');
+                // console.log('small screen');
             } else if (width >= 728 && width < 983) {
                 setSpaceBetweenValue(12);
-                console.log('Medium screen');
+                // console.log('Medium screen');
             } else if (width >= 984 && width < 1239) {
                 setSpaceBetweenValue(10.5);
-                console.log('Large screen');
+                // console.log('Large screen');
             }else if (width >= 1240 && width < 1495) {
                 setSpaceBetweenValue(12);
-                console.log('X Large screen');
+                // console.log('X Large screen');
             }else {
                 setSpaceBetweenValue(20);
-                console.log('2 Extra Large');
+                // console.log('2 Extra Large');
             }
 
             // setResizeKey(prev => prev + 1); // Force Swiper to re-render
