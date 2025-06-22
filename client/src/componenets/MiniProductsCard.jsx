@@ -60,7 +60,13 @@ const MiniProductsCard = ({ product, index, isLoading=false, onOpen }) => {
                     />
                 </Link>
                 <button
-                    onClick={onOpen}
+                    // onClick={onOpen}
+                     onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        onOpen(product); // <-- this is what updates the modal
+
+                    }}
                     className='absolute 
                     bottom-0 right-0 
                     ml:bottom-0.5 ml:right-0.5 
