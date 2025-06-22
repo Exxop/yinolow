@@ -10,12 +10,22 @@ import ImageBox from './designLayouts/ImageBox';
 import { Link } from 'react-router-dom';
 
 
-const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=false, grid = false, onClick }) => {
+const NewProductCard = ({ 
+  product, 
+  index, 
+  wrapperClass='', 
+  onOpen,  // This is for the + button, to open a new modal overlay
+  isLoading=false, 
+  grid = false, 
+  onClick: onCardClick  // This prop will now be the function to close the current modal
+}) => {
     // const { handleCloseModal } = useOutletContext();
     const navigate = useNavigate();
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    // console.log('NewProductCard props:', { onOpen });
+
 
     const {
       name = '',
@@ -61,6 +71,14 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
       setCurrentImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length)
     }
 
+    const handleNavigateToProductPage = (e) => {
+      // e.preventDefault();
+      // e.stopPropagation();
+      console.log("Navigating to product detail:", product.id)
+      onCardClick?.();  // close modal if open
+      // navigate(`/products/${product.id}/${product.slug}`);
+    }
+
   return (
     <div 
       key={index} 
@@ -90,7 +108,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
            </div>
           ) : (
             // <Link to={`/products/${product.id}/${product.slug}`}>
-            // <Link to={`/products/${id}/${slug}`}>
+            <Link to={`/products/${id}/${slug}`}>
               <ImageBox
                 imgSrc={getImageToShow()}
                 className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag '
@@ -99,16 +117,11 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
                 // onClick={onClick}
-                onClick={(e) => {
-                  console.log("Clicked product:", product);
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onClick?.(product);
-                  navigate(`/products/${product.id}/${product.slug}`);
-                }}
+               
+                onClick={handleNavigateToProductPage}
                 
               />
-            // </Link>
+            </Link>
           )}
             
             {!grid && (
@@ -117,7 +130,12 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             
 
             <button
-              onClick={onOpen}
+              // onClick={onOpen}
+              onClick={(e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                onOpen(product); // <-- This now correctly calls the passed function
+              }}
               className='
               lg:hidden
               absolute 
