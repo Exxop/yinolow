@@ -12,7 +12,8 @@ import 'swiper/css/scrollbar';
 import useFetchHook from '../lib/helpers/useFetchHook';
 
 
-const WeekTrend = ({ onProductClick }) => {
+// const WeekTrend = ({ onProductClick }) => {
+const WeekTrend = ({ onOpen }) => {
     const [spaceBetweenValue, setSpaceBetweenValue] = useState(0);
     const [loading, setLoading] = useState(true);
 
@@ -87,7 +88,9 @@ const WeekTrend = ({ onProductClick }) => {
                             <NewProductCard 
                                 product={product} 
                                 index={index} 
-                                onOpen={() => onProductClick(product)}
+                                // onOpen={() => onProductClick(product)}
+                            
+                                onOpen={() => onOpen(product)} 
                                 isLoading={loading}
                                 wrapperClass='
                                 w-[199px] h-[249px]
