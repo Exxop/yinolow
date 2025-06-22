@@ -8,26 +8,22 @@ import { collectionsWomen, collectionsMen, middleBanner0, middleBanner1 } from '
 import MiddleBanner from '../componenets/MiddleBanner';
 import MiniProducts from '../componenets/MiniProducts';
 import ProductDetail from './ProductDetail';
-import ModalOverlay from '../componenets/designLayouts/ModalOverlay';
-import SearchModalOverlay from '../componenets/designLayouts/SearchModalOverlay';
-import SearchProducts from '../componenets/SearchProducts';
 
 
 
 const Home = ({ search }) => {
   // const { clickSearch, handleCloseSearchModal, handleOpenModal  } = useOutletContext();
-  const { handleOpenModal  } = useOutletContext();
-  const [selectedProduct, setSelectedProduct] = useState(null);
+  // const { handleOpenModal  } = useOutletContext();
 
-  // user clicks plus icon on product
-  // const handleOpenModal = (product) => {
-  //   setSelectedProduct(product);
-  //   console.log('click')
-  // };
+  // You'll also need state for your search modal, assuming useOutletContext handles it.
+  // If not, you'd need similar state for search.
+  const { 
+    clickSearch, 
+    handleCloseSearchModal,
+    handleOpenProductModal, 
+    handleOpenModal  
+  } = useOutletContext(); // Keep this if you use search
 
-  // const handleCloseModal = () => {
-  //   setSelectedProduct(null);
-  // };
 
   return (
     <>
@@ -40,7 +36,12 @@ const Home = ({ search }) => {
         ]} 
         info='Shop All'
       />
-      <WeekTrend onProductClick={handleOpenModal}/>
+      <WeekTrend onOpen={handleOpenProductModal}/>
+
+
+      {/* // gemine  */}
+      {/* <WeekTrend onOpen={handleOpenModal} />   */}
+
       <Trending gender="Women's" text="POPULAR RIGHT NOW"/>
       <CategoryTrend collections={collectionsWomen}/>
       <MiddleBanner 
@@ -62,7 +63,8 @@ const Home = ({ search }) => {
         ]} 
         info='Shop All'
       />
-      <MiniProducts onProductClick={handleOpenModal}/>
+      <MiniProducts onProductClick={handleOpenProductModal}/>  {/* {handleOpenModal} */}
+      
     </>
   );
 };
