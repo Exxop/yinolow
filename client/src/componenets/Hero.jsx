@@ -5,6 +5,7 @@ import { FirstBanner } from '../assets'
 
 
 const Hero = () => {
+ 
   return (
     <>
     <div className='w-full h-148 mb-5 sm:h-130 bg-white top-0 z-1 relative'>
