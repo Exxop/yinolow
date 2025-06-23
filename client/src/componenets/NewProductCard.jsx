@@ -134,8 +134,7 @@ const NewProductCard = ({
               onClick={(e) => {
                 e.stopPropagation();
                 e.preventDefault();
-               
-
+                console.log('Plus icon clicked for product:', product.id, product.name); // Debug
                 onOpen(product); // <-- This now correctly calls the passed function
               }}
               className='
