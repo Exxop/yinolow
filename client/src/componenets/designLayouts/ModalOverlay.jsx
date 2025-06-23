@@ -36,7 +36,8 @@ const ModalOverlay = ({ onClose, children }) => {
             tabIndex={0}
             onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
-                handleCloseModal();
+                // handleCloseModal();
+                onClose();
                 }
             }}
             >
