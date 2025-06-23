@@ -15,11 +15,11 @@ const MiniProducts = ({ onProductClick }) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        console.log('useEffect ran');
+        // console.log('useEffect ran');
         const handleResize = () => {
             const width = window.innerWidth;
 
-            console.log('Window width:', width);
+            // console.log('Window width:', width);
             if (width <= 440){
               setSpaceBetweenValue(9);
             } else if (width >= 441 && width <= 600) {
@@ -50,7 +50,7 @@ const MiniProducts = ({ onProductClick }) => {
     
         return () => {
             window.removeEventListener('resize', handleResize);
-            console.log('resize listener removed');
+            // console.log('resize listener removed');
         };
     }, []);
 
