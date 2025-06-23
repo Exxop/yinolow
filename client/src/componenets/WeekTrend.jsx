@@ -21,10 +21,10 @@ const WeekTrend = ({ onOpen }) => {
     // console.log(data);
 
     useEffect(() => {
-      console.log('useEffect ran');
+    //   console.log('useEffect ran');
       const handleResize = () => {
         const width = window.innerWidth;
-        console.log('Window width:', width);
+        // console.log('Window width:', width);
         if (width < 600) {
             // setSpaceBetweenValue(-35);
             setSpaceBetweenValue(10);
