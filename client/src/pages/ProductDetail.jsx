@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-// import useFetchHook from '../lib/helpers/useFetchHook';
+import useFetchHook from '../lib/helpers/useFetchHook';
 import { useParams, useOutletContext } from 'react-router-dom';
 import { products } from '../assets';
 import ImageBox from '../componenets/designLayouts/ImageBox';
@@ -14,11 +14,15 @@ import useOnScreenHook from '../lib/helpers/useOnScreenHook';
 import useIsMobile from "../lib/helpers/screenDetection"
 import { showProductAddedToast } from '../lib/helpers/toastHelpers';
 
-showProductAddedToast
-const ProductDetail = ({product: propProduct }) => {
+
+const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
+    let outletContext = useOutletContext?.() || {};
+    const { handleOpenProductModal, handleCloseProductModal   } = outletContext; // get it from Layout
+
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
     const { id }= useParams();
     const product = propProduct || products.find((p) => p.id === parseInt(id));
+    // const [product, setProduct] = useState(propProduct);
     const [selectedColor, setSelectedColor] = useState(product.color);
     const [selectedSize, setSelectedSize] = useState(null);
     const [activeTab, setActiveTab] = useState('recommended');
@@ -28,12 +32,19 @@ const ProductDetail = ({product: propProduct }) => {
     const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 1024);
     const isMobiles = useIsMobile(); // true if screen <= 600
 
-
     // filter recommended data based on product tags
     const recommended = products.filter(p => 
       p.id !== product.id &&  // exclude current product
       p.tags?.some(tag => product.tags?.includes(tag))
     );
+
+    // Sync local state with propProduct whenever it changes
+    // useEffect(() => {
+    //   if (propProduct) {
+    //     setProduct(propProduct);
+    //   }
+    // }, [propProduct]);
+    if (!product) return null; // // optional safe guard
 
     // recently viewed data stored in localstorage
     React.useEffect(() => {
@@ -49,6 +60,7 @@ const ProductDetail = ({product: propProduct }) => {
       const stored = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
       setRecentlyViewed(stored);
     }, [activeTab]);
+
 
     useEffect(() => {
       const handleResize = () => {
@@ -271,7 +283,18 @@ const ProductDetail = ({product: propProduct }) => {
 
             <div>
               {/* Products List */}
-              <RecommendedProducts products={activeTab === 'recommended' ? recommended : recentlyViewed}/>
+              <RecommendedProducts 
+                products={
+                  activeTab === 'recommended' 
+                  ? recommended 
+                  : recentlyViewed
+                }
+                onOpen={(product) => handleOpenProductModal?.(product)}
+                // onClose={handleCloseProductModal}
+
+                // onOpenProductModal={(product) => handleOpenProductModal?.(product)}
+                // onOpen={onCloseProductModal}  // close the current modal and navigate to the new product's pag
+              />
             </div>
           </div>
         </div>
@@ -281,3 +304,7 @@ const ProductDetail = ({product: propProduct }) => {
 }
 
 export default ProductDetail;
+
+
+
+
