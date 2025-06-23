@@ -2,8 +2,13 @@ import React, { useEffect, useState } from 'react'
 // import { products } from "../assets"
 import NewProductCard from './NewProductCard'
 
-const RecommendedProducts = ({ products }) => {
+
+const RecommendedProducts = ({ products, onOpen }) => {
+  // ✅ Safely get context
   const [loading, setLoading] = useState(true);
+
+  // console.log('handleOpenModal rec:', handleOpenModal);
+  // console.log('products rec:', products);
 
    useEffect(() => {
       const timer = setTimeout(() => {
@@ -26,7 +31,10 @@ const RecommendedProducts = ({ products }) => {
         '>
         {products?.map((product, index) => (
         <NewProductCard 
-            key={index} 
+            // onOpen={handleOpenProductModal}
+            onOpen={onOpen}
+            // onClose={onClose}
+            key={product.id} 
             product={product} 
             index={index}
             isLoading={loading}
