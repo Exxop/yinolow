@@ -42,25 +42,37 @@ const Layout = () => {
     const [showProductModal, setShowProductModal] = useState(null);
     const [isProductModalOpen, setIsProductModalOpen] = useState(false);
     const [selectedProductForModal, setSelectedProductForModal] = useState(null);
+    const [modalRenderKey, setModalRenderKey] = useState(0); // New state for forcing re-render
 
-    // const handleOpenModal = (product) => setSelectedProductForModal(product);
-    // const handleCloseModal = () => setSelectedProductForModal(null);
 
-    // const handleOpenProductModal = (product) => setShowProductModal(product);
-    // const handleCloseProductModal = () => setShowProductModal(null);
+    // const handleOpenProductModal = (product) => {
+    //   setShowProductModal(product);
+    //   setIsProductModalOpen(true); // optional if already open
+    // };
 
-    const handleOpenProductModal = (product) => {
-      setShowProductModal(product);
-      // setSelectedProductForModal(product);
-      setIsProductModalOpen(true); // optional if already open
-    };
+  
+    //grok
+    const handleOpenProductModal = useCallback((product) => {
+    console.log('handleOpenProductModal called for:', product.id, product.name); // Debug
+    // Create a deep copy to ensure new reference
+    const newProduct = JSON.parse(JSON.stringify(product));
+    setShowProductModal(newProduct);
+    setIsProductModalOpen(true);
+    console.log('New showProductModal state:', newProduct); // Debug
+  }, []);
 
-    const handleCloseProductModal = () => {
+
+    // const handleCloseProductModal = () => {
+    //   setIsProductModalOpen(false);
+    //   setShowProductModal(null);
+    // };
+
+    //grok
+     const handleCloseProductModal = useCallback(() => {
       setIsProductModalOpen(false);
       setShowProductModal(null);
-      // setSelectedProductForModal(null);
-
-    };
+      setModalRenderKey(0);
+    }, []);
 
 
   return (
@@ -96,7 +108,8 @@ const Layout = () => {
       {showProductModal && (
         <ModalOverlay onClose={handleCloseProductModal}>
             <ProductDetail 
-              key={showProductModal.id}
+              key={`product-${showProductModal.id}`}
+              // key={showProductModal.id}
               product={showProductModal}
               onClose={handleCloseProductModal}
             />
