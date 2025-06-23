@@ -14,7 +14,7 @@ const ImageBox = ({
   onMouseEnter,
   onMouseLeave,
 }) => {
-  return <img className={className} src={imgSrc} alt={imgSrc} draggable={draggable} />
+  return <img className={className} src={imgSrc} alt={imgSrc} draggable={draggable} onClick={onClick} />
  
   // const props = {
   //   className: `lazyload ${className}`,
