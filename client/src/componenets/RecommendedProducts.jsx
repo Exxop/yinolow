@@ -13,9 +13,10 @@ const RecommendedProducts = ({ products, onOpen }) => {
    useEffect(() => {
       const timer = setTimeout(() => {
         setLoading(false);
-      }, 10000); // simulate loading for 1.5 seconds
+      }, 1000); // simulate loading for 1.5 seconds
       return () => clearTimeout(timer);
   }, []);
+
   return (
     <div className='
         grid
@@ -31,9 +32,8 @@ const RecommendedProducts = ({ products, onOpen }) => {
         '>
         {products?.map((product, index) => (
         <NewProductCard 
-            // onOpen={handleOpenProductModal}
             onOpen={onOpen}
-            // onClose={onClose}
+            
             key={product.id} 
             product={product} 
             index={index}
@@ -42,6 +42,10 @@ const RecommendedProducts = ({ products, onOpen }) => {
             w-full 
             aspect-[4/5]
             '
+            // onOpen={(product) => {
+            //   console.log('RecommendedProducts onOpen called for:', product.id, product.name); // Debug
+            //   handleOpenProductModal?.(product);
+            // }}
         />
         ))}
     </div>
