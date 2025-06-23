@@ -17,12 +17,15 @@ import { showProductAddedToast } from '../lib/helpers/toastHelpers';
 
 const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
     let outletContext = useOutletContext?.() || {};
-    const { handleOpenProductModal, handleCloseProductModal   } = outletContext; // get it from Layout
+    const { handleOpenProductModal } = outletContext; // get it from Layout
 
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
     const { id }= useParams();
     const product = propProduct || products.find((p) => p.id === parseInt(id));
-    // const [product, setProduct] = useState(propProduct);
+    if (!product) return <div>Product not found</div>; // Handle product not found case
+
+    console.log('handleOpenProductModal available:', !!handleOpenProductModal); // Debug
+
     const [selectedColor, setSelectedColor] = useState(product.color);
     const [selectedSize, setSelectedSize] = useState(null);
     const [activeTab, setActiveTab] = useState('recommended');
@@ -70,6 +73,13 @@ const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
       window.addEventListener("resize", handleResize);
       return () => window.removeEventListener("resize", handleResize);
     }, []);
+
+    console.log('ProductDetail rendering for product:', product.id, product.name); // Debug
+    console.log('handleOpenProductModal available:', !!handleOpenProductModal); // Debug
+
+    useEffect(() => {
+      console.log('ProductDetail useEffect triggered for product:', product.id, product.name); // Debug prop changes
+    }, [product.id]); // Track changes to product ID
 
    
 
@@ -290,7 +300,7 @@ const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
                   : recentlyViewed
                 }
                 onOpen={(product) => handleOpenProductModal?.(product)}
-                // onClose={handleCloseProductModal}
+                // onClose={handleCloseProductModal} 
 
                 // onOpenProductModal={(product) => handleOpenProductModal?.(product)}
                 // onOpen={onCloseProductModal}  // close the current modal and navigate to the new product's pag
