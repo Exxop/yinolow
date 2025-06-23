@@ -74,8 +74,9 @@ const NewProductCard = ({
     const handleNavigateToProductPage = (e) => {
       // e.preventDefault();
       // e.stopPropagation();
-      console.log("Navigating to product detail:", product.id)
-      onCardClick?.();  // close modal if open
+     
+      console.log("Navigating to product detail:")
+      // onCardClick?.();  // close modal if open
       // navigate(`/products/${product.id}/${product.slug}`);
     }
 
@@ -130,10 +131,11 @@ const NewProductCard = ({
             
 
             <button
-              // onClick={onOpen}
               onClick={(e) => {
                 e.stopPropagation();
                 e.preventDefault();
+               
+
                 onOpen(product); // <-- This now correctly calls the passed function
               }}
               className='
