@@ -351,7 +351,7 @@ export const products = [
 
     },
     {
-        id: 20,
+        id: 19,
         name: "Top Gun Refurbish",
         slug: "Top-Gun-Refurbish",
         price: 200,
@@ -369,7 +369,7 @@ export const products = [
 
     },
     {
-        id: 21,
+        id: 20,
         name: "Boys Men designer",
         slug: "Boys-Men-designer",
         price: 200,
@@ -387,7 +387,7 @@ export const products = [
 
     },
     {
-        id: 22,
+        id: 21,
         name: "Medium Wear prada",
         slug: "Medium-Wear-prada",
         price: 200,
@@ -405,7 +405,7 @@ export const products = [
 
     },
     {
-        id: 23,
+        id: 22,
         name: "Elite swfit short 5",
         slug: "Elite-swfit-shorts-men-hero",
         price: 200,
@@ -423,7 +423,7 @@ export const products = [
 
     },
     {
-        id: 24,
+        id: 23,
         name: "Ranger Dango maxwels",
         slug: "Ranger-Dango-maxwels",
         price: 200,
