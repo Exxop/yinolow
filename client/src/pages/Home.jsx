@@ -1,70 +1,61 @@
-import React, { useState } from 'react'
-import { useOutletContext } from 'react-router-dom';
-import ShopGenders from '../componenets/designLayouts/ShopGenders';
-import WeekTrend from '../componenets/WeekTrend';
-import Trending from '../componenets/designLayouts/Trending';
-import CategoryTrend from '../componenets/CategoryTrend';
+// src/pages/Home.jsx
+import React from 'react';
+import ShopGenders from '../components/designLayouts/ShopGenders'
+import Trending from '../components/designLayouts/Trending'
+import WeekTrend from '../components/WeekTrend'
+import CategoryTrend from '../components/CategoryTrend'
 import { collectionsWomen, collectionsMen, middleBanner0, middleBanner1 } from '../assets';
-import MiddleBanner from '../componenets/MiddleBanner';
-import MiniProducts from '../componenets/MiniProducts';
-import ProductDetail from './ProductDetail';
-
+import MiddleBanner from '../components/MiddleBanner'
+import MiniProducts from '../components/MiniProducts'
+import { useModal } from '../context/ModalContext';
 
 
 const Home = ({ search }) => {
-  // const { clickSearch, handleCloseSearchModal, handleOpenModal  } = useOutletContext();
-  // const { handleOpenModal  } = useOutletContext();
+  const { openSheet } = useModal();
 
-  // You'll also need state for your search modal, assuming useOutletContext handles it.
-  // If not, you'd need similar state for search.
-  const { 
-    clickSearch, 
-    handleCloseSearchModal,
-    handleOpenProductModal, 
-    handleOpenModal  
-  } = useOutletContext(); // Keep this if you use search
-
+  // Debug context
+  console.log('Home: useModal context', { openSheet: !!openSheet });
 
   return (
     <>
-      <ShopGenders 
-        title='Shop' 
-        subtitle='NEW THIS WEEK' 
+      <ShopGenders
+        title="Shop"
+        subtitle="NEW THIS WEEK"
         buttons={[
-          {label: 'Women', value: 'women'},
-          {label: 'Men', value: 'men'}
-        ]} 
-        info='Shop All'
+          { label: 'Women', value: 'women' },
+          { label: 'Men', value: 'men' },
+        ]}
+        info="Shop All"
       />
-      <WeekTrend onOpen={handleOpenProductModal}/>
-
-
-      {/* // gemine  */}
-      {/* <WeekTrend onOpen={handleOpenModal} />   */}
-
-      <Trending gender="Women's" text="POPULAR RIGHT NOW"/>
-      <CategoryTrend collections={collectionsWomen}/>
-      <MiddleBanner 
-        image={middleBanner0} 
-        propClassName='lg:items-center lg:justify-center justify-end mb-7.5'
+      <WeekTrend onOpen={(product) => {
+        console.log('Home: WeekTrend opening sheet for:', product?.id, product?.name);
+        openSheet(product);
+      }} />
+      <Trending gender="Women's" text="POPULAR RIGHT NOW" />
+      <CategoryTrend collections={collectionsWomen} />
+      <MiddleBanner
+        image={middleBanner0}
+        propClassName="lg:items-center lg:justify-center justify-end mb-7.5"
       />
-      <Trending gender="Men's" text="TRENDING"/>
+      <Trending gender="Men's" text="TRENDING" />
       <CategoryTrend collections={collectionsMen} />
-      <MiddleBanner 
-        image={middleBanner1} 
-        propClassName='items-start justify-center  lg:items-center lg:lg:justify-end lg:mb-7.5'
+      <MiddleBanner
+        image={middleBanner1}
+        propClassName="items-start justify-center lg:items-center lg:lg:justify-end lg:mb-7.5"
       />
-      <ShopGenders 
-        title='Shop' 
-        subtitle='NEW THIS WEEK' 
+      <ShopGenders
+        title="Shop"
+        subtitle="NEW THIS WEEK"
         buttons={[
-          {label: 'Women', value: 'women'},
-          {label: 'Men', value: 'men'}
-        ]} 
-        info='Shop All'
+          { label: 'Women', value: 'women' },
+          { label: 'Men', value: 'men' },
+        ]}
+        info="Shop All"
       />
-      <MiniProducts onProductClick={handleOpenProductModal}/>  {/* {handleOpenModal} */}
-      
+      <MiniProducts onProductClick={(product) => {
+        console.log('Home: MiniProducts opening sheet for:', product?.id, product?.name);
+        openSheet(product);
+      }} />
     </>
   );
 };
