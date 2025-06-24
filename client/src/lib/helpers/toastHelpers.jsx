@@ -3,7 +3,7 @@
 
 // toastHelpers.js
 import toast from 'react-hot-toast';
-import ToastProductPreview from '../../componenets/ToastProductPreview';
+import ToastProductPreview from '../../components/ToastProductPreview';
 
 export const showProductAddedToast = ({ image, name, size, color }) => {
   toast.custom((t) => (
