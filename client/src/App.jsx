@@ -1,6 +1,13 @@
-// src/App.jsx
 import React from 'react';
-import { RouterProvider, createBrowserRouter, createRoutesFromElements, Route, Outlet, ScrollRestoration } from 'react-router-dom';
+import { 
+  RouterProvider,
+  createBrowserRouter, 
+  createRoutesFromElements,
+  Route, 
+  Outlet,
+  useLocation,
+  ScrollRestoration 
+} from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { ModalProvider } from './context/ModalContext';
 import Navbar from './components/Navbar'
@@ -15,10 +22,11 @@ import RouteListener from './components/RouteListener'
 
 
 const Layout = () => {
+  const location = useLocation(); // Get the current location object
+
   return (
     <div>
       <Navbar />
-      
       {location.pathname === '/' && <Hero />}
       <ScrollRestoration />
       <Outlet />
