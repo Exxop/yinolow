@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Skeleton } from "@mui/material"
 
 import { FaPlus } from 'react-icons/fa6';
@@ -8,42 +8,36 @@ import { FaAngleRight } from "react-icons/fa";
 
 import ImageBox from './designLayouts/ImageBox';
 import { Link } from 'react-router-dom';
+import { useModal } from '../context/ModalContext';
 
 
 const NewProductCard = ({ 
   product, 
-  index, 
-  wrapperClass='', 
+  index,
+  wrapperClass = '', 
   onOpen,  // This is for the + button, to open a new modal overlay
   isLoading=false, 
   grid = false, 
-  onClick: onCardClick  // This prop will now be the function to close the current modal
 }) => {
-    // const { handleCloseModal } = useOutletContext();
     const navigate = useNavigate();
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    // console.log('NewProductCard props:', { onOpen });
+    const { closeSheet } = useModal();
 
 
-    const {
-      name = '',
-      price = '',
-      color = '',
-      colors = [],
-      images = [],
-      id = '',
-      slug = ''
-    } = product || {};
+    // const {
+    //   name = '',
+    //   price = '',
+    //   color = '',
+    //   colors = [],
+    //   images = [],
+    //   id = '',
+    //   slug = ''
+    // } = product || {};
 
-    // const handleCardClick = () => {
-    //   if (onClick) {
-    //     onclick(product); // close overlay + open modal
-    //   }
-    //   navigate(`/products/${product.id}/${product.slug}`) // ⬅️ Go to product page
-    // }
-    
+    const { name = '', price = '', color = '', colors = [], images = [], id = '', slug = '' } = product || {};
+
 
     // Function to prevent default drag behavior
     const handleDragStart = (e) => {
@@ -51,16 +45,25 @@ const NewProductCard = ({
     };
 
     // Determine which image to show:
-    const getImageToShow = () => {
-      // if (isLoading || !product?.images?.length) return null; //skelton inclusion
-      if (isLoading || !images.length) return null;
+    // const getImageToShow = () => {
+    //   // if (isLoading || !product?.images?.length) return null; //skelton inclusion
+    //   if (isLoading || !images.length) return null;
 
-      if (isHovering && product.images.length > 1) {
-        const nextIndex = (currentImageIndex + 1) % product.images.length;
-        return product.images[nextIndex];
-      }
-      return product.images[currentImageIndex];
-    };
+    //   if (isHovering && product.images.length > 1) {
+    //     const nextIndex = (currentImageIndex + 1) % product.images.length;
+    //     return product.images[nextIndex];
+    //   }
+    //   return product.images[currentImageIndex];
+    // };
+
+      // Determine which image to show:
+      const getImageToShow = () => {
+        if (!images.length) return null;
+        if (isHovering && images.length > 1) {
+          return images[(currentImageIndex + 1) % images.length];
+        }
+        return images[currentImageIndex];
+      };
 
     //Determine next and previous image using righ/left arrows
     const showNextImage = () => {
@@ -109,7 +112,13 @@ const NewProductCard = ({
            </div>
           ) : (
             // <Link to={`/products/${product.id}/${product.slug}`}>
-            <Link to={`/products/${id}/${slug}`}>
+            <Link 
+              to={`/products/${id}/${slug}`}
+              onClick={(e) => {
+                  console.log('Navigating to product page:', id, name);
+                  closeSheet();
+              }}
+            >
               <ImageBox
                 imgSrc={getImageToShow()}
                 className='image-box h-full relative object-cover w-full border-1 border-gray-300 rounded-[10px] cursor-pointer no-drag '
@@ -132,10 +141,23 @@ const NewProductCard = ({
 
             <button
               onClick={(e) => {
-                e.stopPropagation();
-                e.preventDefault();
-                console.log('Plus icon clicked for product:', product.id, product.name); // Debug
-                onOpen(product); // <-- This now correctly calls the passed function
+                  e.stopPropagation();
+                  e.preventDefault();
+                  console.log('Plus icon clicked for:', { id, name });
+                  if (!id) {
+                    console.error('NewProductCard: Product missing id:', product);
+                    return;
+                  }
+                  if (!product || !product.id) {
+                    console.error('Invalid product in NewProductCard:', product);
+                    return;
+                  }
+                  if (!onOpen) {
+                    console.error('NewProductCard: onOpen is undefined');
+                    return;
+                  }
+                  console.log('NewProductCard: Calling onOpen for:', id, name); // Debug
+                  onOpen(product); // Pass product to onOpen
               }}
               className='
               lg:hidden

@@ -7,9 +7,6 @@ const RecommendedProducts = ({ products, onOpen }) => {
   // ✅ Safely get context
   const [loading, setLoading] = useState(true);
 
-  // console.log('handleOpenModal rec:', handleOpenModal);
-  // console.log('products rec:', products);
-
    useEffect(() => {
       const timer = setTimeout(() => {
         setLoading(false);
