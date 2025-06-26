@@ -15,71 +15,71 @@ import useIsMobile from "../lib/helpers/screenDetection"
 import { showProductAddedToast } from '../lib/helpers/toastHelpers';
 
 
-const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
-    let outletContext = useOutletContext?.() || {};
-    const { handleOpenProductModal } = outletContext; // get it from Layout
-
-    const allSizes = ['XXS', 'XS', 'S', 'M', 'L','XL','XXL'];
-    const { id }= useParams();
-    const product = propProduct || products.find((p) => p.id === parseInt(id));
-    if (!product) return <div>Product not found</div>; // Handle product not found case
-
-    console.log('handleOpenProductModal available:', !!handleOpenProductModal); // Debug
-
-    const [selectedColor, setSelectedColor] = useState(product.color);
-    const [selectedSize, setSelectedSize] = useState(null);
-    const [activeTab, setActiveTab] = useState('recommended');
-    const [recentlyViewed, setRecentlyViewed] = useState([]);
-    const [setRef, visible] = useOnScreenHook({threshold: 0})
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
-    const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 1024);
-    const isMobiles = useIsMobile(); // true if screen <= 600
-
-    // filter recommended data based on product tags
-    const recommended = products.filter(p => 
-      p.id !== product.id &&  // exclude current product
-      p.tags?.some(tag => product.tags?.includes(tag))
-    );
-
-    // Sync local state with propProduct whenever it changes
-    // useEffect(() => {
-    //   if (propProduct) {
-    //     setProduct(propProduct);
-    //   }
-    // }, [propProduct]);
-    if (!product) return null; // // optional safe guard
-
-    // recently viewed data stored in localstorage
-    React.useEffect(() => {
-      if (!product) return;
-      const viewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
-      const filtered = viewed.filter((p) => p.id !== product.id);
-      const updated = [product, ...filtered].slice(0, 10) ;// limit to 10
-      localStorage.setItem('recentlyViewed', JSON.stringify(updated));
-    }, [product]);
-
-    // stored recently viewed data to useState
-    useEffect(() => {
-      const stored = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
-      setRecentlyViewed(stored);
-    }, [activeTab]);
-
-
-    useEffect(() => {
-      const handleResize = () => {
-        setIsMobile(window.innerWidth <= 600);
-        setIsLargeScreen(window.innerWidth >= 1024);
-      };
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    console.log('ProductDetail rendering for product:', product.id, product.name); // Debug
-    console.log('handleOpenProductModal available:', !!handleOpenProductModal); // Debug
-
-    useEffect(() => {
-      console.log('ProductDetail useEffect triggered for product:', product.id, product.name); // Debug prop changes
-    }, [product.id]); // Track changes to product ID
+const ProductDetail = () => {
+    const { id } = useParams();
+      const { selectedProduct, sheetOpen, openSheet} = useModal();
+      const navigate = useNavigate();
+      const [activeTab, setActiveTab] = useState('recommended');
+      const [recentlyViewed, setRecentlyViewed] = useState([]);
+      const [loading, setLoading] = useState(true); // New loading state
+    
+    
+      // Simulate async loading for product fetch
+      useEffect(() => {
+        setLoading(true);
+        const timer = setTimeout(() => {
+          console.log('ProductDetail: Loading complete for product ID:', id);
+          setLoading(false);
+        }, 350); // Match BottomSheet spinner duration
+        return () => clearTimeout(timer);
+      }, [id]); // Trigger on route change (id changes)
+    
+      // Use selectedProduct for modal, or fetch from URL for standalone
+      const product = sheetOpen ? selectedProduct : products.find((p) => p.id === parseInt(id));
+      if (!product) {
+        console.error('ProductDetail: No valid product found', { sheetOpen, selectedProduct, id });
+        return <div className="p-4 text-center text-red-500">Product not found</div>;
+      }
+    
+      console.log('ProductDetail rendering for:', product.id, product.name); // Debug
+    
+      // Recommended products
+      // const recommended = products.filter(
+      //   (p) => p.id !== product.id && p.tags?.some((tag) => product.tags?.includes(tag))
+      // );
+    
+      //insight
+      
+      const recommended = products
+        .filter((p) => p.id !== product.id && p.tags?.some((tag) => product.tags?.includes(tag)))
+        .map((p) => ({
+          ...p,
+          id: String(p.id), // Ensure id is a string
+          slug: p.slug || `product-${p.id}`, // Provide fallback slug
+          name: p.name || 'Unnamed Product', // Provide fallback name
+        }))
+        .filter((p) => p.id && p.name && p.slug); // Exclude invalid products
+    
+      // Update recently viewed
+      useEffect(() => {
+        const viewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+        const filtered = viewed.filter((p) => p.id !== product.id);
+        const updated = [product, ...filtered].slice(0, 10);
+        localStorage.setItem('recentlyViewed', JSON.stringify(updated));
+        setRecentlyViewed(JSON.parse(localStorage.getItem('recentlyViewed')) || []);
+      }, [product.id, activeTab]);
+    
+      const allSizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const [selectedColor, setSelectedColor] = useState(product.color);
+      const [selectedSize, setSelectedSize] = useState(null);
+    
+       if (loading) {
+        return (
+          <div className="min-h-[80vh] flex justify-center items-center">
+            <div className="w-8 h-8 border-4 border-t-transparent border-black rounded-full animate-spin"></div>
+          </div>
+        );
+      }
 
    
 
@@ -105,7 +105,6 @@ const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
                 slidesPerView="auto"
                 className="w-full"
               >
-
                 {product.images.map((image, index) => (
                   <SwiperSlide key={index} className='!w-[500px] active:cursor-grabbing'>
                     <ImageBox imgSrc={image} width={500} className='object-cover h-full w-[500px]'/>
@@ -293,17 +292,12 @@ const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
 
             <div>
               {/* Products List */}
-              <RecommendedProducts 
-                products={
-                  activeTab === 'recommended' 
-                  ? recommended 
-                  : recentlyViewed
-                }
-                onOpen={(product) => handleOpenProductModal?.(product)}
-                // onClose={handleCloseProductModal} 
-
-                // onOpenProductModal={(product) => handleOpenProductModal?.(product)}
-                // onOpen={onCloseProductModal}  // close the current modal and navigate to the new product's pag
+              <RecommendedProducts
+                products={activeTab === 'recommended' ? recommended : recentlyViewed}
+                onOpen={(product) => {
+                  console.log('ProductDetail: Opening sheet for recommended product:', product.id, product.name);
+                  openSheet(product);
+                }}
               />
             </div>
           </div>
@@ -314,7 +308,3 @@ const ProductDetail = ({product: propProduct, onCloseProductModal }) => {
 }
 
 export default ProductDetail;
-
-
-
-
