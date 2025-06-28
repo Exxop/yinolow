@@ -3,7 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 
 import useFetchHook from '../lib/helpers/useFetchHook';
 import { products } from '../assets';
-import { useModal } from '../context/ModalContext';
+// import { useModal } from '../context/ModalContextttt';
+
 
 import ImageBox from '../components/designLayouts/ImageBox';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -12,16 +13,17 @@ import { FreeMode} from 'swiper/modules';
 import 'swiper/css';
 import CustomButton from '../components/designLayouts/CustomButton';
 import RecommendedButton from '../components/designLayouts/RecommendedButton';
-import RecommendedProducts from '../components/RecommendedProductsOld';
+import RecommendedProducts from '../components/RecommendedProducts';
 import useOnScreenHook from '../lib/helpers/useOnScreenHook';
 import useIsMobile from "../lib/helpers/screenDetection"
 import { showProductAddedToast } from '../lib/helpers/toastHelpers';
+import { useModal } from '../lib/hooks/useModal';
 
 
 const ProductDetail = () => {
-    const { id } = useParams();
+      const { id } = useParams();
       const { selectedProduct, sheetOpen, openSheet} = useModal();
-      const navigate = useNavigate();
+      // const navigate = useNavigate();
       const [activeTab, setActiveTab] = useState('recommended');
       const [recentlyViewed, setRecentlyViewed] = useState([]);
       const [loading, setLoading] = useState(true); // New loading state
@@ -96,7 +98,7 @@ const ProductDetail = () => {
     
       
     
-       if (loading) {
+      if (loading) {
         return (
           <div className="min-h-[80vh] flex justify-center items-center">
             <div className="w-8 h-8 border-4 border-t-transparent border-black rounded-full animate-spin"></div>
@@ -158,7 +160,10 @@ const ProductDetail = () => {
                   </div>
                   
                   <div className='flex items-center flex-wrap'>
-                    <span className='text-[12px] md:text-[13px] lg:text-[11px] font-proximanova text-black font-bold leading-5 tracking-normal'>₵{product.price}</span>
+                    <span className='text-[12px] md:text-[13px] lg:text-[11px] font-proximanova text-black font-bold leading-5 tracking-normal'>
+                      
+                      <span style={{ fontFamily: `'Inter', sans-serif`, fontWeight: 1000, textShadow: '0 0 2px rgba(0, 0, 0, 0.1)' }} className="mr-[1px]  font-extrabold text-black text-[11px] md:text-[12px] lg:text-[11px]">&#8373;</span>
+                      {product.price}</span>
                   </div>
                 </div>
                 <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal leading-5 capitalize lg:border-b-[0.1px] border-gray-300 mt-1 lg:mt-0 pb-1'>Women's Double layered Shirt</p>
