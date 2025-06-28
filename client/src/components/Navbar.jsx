@@ -6,9 +6,14 @@ import { Link } from "react-router-dom";
 // import { IoIosSearch } from "react-icons/io";
 import { IoSearch } from "react-icons/io5";
 import { PiBagSimpleBold } from "react-icons/pi";
+import { useSearch } from '../lib/hooks/useSearch';
+// import { useSearch } from '../context/SearchContext';
+
+
 
 
 const Navbar = ({ onSearchClick }) => {
+   const { openSearch } = useSearch();
   const [hovered, setHovered] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -66,7 +71,9 @@ const Navbar = ({ onSearchClick }) => {
 
           <div className='flex justify-center gap-5 mr-3 cursor-pointer'>
             <button
-            onClick={onSearchClick}
+            // onClick={onSearchClick}
+              onClick={openSearch}
+              aria-label="Open search"
               className={`font-extrabold font-inter text-xl cursor-pointer ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}
             >
                <IoSearch  />
