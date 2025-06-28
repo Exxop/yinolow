@@ -7,7 +7,9 @@ import CategoryTrend from '../components/CategoryTrend'
 import { collectionsWomen, collectionsMen, middleBanner0, middleBanner1 } from '../assets';
 import MiddleBanner from '../components/MiddleBanner'
 import MiniProducts from '../components/MiniProducts'
-import { useModal } from '../context/ModalContext';
+import { useModal } from '../lib/hooks/useModal';
+// import { useModal } from '../context/ModalContextttt';
+
 
 
 const Home = ({ search }) => {
