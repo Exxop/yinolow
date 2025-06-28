@@ -1,7 +1,7 @@
 // src/components/RecommendedProducts.jsx
 import React from 'react';
 import NewProductCard from './NewProductCard';
-import { useModal } from '../context/ModalContext';
+// import { useModal } from '../context/ModalContext';
 
 const RecommendedProducts = ({ products, onOpen }) => {
 
