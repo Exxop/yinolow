@@ -16,12 +16,12 @@ const TrendingProducts = ({ products, onProductClick, isLoading }) => {
 
     
     
-    useEffect(() => {
-          const timer = setTimeout(() => {
-            setLoading(false);
-          }, 1000); // simulate loading for 1.5 seconds
-          return () => clearTimeout(timer);
-    }, []);
+    // useEffect(() => {
+    //       const timer = setTimeout(() => {
+    //         setLoading(true);
+    //       }, 100); // simulate loading for 1.5 seconds
+    //       return () => clearTimeout(timer);
+    // }, []);
 
   return (
     <div className='relative mt-1'>
