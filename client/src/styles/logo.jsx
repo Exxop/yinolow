@@ -156,7 +156,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
           className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-inter font-bold ${
             !isLoading ? 'mt-[4px]' : 'mt-[0px]'
           }`}>    
-          {isLoading ? <Skeleton width={50} height={8} className="!m-0 !p-0 !mt-0 leading-none"/> : <>₵{product?.price}</>}
+          {isLoading ? <Skeleton width={50} height={8} className="!m-0 !p-0 !mt-0 leading-none"/> : <>{product?.price}</>}
         </span>
       </div> */}
       <div className="">
@@ -224,7 +224,7 @@ const NewProductCard = ({ product, index, wrapperClass='', onOpen, isLoading=fal
             // />
             <Skeleton variant='rectangle' width="20%" height={6} className='!m-0 !p-0 !mt-1 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px'}} />
           ) : (
-            <>₵{product?.price}</>
+            <>{product?.price}</>
           )}
         </span>
       </div>
