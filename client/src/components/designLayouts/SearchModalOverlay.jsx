@@ -1,50 +1,32 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 
-import ModalPortal from '../ModalPortal';
+// import ModalPortal from '../ModalPortal';
 import SearchProducts from '../SearchProducts';
+import { useSearch } from '../../lib/hooks/useSearch';
+// import { useSearch } from '../../context/SearchContext'
 
-const SearchModalOverlay = ({ onClose, children }) => {
+
+const SearchModalOverlay = () => {
 // const SearchModalOverlay = ({ onClose }) => {
     const [searchTerm, setSearchTerm] = useState('');
-
-
-    useEffect(() => {
-        const originalOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-
-        const handleEsc = (e) => {
-            if (e.key === 'Escape') {
-                onClose();
-            }
-        };
-    
-        window.addEventListener('keydown', handleEsc);
-
-        return () => {
-            document.body.style.overflow = originalOverflow;
-            window.removeEventListener('keydown', handleEsc);
-        };
-    }, [onClose]);
+    const { isSearchOpen, closeSearch} = useSearch();
 
     // const handleSearchInput = (e) => {
     //     setSearchTerm(e.target.value);
     //     setIsLoading(true); 
     // };
 
+    if (!isSearchOpen) return null;
+
   return (
-    <ModalPortal>
         <div 
+            onClick={closeSearch} //grok
             className="fixed inset-0 bg-opacity-1 z-9999 w-full overflow-hidden bg-white"
             style={{ backgroundColor: 'rgba(0, 0, 0, 0.6)' }}
-            onClick={onClose}
+            // onClick={onClose}
             role="button"
             aria-label="Close product detail overlay"
             tabIndex={0}
-            onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                handleCloseModal();
-                }
-            }}
             >
             <div 
                 className='relative mt-16 !rounded-t-[22px] lg:rounded-none max-h-[90vh] flex flex-col md:grid md:grid-cols-1 bg-white  w-full'
@@ -74,29 +56,15 @@ const SearchModalOverlay = ({ onClose, children }) => {
 
                 {/* Scrollable content */}
                 <div className="overflow-y-auto pb-5" style={{ maxHeight: 'calc(90vh - 64px)' }}>
-                    {/* 👇 Inject searchTerm into children */}
-                    {/* {React.cloneElement(children, {
-                         searchTerm, 
-                         setSearchTerm
-                    })} */}
-                    {/* <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5"> */}
-                    {React.cloneElement(children, {
-                        ...children.props,    // preserve the original props including onProductClick
-
-                        searchTerm, 
-                        setSearchTerm,
-                        onProductClick: (product) => {
-                            onClose();              // closes search overlay
-                            children.props.onProductClick?.(product); // forward to original handler
-                        }
-                    })}
-                    {/* </div> */}
-
+                    <SearchProducts  
+                        onClose={closeSearch}  
+                        searchTerm={searchTerm} 
+                        setSearchTerm={setSearchTerm}
+                    />
                 </div>
             </div>
         </div>
-    </ModalPortal >
   )
 }
 
-export default SearchModalOverlay
+export default SearchModalOverlay;
