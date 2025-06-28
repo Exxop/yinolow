@@ -9,16 +9,20 @@ import {
   ScrollRestoration 
 } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { ModalProvider } from './context/ModalContext';
+// import { ModalProvider } from './context/ModalContextttt';
+
+
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home';
 import Hero from './components/Hero'
 import ProductDetail from './pages/ProductDetail';
 import BottomSheet from './components/BottomSheet'
-// import SearchModalOverlay from './componenets/designLayouts/SearchModalOverlay'
+import SearchModalOverlay from './components/designLayouts/SearchModalOverlay'
 // import SearchProducts from './componenets/SearchProducts';
 import RouteListener from './components/RouteListener'
+import { SearchProvider } from './context/SearchProvider';
+import { ModalProvider } from './context/ModalProvider';
 
 
 const Layout = () => {
@@ -31,12 +35,13 @@ const Layout = () => {
       <ScrollRestoration />
       <Outlet />
       <Footer />
-      {/* <SearchModalOverlay /> */}
+      <SearchModalOverlay />
       <BottomSheet>
         <ProductDetail />
       </BottomSheet>
       <RouteListener />
     </div>
+    
   );
 };
 
@@ -52,10 +57,12 @@ const router = createBrowserRouter(
 function App() {
   return (
     <ModalProvider>
-      <Toaster position="bottom-center" />
-      <div className="font-bodyFont">
-        <RouterProvider router={router} />
-      </div>
+      <SearchProvider>
+        <Toaster position="bottom-center" />
+        <div className="font-bodyFont">
+          <RouterProvider router={router} />
+        </div>
+      </SearchProvider>
     </ModalProvider>
   );
 }
