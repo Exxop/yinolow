@@ -4,12 +4,10 @@ import TrendingProducts from './TrendingProducts'
 
 
 const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
-// const SearchProducts = ({ onProductClick }) => {
     const [filteredProducts, setFilteredProducts] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [recentSearches, setRecentSearches] = useState([]);
 
-    // const [searchTerm, setSearchTerm] = useState('');
     
     const handleRecentSearchClick = (term) => {
         setSearchTerm(term)
@@ -31,30 +29,37 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
     // Filter products when searchTerm changes
     useEffect(() => {
         const trimmed = searchTerm.trim();
-        if (trimmed === '') return;
-    
-        setIsLoading(true); // show loading while filtering
-    
-        const delay = setTimeout(() => {
-          const results = products.filter((product) =>
-            product.name.toLowerCase().includes(trimmed.toLowerCase())
-          );
-          setFilteredProducts(results);
-          setIsLoading(false);
+        
+        if (trimmed === '') {
+        // Reset filtered products and loading state when search is cleared
+        setFilteredProducts([]);
+        setIsLoading(false);
+        return;
+        }
 
-          // Update recent searches (avoid duplicates, keep max 5)
-          setRecentSearches((prev) => {
-            const updated = [trimmed, ...prev.filter(term => term !== trimmed)].slice(0, 4);
+        setIsLoading(true); // Show loading while filtering
+
+        const delay = setTimeout(() => {
+        const results = products.filter((product) =>
+            product.name.toLowerCase().includes(trimmed.toLowerCase())
+        );
+        setFilteredProducts(results);
+        setIsLoading(false);
+
+        // Update recent searches (avoid duplicates, keep max 5)
+        setRecentSearches((prev) => {
+            const updated = [trimmed, ...prev.filter((term) => term !== trimmed)].slice(0, 4);
             localStorage.setItem('recentSearches', JSON.stringify(updated));
             return updated;
-          });
-        }, 400); // simulate "thinking"
-    
-        return () => clearTimeout(delay); // cancel timeout if user types again
+        });
+        }, 400); // Simulate "thinking"
+
+        return () => clearTimeout(delay); // Cancel timeout if user types again
     }, [searchTerm]);
 
-    const showTrending = searchTerm?.trim() === '' || filteredProducts.length === 0;
 
+
+    const showTrending = searchTerm?.trim() === '' || filteredProducts.length === 0;
     const trimmedSearch = searchTerm.trim();
     const isSearchEmpty = trimmedSearch === '';
     const hasResults = filteredProducts.length > 0;
