@@ -23,6 +23,7 @@ import SearchModalOverlay from './components/designLayouts/SearchModalOverlay'
 import RouteListener from './components/RouteListener'
 import { SearchProvider } from './context/SearchProvider';
 import { ModalProvider } from './context/ModalProvider';
+import { RequestProvider } from './context/RequestProvider';
 
 
 const Layout = () => {
@@ -58,10 +59,12 @@ function App() {
   return (
     <ModalProvider>
       <SearchProvider>
-        <Toaster position="bottom-center" />
-        <div className="font-bodyFont">
-          <RouterProvider router={router} />
-        </div>
+        <RequestProvider>
+          <Toaster position="bottom-center" />
+          <div className="font-bodyFont">
+            <RouterProvider router={router} />
+          </div>
+        </RequestProvider>
       </SearchProvider>
     </ModalProvider>
   );
