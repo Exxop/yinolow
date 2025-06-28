@@ -1,7 +1,9 @@
 // src/components/RouteListener.jsx
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useModal } from '../context/ModalContext';
+import { useModal } from '../lib/hooks/useModal';
+// import { useModal } from '../context/ModalContextttt';
+
 
 const RouteListener = () => {
   const { sheetOpen, closeSheet } = useModal();
