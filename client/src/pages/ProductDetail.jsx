@@ -166,7 +166,8 @@ const ProductDetail = () => {
                       {product.price}</span>
                   </div>
                 </div>
-                <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal leading-5 capitalize lg:border-b-[0.1px] border-gray-300 mt-1 lg:mt-0 pb-1'>Women's Double layered Shirt</p>
+                <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal leading-5 capitalize lg:border-b-[0.1px] border-gray-300 mt-1 lg:mt-0 pb-1'>
+                  {product.productLine}</p>
               </div>
             
               <div className='small-screen-part2 flex-1'>
