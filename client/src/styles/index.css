@@ -1,6 +1,7 @@
 /* @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"); */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @font-face {
     font-family: Helvetica;
     src: url('/fonts/Helvetica.ttf') format('truetype');
@@ -49,6 +50,7 @@
     --font-bebas: BebasNeue;
     --font-proximanova: proximanova, sans-serif;
     --font-body: Inter, Helvetica, sans-serif;
+    --font-roboto: Roboto, Inter, inter;
     --font-size: 12px;
 
     /* --color-*: initial; */

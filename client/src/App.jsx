@@ -24,6 +24,7 @@ import RouteListener from './components/RouteListener'
 import { SearchProvider } from './context/SearchProvider';
 import { ModalProvider } from './context/ModalProvider';
 import { RequestProvider } from './context/RequestProvider';
+import RequestFormModal from './components/RequestFormModal';
 
 
 const Layout = () => {
@@ -40,6 +41,7 @@ const Layout = () => {
       <BottomSheet>
         <ProductDetail />
       </BottomSheet>
+      <RequestFormModal />
       <RouteListener />
     </div>
     

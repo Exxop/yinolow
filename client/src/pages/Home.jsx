@@ -8,12 +8,15 @@ import { collectionsWomen, collectionsMen, middleBanner0, middleBanner1 } from '
 import MiddleBanner from '../components/MiddleBanner'
 import MiniProducts from '../components/MiniProducts'
 import { useModal } from '../lib/hooks/useModal';
+// import { useRequest } from '../lib/hooks/useRequest';
+
 // import { useModal } from '../context/ModalContextttt';
 
 
 
-const Home = ({ search }) => {
+const Home = () => {
   const { openSheet } = useModal();
+  // const { openRequest } = useRequest();
 
   // Debug context
   console.log('Home: useModal context', { openSheet: !!openSheet });
@@ -32,7 +35,8 @@ const Home = ({ search }) => {
       <WeekTrend onOpen={(product) => {
         console.log('Home: WeekTrend opening sheet for:', product?.id, product?.name);
         openSheet(product);
-      }} />
+        }} 
+      />
       <Trending gender="Women's" text="POPULAR RIGHT NOW" />
       <CategoryTrend collections={collectionsWomen} />
       <MiddleBanner
