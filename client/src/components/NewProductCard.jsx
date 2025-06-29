@@ -215,7 +215,30 @@ const NewProductCard = ({
 
                         <div className={`pt-1 pb-1 flex justify-between items-center text-center leading-5 ${hoverDressSizes ? 'border-b-1 border-gray-100' : ''} `}>
                             <span className='capitalize text-[8px] text-black font-proximanova font-semibold tracking-wider'>QUICK ADD</span>
-                            <p className='text-[10px] text-black font-bold p-1 rounded-[0px] hover:bg-[rgba(13,13,13,0.5)]'><FaPlus /></p>
+                            <p 
+                                className='text-[10px] text-black font-bold p-1 rounded-[0px] hover:bg-[rgba(13,13,13,0.5)]'
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    e.preventDefault();
+                                    console.log('Plus icon clicked for:', { id, name });
+                                    if (!id) {
+                                        console.error('NewProductCard: Product missing id:', product);
+                                        return;
+                                    }
+                                    if (!product || !product.id) {
+                                        console.error('Invalid product in NewProductCard:', product);
+                                        return;
+                                    }
+                                    if (!onOpen) {
+                                        console.error('NewProductCard: onOpen is undefined');
+                                        return;
+                                    }
+                                    console.log('NewProductCard: Calling onOpen for:', id, name);
+                                    onOpen(product);
+                                }}
+                            >
+                                <FaPlus />
+                            </p>
                         </div>
 
                         {/* Button size listed */}
