@@ -118,7 +118,7 @@ const BottomSheet = ({ children }) => {
         className={`
           fixed inset-x-0 bottom-0
           max-h-[90vh] overflow-y-auto
-          bg-white rounded-t-2xl lg:rounded-none lg:max-w-md lg:mx-auto lg:mt-16
+          bg-white rounded-t-2xl lg:rounded-none 
           transform transition-transform duration-5000 ease-in-out
 
           ${sheetOpen ? 'translate-y-0' : 'translate-y-[calc(100%+30px)]'}
