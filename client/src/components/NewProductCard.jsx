@@ -122,7 +122,7 @@ const NewProductCard = ({
                 )}
 
                 {!grid && (
-                    <p className='absolute top-3 left-3 text-[10px] text-black font-inter font-semibold bg-gray-50 border-1 border-gray-300 py-0.4 px-1.5 rounded-sm opacity-60 z-10'>NEW</p>
+                    <span className='absolute top-3 left-3 font-proximanova text-[9px] text-black/60 font-bold  border border-black/10 py-[2.5px] px-[4px] bg-white z-10'>NEW</span>
                 )}
 
                 {/* plus button  */}
@@ -233,11 +233,10 @@ const NewProductCard = ({
                           return (
                               <button
                                   key={size}
-                                  // onMouseEnter={() => setHoveredSize(size)}
-                                  // onMouseLeave={() => setHoveredSize(null)}
                                   onClick={() => {
                                       // This check prevents any action on unavailable sizes
                                       if (!isAvailable) {
+                                        
                                         console.log(`Requesting notification for size ${size} of product ${name}`);
                                         openRequest({ ...product, requestedSize: size });
                                         return;
