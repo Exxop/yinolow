@@ -42,6 +42,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["wig", "heels"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -60,6 +61,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["wig", "heels"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -78,6 +80,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["wig", "heels"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -96,6 +99,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -114,6 +118,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -132,6 +137,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -150,6 +156,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -168,6 +175,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -186,6 +194,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["underwear", "sleeve"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -204,6 +213,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["underwear", "sleeve"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -222,6 +232,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["underwear", "sleeve"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -240,6 +251,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["Bra", "gym"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -258,6 +270,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["Bra", "gym"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -276,6 +289,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["Bra", "gym"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -294,6 +308,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["condom", "shorts"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -312,6 +327,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["condom", "shorts"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -330,6 +346,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "shorts"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -348,6 +365,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "shorts"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -366,6 +384,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -384,6 +403,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -402,6 +422,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -420,6 +441,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
     {
@@ -438,6 +460,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
+        productLine: "Women's Tenacity Strappy Bra"
 
     },
 
