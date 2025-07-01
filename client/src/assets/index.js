@@ -85,16 +85,6 @@ export const products = [
             images: [woman3, collectionMenImage, woman1]
         },
         {
-            name: "Green",
-            hex: "#00FF00",
-            images: [collectionMenImage, woman1, woman3]
-        },
-        {
-            name: "Black",
-            hex: "#000000",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
             name: "Pink",
             hex: "#FFC0CB",
             images: [woman3, woman1, collectionMenImage]
@@ -129,16 +119,7 @@ export const products = [
         defaultColor: "Green",
 
         colors: [
-        {
-            name: "Yellow",
-            hex: "#FFFF00",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
+      
         {
             name: "Green",
             hex: "#00FF00",
@@ -188,31 +169,8 @@ export const products = [
             hex: "#FFFF00",
             images: [woman1, woman3, collectionMenImage]
         },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
-        {
-            name: "Green",
-            hex: "#00FF00",
-            images: [collectionMenImage, woman1, woman3]
-        },
-        {
-            name: "Black",
-            hex: "#000000",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Pink",
-            hex: "#FFC0CB",
-            images: [woman3, woman1, collectionMenImage]
-        },
-        {
-            name: "Blue",
-            hex: "#0000FF",
-            images: [collectionMenImage, woman3, woman1]
-        }
+        
+        
         ]
 
     },
@@ -237,21 +195,7 @@ export const products = [
         defaultColor: "Red",
 
         colors: [
-        {
-            name: "Yellow",
-            hex: "#FFFF00",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
-        {
-            name: "Green",
-            hex: "#00FF00",
-            images: [collectionMenImage, woman1, woman3]
-        },
+    
         {
             name: "Black",
             hex: "#000000",
@@ -297,26 +241,7 @@ export const products = [
             hex: "#FFFF00",
             images: [woman1, woman3, collectionMenImage]
         },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
-        {
-            name: "Green",
-            hex: "#00FF00",
-            images: [collectionMenImage, woman1, woman3]
-        },
-        {
-            name: "Black",
-            hex: "#000000",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Pink",
-            hex: "#FFC0CB",
-            images: [woman3, woman1, collectionMenImage]
-        },
+      
         {
             name: "Blue",
             hex: "#0000FF",
@@ -347,21 +272,7 @@ export const products = [
         defaultColor: "Blue",
 
         colors: [
-        {
-            name: "Yellow",
-            hex: "#FFFF00",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
-        {
-            name: "Green",
-            hex: "#00FF00",
-            images: [collectionMenImage, woman1, woman3]
-        },
+        
         {
             name: "Black",
             hex: "#000000",
@@ -407,16 +318,7 @@ export const products = [
             hex: "#FFFF00",
             images: [woman1, woman3, collectionMenImage]
         },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
-        {
-            name: "Green",
-            hex: "#00FF00",
-            images: [collectionMenImage, woman1, woman3]
-        },
+       
         {
             name: "Black",
             hex: "#000000",
@@ -427,11 +329,7 @@ export const products = [
             hex: "#FFC0CB",
             images: [woman3, woman1, collectionMenImage]
         },
-        {
-            name: "Blue",
-            hex: "#0000FF",
-            images: [collectionMenImage, woman3, woman1]
-        }
+       
         ]
 
     },
@@ -472,21 +370,7 @@ export const products = [
             hex: "#00FF00",
             images: [collectionMenImage, woman1, woman3]
         },
-        {
-            name: "Black",
-            hex: "#000000",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Pink",
-            hex: "#FFC0CB",
-            images: [woman3, woman1, collectionMenImage]
-        },
-        {
-            name: "Blue",
-            hex: "#0000FF",
-            images: [collectionMenImage, woman3, woman1]
-        }
+      
         ]
 
     },
