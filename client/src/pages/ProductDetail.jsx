@@ -52,7 +52,8 @@ const ProductDetail = () => {
   useEffect(() => {
     if (product) {
       // Only set these states if a valid product object is present
-      setSelectedColor(product.color); // Set initial color from product
+      // setSelectedColor(product.color); // Set initial color from product
+      setSelectedColor(product.colors?.[0] || null);
       setSelectedSize(null); // Reset size for a new product view
 
       setLoading(true); // Start loading for new product data display
@@ -145,7 +146,7 @@ const ProductDetail = () => {
                 slidesPerView="auto"
                 className="w-full"
               >
-                {product.images.map((image, index) => (
+                {selectedColor?.images?.map((image, index) => (
                   <SwiperSlide key={index} className='!w-[500px] active:cursor-grabbing'>
                     <ImageBox imgSrc={image} width={500} className='object-cover h-full w-[500px]'/>
                   </SwiperSlide>
@@ -156,20 +157,41 @@ const ProductDetail = () => {
             <div className="detailInfo lg:absolute sm:flex gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border border-gray-300 lg:p-4 p-5 lg:shadow-lg">
             
               <div className='sm:hidden colorSecletion flex justify-items-start mb-4 gap-2 '>
-                    {product?.colors.map((color) => (
+                    {/* {product?.colors.map((color) => (
                       <button
-                      key={color}
+                      key={color.name}
                       onClick={() => setSelectedColor(color)}
-                      className={`cursor-pointer w-6 h-6 rounded-full border-2 ${selectedColor === color ? `ring-0.2 ring-${selectedColor}` : `border-${color}-300`} bg-${color}-500`}
+                      className={`cursor-pointer w-6 h-6 rounded-full border-2 ${selectedColor.name === color.name ? `ring-0.2 ring-${selectedColor.name}` : `border-${color}-300`} bg-${color}-500`}
                       ></button>
-                    ))}
+                    ))} */}
+                    {/* not good */}
+                    {/* {product?.colors.map((color) => (
+                      <button
+                        key={color.name}
+                        onClick={() => setSelectedColor(color)}
+                        className={`cursor-pointer w-6 h-6 rounded-full border-2
+                          ${selectedColor?.name === color.name ? `ring-2 ring-black` : `border-gray-300`}
+                          bg-${color.name?.toLowerCase()}-500`}
+                      ></button>
+                    ))} */}
+
+                     {product?.colors?.map((color) => (
+                        <button
+                          key={color.name}
+                          onClick={() => setSelectedColor(color)}
+                          style={{ backgroundColor: color.hex || color.name }}
+                          className={`cursor-pointer w-6 h-6 rounded-full border-2
+                            ${selectedColor?.name === color.name ? 'ring-2 ring-black' : 'border-gray-300'}
+                          `}
+                        />
+                      ))}
               </div>
             
               <div className='small-screen flex-1'>
                 <h1 className='text-[13.2px] sm:text-[14px] font-proximanova text-black font-bold leading-5 uppercase'>{product.name}</h1>
                 <div className='flex justify-between items-center text-center mt-1 lg:mt-0.5'>
                   <div className='flex justify-center items-center'>
-                      <p className='text-[12px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span className='font-extrabold'>{selectedColor}</span></p>
+                      <p className='text-[12px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span className='font-extrabold'>{selectedColor.name}</span></p>
                       <span className="mx-2 text-black-500 sm:hidden">•</span>
                       <p className='sm:hidden text-[12px] sm:text-[10.5px] lg:text-[10px] text-black-900 font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
                       <span></span>
@@ -190,7 +212,7 @@ const ProductDetail = () => {
                 <div className='colors mt-2'>
                   <div className='flex justify-between'>
                     <p className='hidden sm:block text-[12px] sm:text-[10.5px] lg:text-[10px] text-black font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
-                    <p className='hidden sm:block text-[13px] sm:text-[10.5px]  lg:text-[10px] text-black font-bold font-inter  tracking-normal leading-5 opacity-80 capitalize'><span>{selectedColor}</span></p>
+                    <p className='hidden sm:block text-[13px] sm:text-[10.5px]  lg:text-[10px] text-black font-bold font-inter  tracking-normal leading-5 opacity-80 capitalize'><span>{selectedColor?.name}</span></p>
                   </div>
 
                   <div className='hidden colorSecletion sm:flex justify-items-start mt-4 mb-4 gap-2 '>
@@ -258,7 +280,7 @@ const ProductDetail = () => {
                           image: product.images[0],
                           name: product.name,
                           size: selectedSize,
-                          color: selectedColor
+                          color: selectedColor.name
                         })
                       }}
                     
@@ -293,7 +315,7 @@ const ProductDetail = () => {
                           image: product.images[0],
                           name: product.name,
                           size: selectedSize,
-                          color: selectedColor
+                          color: selectedColor.name
                         })
                       }}
                       
