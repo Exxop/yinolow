@@ -58,10 +58,10 @@ const Home = () => {
         ]}
         info="Shop All"
       />
-      <MiniProducts onProductClick={(product) => {
+      {/* <MiniProducts onProductClick={(product) => {
         console.log('Home: MiniProducts opening sheet for:', product?.id, product?.name);
         openSheet(product);
-      }} />
+      }} /> */}
     </>
   );
 };
