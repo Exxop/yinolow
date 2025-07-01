@@ -79,7 +79,12 @@ const WeekTrend = ({ onOpen }) => {
                
             >
                 {products
-                    ?.filter((product) => product?.images?.length > 0)
+                    // ?.filter((product) => product?.images?.length > 0)
+                    ?.filter((product) =>
+                        Array.isArray(product.colors) &&
+                        product.colors.some((color) => Array.isArray(color.images) && color.images.length > 0)
+                    )
+
                     .map((product, index) => (
                         // <SwiperSlide key={index} className="min-w-[200px] max-w-[250px] max-h-[314px]">
                         
