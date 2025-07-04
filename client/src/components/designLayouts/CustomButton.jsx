@@ -16,7 +16,7 @@ const CustomButton = ({
 
   return (
     <button
-      className={`${padding} ${bgColor} ${textColor} ${minWidth} ${paddingY} ${border} ${zIndex}  font-inter text-[11px] sm:${textSize} text-center font-semibold leading-[100%] rounded-full transition-all whitespace-nowrap hover:opacity-90 cursor-pointer border-gray-700`}
+      className={`${padding} ${bgColor} ${textColor} ${minWidth} ${paddingY} ${border} ${zIndex}  font-roboto text-[11px] sm:${textSize} text-center  leading-[100%] transition-all whitespace-nowrap hover:opacity-90 cursor-pointer border-gray-700 uppercase`}
       onClick={onClick}
     >
       {text}
