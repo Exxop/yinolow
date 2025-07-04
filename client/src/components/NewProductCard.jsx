@@ -38,6 +38,7 @@ const NewProductCard = ({
     const {
         name = '',
         price = '',
+        productLine ='',
         colors = [],
         size = [],
         id = '',
@@ -48,6 +49,7 @@ const NewProductCard = ({
     const selectedImages = selectedColor.images || [];
     const colorName = selectedColor.name || '';
     const colorCount = colors.length;
+    // const productLine = 
 
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
@@ -124,7 +126,7 @@ const NewProductCard = ({
                     >
                         <ImageBox
                             imgSrc={getImageToShow()}
-                            className='image-box h-full relative object-cover w-full  cursor-pointer no-drag '
+                            className='image-box h-full relative object-cover w-full cursor-pointer no-drag border border-gray-50'
                             onDragStart={handleDragStart}
                             onMouseEnter={() => setIsHovering(true)}
                             onMouseLeave={() => setIsHovering(false)}
@@ -337,7 +339,7 @@ const NewProductCard = ({
                 <div className=" ">
 
                     {/* ✅ Color selection UI */}
-                    <div className="productColorSelection flex space-x-0.5 mt-1.5">
+                    <div className="productColorSelection flex space-x-0.5 mt-1">
                         {colors.map((clr, idx) => (
                             <button
                                 key={clr.name}
@@ -345,8 +347,8 @@ const NewProductCard = ({
                                     setSelectedColorIndex(idx);
                                     setCurrentImageIndex(0); // Reset to first image when switching color
                                 }}
-                                 className={`w-5 h-5 border transition ${
-                                    idx === selectedColorIndex ? 'border-gray-300' : ' border-2 border-gray-300'
+                                 className={`w-3 h-3 border transition  ${
+                                    idx === selectedColorIndex ? 'p-1 border-1 border-gray-300' : 'border-gray-100'
                                 }`}
                                 style={{ backgroundColor: clr.hex || '#ccc' }}
                                 aria-label={`Select color ${clr.name}`}
@@ -354,7 +356,8 @@ const NewProductCard = ({
                         ))}
                     </div>
 
-                    <h3 className={`title text-[11.9px]  md:text-[13.3px] font-proximanova text-black font-bold uppercase`}>
+                    {/* Product Name Section  */}
+                    <h3 className={`title mt-1.5 mb-0 text-[11px] md:text-[12px] font-proximanova text-black font-bold leading-none uppercase`}>
                         {isLoading
                             ?
                             (
@@ -364,29 +367,41 @@ const NewProductCard = ({
                             )}
                     </h3>
 
-                    <div className={` ${!isLoading ? 'mt-[0px]' : 'mt-[0px] mb-[1px]'}`}>
+                    {/* Product Line section  */}
+                    <div className={` ${!isLoading ? 'mt-1 leading-none' : 'mb-[0]'}`}>
                         {isLoading
                             ? (
                                 <Skeleton variant='rectangle' width='40%' height={6} className='mt-1 leading-none' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px' }} />
                             ) : (
-                                <div className='flex flex-wrap items-center text-[10px] font-inter font-bold gap-x-1 gap-y-1 opacity-70'>
-                                    <span>{colorName}</span>
-                                    <span className="text-[18px] font-bold leading-none">·</span>
-                                    <p className="p-0">{colorCount}</p>
-                                    <span>Colors</span>
+                                <div className='flex flex-wrap items-center text-[8px] md:text-[9px] font-roboto truncate gap-x-1 opacity-60 capitalize'>
+                                <span className='leading-none'>{productLine}</span>
                                 </div>
                             )}
                     </div>
-
+                    
+                    {/* Product Color section  */}
+                    <div className={` ${!isLoading ? 'mt-1 leading-none' : 'mb-[0]'}`}>
+                        {isLoading
+                            ? (
+                                <Skeleton variant='rectangle' width='40%' height={6} className='mt-1 leading-none' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px' }} />
+                            ) : (
+                                <div className='flex flex-wrap items-center text-[9px] font-roboto truncate gap-x-1  opacity-60'>
+                                <span>{colorName}</span>
+                                </div>
+                            )}
+                    </div>
+                        
+                    {/* Product Price Section  */}
                     <span
-                        className={`price block text-[10px] sm:text-[10px] leading-none opacity-100 tracking-wide font-proximanova font-semibold ${!isLoading ? 'mt-[3px]' : ''}`}
+                        className={`price block text-[9px] sm:text-[9.5px] opacity-100 tracking-wide font-proximanova font-semibold ${!isLoading ? 'mt-1.5 leading-none' : ''}`}
                     >
                         {isLoading ? (
                             <Skeleton variant='rectangle' width="20%" height={6} className='!m-0 !p-0 !mt-1 leading-none block' animation="wave" sx={{ bgcolor: 'grey.400', borderRadius: '1px' }} />
                         ) : (
                             <>
                                 <span style={{ fontFamily: `'Inter', sans-serif`, fontWeight: 1000, textShadow: '0 0 2px rgba(0, 0, 0, 0.3)' }} className="mr-[1px] font-extrabold ">&#8373;</span>
-                                {price}
+                                <span className='font-proximanova'>{price}</span>
+                                
                             </>
                         )}
                     </span>
