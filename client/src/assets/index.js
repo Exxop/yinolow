@@ -28,8 +28,8 @@ export {
 export const products = [
     {
     id: 1,
-    name: "Basics Long Sleeve",
-    slug: "Basics_Long_Sleeve",
+    name: "Apex Vault Short",
+    slug: "short sleeve shirt",
     price: 60,
     defaultColor: "Green",
     size: ['S', 'M', 'L','XL'],
@@ -40,7 +40,7 @@ export const products = [
     ],
     description: 'Our Basics line features a premium soft fabric...',
     tags: ["wig", "heels"],
-    productLine: "Women's Tenacity Strappy Bra",
+    productLine: "Men's short sleeve shirt",
     
     colors: [
       {
@@ -57,7 +57,7 @@ export const products = [
     },
     {
         id: 2,
-        name: "Basics Tee",
+        name: "Rolled Muscle Tee",
         slug: "Basics-Tee-tightens",
         price: 200,
         // defaultColor: "Yellow",
@@ -100,8 +100,8 @@ export const products = [
 
     {
         id: 2,
-        name: "Bascis Tee",
-        slug: "Bascis-Tee-tightens",
+        name: "Aeroflex Vault Tank",
+        slug: "Training short",
         price: 200,
         // color: "Yellow",
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
@@ -114,7 +114,7 @@ export const products = [
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["wig", "heels"],
-        productLine: "Women's Tenacity Strappy Bra",
+        productLine: "Men's Training short",
 
         defaultColor: "Green",
 
