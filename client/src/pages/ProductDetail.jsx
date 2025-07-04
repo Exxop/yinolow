@@ -1,6 +1,6 @@
 import React, { useEffect, useState, setRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom';
-
+import { CiHeart } from "react-icons/ci";
 import useFetchHook from '../lib/helpers/useFetchHook';
 import { products } from '../assets';
 // import { useModal } from '../context/ModalContextttt';
@@ -27,7 +27,8 @@ const ProductDetail = () => {
   const [activeTab, setActiveTab] = useState('recommended');
   const [recentlyViewed, setRecentlyViewed] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const [activeButton, setActiveButton] = useState('fabric');
+ 
   const allSizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
   // Determine the product to display
@@ -45,6 +46,26 @@ const ProductDetail = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 600);
   const isMobiles = useIsMobile();
   const [setRef, visible] = useOnScreenHook({ threshold: 0 });
+
+
+  const renderContent = () => {
+    switch (activeButton) {
+      case 'fabric':
+        return (
+          <>This is me</>
+        )
+      case 'description':
+        return (
+          <><p>Description</p></>
+        )
+      case 'shipping':
+        return (
+          <><p>Shippng</p></>
+        )
+      default:
+        return null;
+    }
+  };
 
   // --- Effects (all called unconditionally) ---
 
@@ -154,122 +175,122 @@ const ProductDetail = () => {
               </Swiper>
             </div>
         
-            <div className="detailInfo lg:absolute sm:flex gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border border-gray-300 lg:p-4 p-5 lg:shadow-lg">
+            {/* Main Product Detail Container  */}
+            <div className="detailInfo lg:absolute gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border border-gray-300 lg:p-4 p-5 lg:shadow-lg
             
-              <div className='sm:hidden colorSecletion flex justify-items-start mb-4 gap-2 '>
-                    {/* {product?.colors.map((color) => (
-                      <button
-                      key={color.name}
-                      onClick={() => setSelectedColor(color)}
-                      className={`cursor-pointer w-6 h-6 rounded-full border-2 ${selectedColor.name === color.name ? `ring-0.2 ring-${selectedColor.name}` : `border-${color}-300`} bg-${color}-500`}
-                      ></button>
-                    ))} */}
-                    {/* not good */}
-                    {/* {product?.colors.map((color) => (
-                      <button
-                        key={color.name}
-                        onClick={() => setSelectedColor(color)}
-                        className={`cursor-pointer w-6 h-6 rounded-full border-2
-                          ${selectedColor?.name === color.name ? `ring-2 ring-black` : `border-gray-300`}
-                          bg-${color.name?.toLowerCase()}-500`}
-                      ></button>
-                    ))} */}
+            ">
+            
+              {/* Product Detail info  flex-1*/}
+              <div className='small-screen border-b-1 pb-0.5 sm:border-none border-gray-200'>
+                {/* Product Name  */}
+                <h1 className='text-[13.2px] sm:text-[14px] font-proximanova text-black font-bold uppercase'>{product.name}</h1>
 
-                     {product?.colors?.map((color) => (
-                        <button
-                          key={color.name}
-                          onClick={() => setSelectedColor(color)}
-                          style={{ backgroundColor: color.hex || color.name }}
-                          className={`cursor-pointer w-6 h-6 rounded-full border-2
-                            ${selectedColor?.name === color.name ? 'ring-2 ring-black' : 'border-gray-300'}
-                          `}
-                        />
-                      ))}
-              </div>
-            
-              <div className='small-screen flex-1'>
-                <h1 className='text-[13.2px] sm:text-[14px] font-proximanova text-black font-bold leading-5 uppercase'>{product.name}</h1>
-                <div className='flex justify-between items-center text-center mt-1 lg:mt-0.5'>
-                  <div className='flex justify-center items-center'>
-                      <p className='text-[12px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span className='font-extrabold'>{selectedColor.name}</span></p>
-                      <span className="mx-2 text-black-500 sm:hidden">•</span>
-                      <p className='sm:hidden text-[12px] sm:text-[10.5px] lg:text-[10px] text-black-900 font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
-                      <span></span>
-                  </div>
-                  
-                  <div className='flex items-center flex-wrap'>
-                    <span className='text-[12px] md:text-[13px] lg:text-[11px] font-proximanova text-black font-bold leading-5 tracking-normal'>
+                {/* Product Price  */}
+                <div className='mt-0 p-0 lg:mt-0.5 '>
+                  {/* <div className='flex justify-center items-center'> */}
+                      {/* <p className='text-[12px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span className='font-extrabold'>{selectedColor.name}</span></p> */}
+                      {/* <span className="mx-2 text-black-500 sm:hidden">•</span> */}
+
+                      {/* <p className='sm:hidden text-[12px] sm:text-[10.5px] lg:text-[10px] text-black-900 font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p> */}
+                      {/* <span></span> */}
+                  {/* </div> */}
+                  <div className='flex items-center flex-wrap justify-end mb-0 pb-0'>
+                    <span className='text-[12px] md:text-[13px] lg:text-[11px] font-proximanova text-black font-extrabold tracking-normal mt-[-6px]'>
                       
-                      <span style={{ fontFamily: `'Inter', sans-serif`, fontWeight: 1000, textShadow: '0 0 2px rgba(0, 0, 0, 0.1)' }} className="mr-[1px]  font-extrabold text-black text-[11px] md:text-[12px] lg:text-[11px]">&#8373;</span>
-                      {product.price}</span>
+                      <span style={{ fontFamily: `'Inter', sans-serif`, fontWeight: 1000, textShadow: '0 0 2px rgba(0, 0, 0, 0.1)' }} className="mr-[1px] font-extrabold text-black text-[11px] md:text-[12px] lg:text-[11px]">&#8373;</span>
+                      <span className='font-proximanova'>{product.price}</span>
+                    </span>
                   </div>
                 </div>
-                <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal leading-5 capitalize lg:border-b-[0.1px] border-gray-300 mt-1 lg:mt-0 pb-1'>
+
+                <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal capitalize lg:border-b-[0.1px] border-gray-300 lg:mt-0 pb-1 mt-[-6px] leading-none'>
                   {product.productLine}</p>
               </div>
             
+
               <div className='small-screen-part2 flex-1'>
-                <div className='colors mt-2'>
-                  <div className='flex justify-between'>
-                    <p className='hidden sm:block text-[12px] sm:text-[10.5px] lg:text-[10px] text-black font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p>
-                    <p className='hidden sm:block text-[13px] sm:text-[10.5px]  lg:text-[10px] text-black font-bold font-inter  tracking-normal leading-5 opacity-80 capitalize'><span>{selectedColor?.name}</span></p>
+                <div className='colors mt-1'>
+                  {/* Selected Color  */}
+                  <div className='flex flex-col'>
+                    <p className='text-[13px] sm:text-[10.5px] lg:text-[10px] text-black font-bold font-inter tracking-normal opacity-80 capitalize'><span>{selectedColor?.name}</span></p>
                   </div>
 
-                  <div className='hidden colorSecletion sm:flex justify-items-start mt-4 mb-4 gap-2 '>
+                  {/* Product -- Available Colors  */}
+                  <div className='flex justify-items-start mt-1.5 gap-1 '>
                     {product?.colors.map((color) => (
                       <button
                       key={color}
                       onClick={() => setSelectedColor(color)}
-                      className={`cursor-pointer w-6 h-6 rounded-full border-2 ${selectedColor === color ? `ring-0.2 ring-${selectedColor}` : `border-${color}-300`} bg-${color}-500`}
+                      className={`cursor-pointer w-6 h-6  ${selectedColor === color ? `ring-0.2 ring-${selectedColor}` : `border-${color}-300`} bg-${color}-500`}
+                      style={{backgroundColor: color.hex || '#ccc'}}
+                      aria-label={`Select color ${color.name}`}
                       ></button>
                     ))}
                   </div>
                 </div>
-                <div className='sizeSelection'>
-                  <div ref={setRef} className='mb-3.5 lg:mb-2'>
+
+                {/* Product Size Guide and Selection  */}
+                <div>
+                  <div ref={setRef} className='flex items-center justify-between mb-3.5 font-roboto mt-3 lg:mb-2'>
+                    <span className='text-[9px] md:text-[10px] opacity-90 hover:opacity-70 active:opacity-70 transition-all uppercase'>Size</span>
                     <button 
-                      className='sm:text-[10px] text-[11.5px] lg:text-[10px] font-inter font-bold tracking-wide text-black cursor-pointer'
+                      className='text-[9px] md:text-[10px] sm:text-[10px] lg:text-[10px] tracking-wide text-black underline opacity-90  hover:opacity-70 active:opacity-70 uppercase transition duration-200 cursor-pointer'
                     >
                       Size Guide
                     </button>
                     
                   </div>
-                  {allSizes.map((size) => {
+
+                  <div className='flex gap-[2px] w-full'>
+                    {allSizes.map((size) => {
                     const isAvailable = product.size.includes(size);
                     const isSelected = selectedSize === size;
 
                     return (
                       <button
-                        // ref={setRef}
+                        // ref={setRef } w-12 h-12  lg:w-9 lg:h-9 sm:w-11 sm:h-11
                         key={size}
                         onClick={() => isAvailable && setSelectedSize(size)}
                         disabled={!isAvailable}
-                        className={`w-12 h-12
-                          lg:w-9 lg:h-9 sm:w-11 sm:h-11 sm:text-[10.5px] md:text-[11px] text-[12.5px] lg:text-[10px] font-inter font-semibold  uppercase 
-                          ml-0 lg:ml-0 mr-3.5 lg:mr-1 sm:mr-1 sm:mb-1 lg:mb-2 md:mr-1 rounded-[5px] transition-colors duration-100 cursor-pointer
+                        // className={`min-w-[3.5rem]
+                        //    sm:text-[10.5px] md:text-[11px] text-[12.5px] lg:text-[10px] font-inter font-semibold  uppercase overflow-hidden
+                        //   ml-0 lg:ml-0 mr-3.5 lg:mr-1 sm:mr-1 sm:mb-1 lg:mb-2 md:mr-1 rounded-[5px] transition-colors duration-100 cursor-pointer
+                        //   ${isAvailable 
+                        //     ? isSelected 
+                        //       ? 'bg-black text-white' 
+                        //       : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-80' 
+                        //     : 'text-gray-400 hover:bg-[rgba(13,13,13,0.1)] line-through '}
+                        // `}
+                        className={`flex-1 sm:text-[10px] text-[10px] font-roboto min-w-[60px] min-h-[22px] border border-gray-200 uppercase overflow-hidden 
                           ${isAvailable 
-                            ? isSelected 
-                              ? 'bg-black text-white' 
-                              : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-80' 
-                            : 'text-gray-400 hover:bg-[rgba(13,13,13,0.1)] line-through '}
-                        `}
+                            ? isSelected
+                              ? 'bg-black text-white'
+                              : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-40'
+                              : 'text-gray-400 line-through cursor-not-allowed'
+                          }
+                          `}
                       >
                         {size}
                       </button>
                     );
-                  })}
+                    })}
+                  </div>
+                 
+                  
                 </div>
 
 
-                {/* For large screens: keep original placement */}
-                <div className='hidden customButton lg:block z-100'>
+                {/* For large screens -- Custome Button: keep original placement */}
+                <div className='customButton mt-4 mb-3 w-full flex gap-1.5'>
                   <CustomButton 
-                      text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
-                      bgColor='bg-black' 
+                      text={`${selectedSize ? `Add ${selectedSize}  To Bag` : 'Select Size'}`}  
+                      // bgColor='bg-black' 
+                      bgColor={`${selectedSize ? 'bg-black' : 'bg-black opacity-60'}`}
                       textColor='text-white' 
                       padding='px-6' 
                       textSize='text-[13px]'
-                      minWidth='min-w-[280px]'
+                      // minWidth='min-w-[280px]'
+                      minWidth='w-full'
                       paddingY='py-[11.5px]'
                       onClick={() => {
                         if (!selectedSize) return; 
@@ -283,49 +304,88 @@ const ProductDetail = () => {
                           color: selectedColor.name
                         })
                       }}
-                    
                   />
+                  <button className='w-10 h-10 bg-black hover:opacity-80 flex items-center justify-center rounded-sm transition duration-500 cursor-pointer'>
+                      <CiHeart className='text-white text-[28px]'/>
+                  </button>
                 </div>
 
-              {/* Button for small screens: fixed at bottom center */}
-              {!isLargeScreen && (isMobile ? visible : true) && (
-                  <div 
-                  className={`
-                    fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-200
-                    lg:hidden flex justify-center
-                    transition-all duration-500 ease-in-out
-                    ${isMobiles && visible ? 'translate-y-0 opacity-100' : isMobiles ? 'translate-y-20 opacity-0 pointer-events-none' : ''}
-                  `}  
-                  >
-                    <CustomButton 
-                      text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
-                      bgColor='bg-black' 
-                      textColor='text-white' 
-                      padding='py-3' 
-                      textSize='text-[15px]'
-                      minWidth='min-w-[360px] md:min-w-[400px]'
-                      paddingY='py-4 md:py-4.5'
-                      border='border-1'
-                      onClick={() => {
-                        if (!selectedSize) return; 
-                          // toast.error('Please select a size.');
-                        //   return;
+                {/* For Small screens -- Custome Button: fixed at bottom center */}
+                {!isLargeScreen && (isMobile ? visible : true) && (
+                    <div 
+                    className={`hidden
+                      fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-200
+                      lg:hidden flex justify-center
+                      transition-all duration-500 ease-in-out
+                      ${isMobiles && visible ? 'translate-y-0 opacity-100' : isMobiles ? 'translate-y-20 opacity-0 pointer-events-none' : ''}
+                    `}  
+                    >
+                      <CustomButton 
+                        text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
+                        bgColor='bg-black' 
+                        textColor='text-white' 
+                        padding='py-3' 
+                        textSize='text-[15px]'
+                        minWidth='min-w-[360px] md:min-w-[400px]'
+                        paddingY='py-4 md:py-4.5'
+                        border='border-1'
+                        onClick={() => {
+                          if (!selectedSize) return; 
+                            // toast.error('Please select a size.');
+                          //   return;
+                          
+                          showProductAddedToast({
+                            image: product.images[0],
+                            name: product.name,
+                            size: selectedSize,
+                            color: selectedColor.name
+                          })
+                        }}
                         
-                        showProductAddedToast({
-                          image: product.images[0],
-                          name: product.name,
-                          size: selectedSize,
-                          color: selectedColor.name
-                        })
-                      }}
-                      
-                    />
-                  </div>
+                      />
+                    </div>
                 )}
+
+                <div className='w-full flex flex-col gap-5 font-roboto'>
+                  <div className='flex font-roboto  border-t-1 border-gray-200'>
+                    <button
+                      onClick={() => setActiveButton('fabric')}
+                      className={`text-[10.5px] font-roboto text-black opacity-90  flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
+                        activeButton === 'fabric' ? 'border-b border-black' : 'text-gray-500'
+                      }`}
+                    >
+                      Fit & Fabric
+                    </button>
+
+                     <button
+                        onClick={() => setActiveButton('description')}
+                        className={`text-[10.5px] font-roboto py-2 flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
+                        activeButton === 'description' ? 'border-b border-black' : 'text-gray-500'
+                        }`}
+                     >
+                      Description
+                    </button>
+
+                     <button
+                      onClick={() => setActiveButton('shipping')}
+                      className={`text-[10.5px] py-2 flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
+                        activeButton === 'shipping' ? 'border-b border-black' : 'text-gray-500'
+                      }`}
+                      
+                     >
+                      Shipping & Returns
+                    </button>
+
+                  </div>
+
+
+                </div>
+
+
 
 
         
-                <div className='materialWashingDirect sm:mt-0.5 lg:mt-3 border-t-[0.1px] border-gray-300 pt-2'>
+                {/* <div className='materialWashingDirect sm:mt-0.5 lg:mt-3  border-gray-300 pt-2'>
                   <p className='text-[12px] sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold mt-1 lg:mt-0 lg:mb-1 mb-3'><span>Materials And Washing Directions</span></p>
                   {product.material.map((material, index) => (
                     <ul key={index} className='list-disc pl-4'>
@@ -338,12 +398,13 @@ const ProductDetail = () => {
                   <p className='font-inter font-black text-[12px] sm:text-[10.5px] lg:text-[10px] opacity-70 tracking-normal leading-4.5 lg:leading-3.5  lg:mt-0 mt-3'>
                     {product?.description}
                   </p>
-                </div>
+                </div> */}
 
               </div>
 
             </div>
           </div>
+
 
           {/* Recommended/Recently Viewed products  */}
           <div className='mt-1'>
