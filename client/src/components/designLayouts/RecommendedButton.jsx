@@ -45,12 +45,12 @@ const RecommendedButton = ({text, button1, button2, active, setActive }) => {
     <div className="flex justify-between sm:items-center px-5 mb-5">
       <div>
         {/* Title Text */}
-        <div className="font-sync uppercase font-bold text-[11.8px] sm:text-[11.8px] md:text-[13.1px] text-black leading-6 sm:leading-8">
+        <div className="font-proximanova uppercase font-extrabold tracking-wide text-[11.8px] sm:text-[11.8px] md:text-[13.1px] mb-1 text-black leading-6 sm:leading-8">
           <p>{text}</p>
         </div>
 
         {/* Toggle Button */}
-        <div className="relative flex w-63 md:w-70 h-8.5 border border-gray-300 rounded-full overflow-hidden text-[10px] md:text-[11px] text-black font-inter font-bold ">
+        <div className="relative flex w-63 md:w-70 h-8.5 border border-gray-300 rounded-full overflow-hidden text-[9px] md:text-[10px] font-inter">
           {/* Active Background */}
           <div className="absolute top-[2px] left-[2.5px] h-[calc(100%-4px)] w-[calc(50%-5px)] bg-gray-300 rounded-full transition-transform duration-500 ease-in-out"
             style={{
@@ -62,14 +62,14 @@ const RecommendedButton = ({text, button1, button2, active, setActive }) => {
           <div className="relative flex w-full z-10">
             <button
               onClick={() => setActive('recommended')}
-              className="flex-1 py-1 text-center font-semibold rounded-full transition-all duration-300 cursor-pointer"
+              className="flex-1 py-1 text-center rounded-full transition-all duration-300 cursor-pointer"
             >
               {button1}
             </button>
             <button
               onClick={() => setActive('recently viewed')}
              
-              className="flex-1 py-1 text-center font-semibold rounded-full transition-all duration-300 cursor-pointer"
+              className="flex-1 py-1 text-center rounded-full transition-all duration-300 cursor-pointer"
             >
               {button2}
             </button>
