@@ -47,20 +47,100 @@ const ProductDetail = () => {
   const isMobiles = useIsMobile();
   const [setRef, visible] = useOnScreenHook({ threshold: 0 });
 
+  const highlights = product.highlights;
+
 
   const renderContent = () => {
     switch (activeButton) {
       case 'fabric':
         return (
-          <>This is me</>
+          <>
+            <div className='flex flex-col justify-self-start'>
+              <div className='font-roboto'>
+                <p className='text-[9px] md:text-[10px] lg:text-[11px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Fit suggestion</span></p>
+                {product.fit.map((fit, index) => (
+                    <ul key={index} className='list-none font-roboto mt-[-2px] pl-0'>
+                      <li className='font-roboto text-[9px] md:text-[10px] lg:text-[11px] opacity-70 mb-2 list-none'>{fit}</li>
+                    </ul>
+                  ))}
+
+              </div>
+              <div className='font-roboto'>
+                <p className='text-[9px] md:text-[10px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Materials and washing directions</span></p>
+                  {product.material.map((material, index) => (
+                    <ul key={index} className='list-disc font-roboto mt-[1px] pl-4'>
+                      <li className='font-roboto text-[9px] md:text-[11px] lg:text-[11px] mb-2 opacity-80'>{material}</li>
+                    </ul>
+                  ))}
+
+              </div>
+
+            </div>
+          
+          </>
         )
       case 'description':
         return (
-          <><p>Description</p></>
+            <>
+            <div className='flex flex-col justify-self-start'>
+                {highlights && highlights.length > 0 && (
+                    <div className='font-roboto'>
+                      <p className='text-[9px] md:text-[10px] lg:text-[11px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Highlights</span></p>
+                      {product?.highlights?.map((highlight, index) => {
+                          return (
+                            <>  
+                              <ul key={index} className='list-none font-roboto mt-[-2px] pl-0'>
+                                <li className='font-roboto text-[9px] md:text-[10px] lg:text-[11px] opacity-70 mb-2 list-none'>{highlight}</li>
+                              </ul>
+                          </>
+                          )  
+                      })}
+                    </div>
+                )}
+              
+
+              <div className='font-roboto'>
+                <p className='text-[9px] sm:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Description</span></p>
+                  {/* {product.material.map((material, index) => (
+                    <ul key={index} className='list-disc font-roboto mt-[1px] pl-4'>
+                      <li className='font-roboto text-[9px] md:text-[11px] lg:text-[11px] mb-2 opacity-80'>{material}</li>
+                    </ul>
+                  ))} */}
+
+                  <span className='font-roboto text-[8px] sm:text-[9px] opacity-70 tracking-normal'>
+                    {product?.description}
+                  </span>
+
+              </div>
+
+            </div>
+          
+          </>
         )
       case 'shipping':
         return (
-          <><p>Shippng</p></>
+          <>
+            <div className='font-roboto text-[9px] md:text-[10px] lg:text-[11px]  mb-2 '>
+                <p className='font-roboto text-[9px] md:text-[10px] lg:text-[11px]  mb-1'>Standard Shipping - &#8373;15 gh</p>
+                <ul className='font-roboto text-[9px] md:text-[9.5px] lg:text-[11px] mb-2 list-disc pl-3 opacity-90'>
+                  <li>Estimated Deliver 3-5 business days. *Once your order has shipped</li>
+                  <li>Free Standard Shipping on orders over &#8373;500 gh </li>
+                </ul>
+
+              <p className='font-roboto mb-1 text-[9px] md:text-[10px] lg:text-[11px] '>Expedited Shipping - &#8373;25 gh</p>
+              <ul className='mb-2 font-roboto text-[9px] md:text-[9.5px] lg:text-[11px] opacity-90 list-disc pl-3'>
+                  <li>Estimated delivery 2-3 business days. *Once your order has shipped</li>
+              </ul>
+              
+
+              <span className='font-roboto text-[9px] md:text-[10px] lg:text-[11px] '>Returns</span>
+              <ul className='font-roboto text-[9px] md:text-[9.5px] lg:text-[11px] opacity-95 list-disc pl-3'>
+                <li>6-Day Return Policy, excluding final sale items, underwear, bottles, and socks</li>
+              </ul>
+
+            </div>
+            
+          </>
         )
       default:
         return null;
@@ -377,28 +457,11 @@ const ProductDetail = () => {
                     </button>
 
                   </div>
-
-
+                    
+                  <div className=''>
+                    {renderContent()}
+                  </div>
                 </div>
-
-
-
-
-        
-                {/* <div className='materialWashingDirect sm:mt-0.5 lg:mt-3  border-gray-300 pt-2'>
-                  <p className='text-[12px] sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold mt-1 lg:mt-0 lg:mb-1 mb-3'><span>Materials And Washing Directions</span></p>
-                  {product.material.map((material, index) => (
-                    <ul key={index} className='list-disc pl-4'>
-                      <li className='font-inter font-black text-[12px] sm:text-[10.5px] lg:text-[10px] opacity-70 tracking-normal leading-4.5 lg:leading-3.5'>{material}</li>
-                    </ul>
-                  ))}
-                </div>
-                <div className='description mt-3 border-t-[0.1px]  border-gray-300 pt-2'>
-                  <p className='text-[12px] mt-1 lg:mt-0 sm:text-[10.5px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span>Description</span></p>
-                  <p className='font-inter font-black text-[12px] sm:text-[10.5px] lg:text-[10px] opacity-70 tracking-normal leading-4.5 lg:leading-3.5  lg:mt-0 mt-3'>
-                    {product?.description}
-                  </p>
-                </div> */}
 
               </div>
 
