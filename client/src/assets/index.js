@@ -10,6 +10,7 @@ import womenCategory from  "./images/dress/W_Bras.webp";
 import middleBanner0 from "./images/banner/MiddleBanner0.webp"
 import middleBanner1 from "./images/banner/middleBanner1.webp"
 import collectionMenImage from "./images/dress/collectionsMen.webp"
+import { CiMail } from "react-icons/ci";
 
 // /home/alaskaboi/git-projects/yenolow/client/src/assets/images/dress/collectionsMen.webp
 export {
@@ -35,10 +36,22 @@ export const products = [
     size: ['S', 'M', 'L','XL'],
     material: [
       '85% Polyamide, 15% Spandex',
-      'We recommend washing inside-out on cold setting',
-      'Hand to dry'
+      'Hand to dry',
+      'Cold wash',
+      'Do not iron',
+      'Do not tumble dry'
     ],
-    description: 'Our Basics line features a premium soft fabric...',
+     fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
+    description: 'The AeroFlex Tank is designed for peak output and unrestricted movement. Engineered from a lightweight, ultra-smooth nylon-elastane blend, this tank delivers breathable support with four-way stretch that moves with you-never against you. ',
+    highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+    ],
     tags: ["wig", "heels"],
     productLine: "Men's short sleeve shirt",
     
@@ -66,6 +79,11 @@ export const products = [
         '85% Polyamide, 15% Spandex',
         'We recommend washing inside-out on cold setting',
         'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric...',
         tags: ["wig", "heels"],
@@ -111,6 +129,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+        fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["wig", "heels"],
@@ -158,6 +181,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["wig", "heels"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -188,6 +216,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
@@ -229,6 +262,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -264,6 +302,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
@@ -305,6 +348,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
@@ -348,6 +396,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -388,6 +441,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["underwear", "sleeve"],
@@ -444,6 +502,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["underwear", "sleeve"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -498,6 +561,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["underwear", "sleeve"],
@@ -554,6 +622,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["Bra", "gym"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -608,6 +681,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["Bra", "gym"],
@@ -665,6 +743,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["Bra", "gym"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -718,6 +801,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["condom", "shorts"],
@@ -773,6 +861,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["condom", "shorts"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -827,6 +920,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "shorts"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -879,6 +977,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "shorts"],
@@ -934,6 +1037,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -987,6 +1095,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
@@ -1042,6 +1155,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -1096,6 +1214,11 @@ export const products = [
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
         ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
+        ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
@@ -1149,6 +1272,11 @@ export const products = [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
             'Hand to dry'
+        ],
+         fit: [
+            'This item has a slim fit.',
+            'Narrow cut, tapered waist, fitted appearance',
+            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
         tags: ["casual", "leggings"],
