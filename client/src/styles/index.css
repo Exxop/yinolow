@@ -16,9 +16,17 @@
     font-display: swap;
 } 
 @font-face {
-    font-family: 'proximanova';
+    font-family: 'proximanova-bold';
     src: url('/fonts/proximanova_bold.otf') format('opentype'); /* use 'opentype' for .otf */
     font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'proximanova';
+    src: url('/fonts/Proxima-Nova-Xbold.otf') format('opentype'); /* use 'opentype' for .otf */
+    font-weight: 800;
     font-style: normal;
     font-display: swap;
   }
