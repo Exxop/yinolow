@@ -70,54 +70,6 @@ export const products = [
     },
     {
         id: 2,
-        name: "Rolled Muscle Tee",
-        slug: "Basics-Tee-tightens",
-        price: 200,
-        // defaultColor: "Yellow",
-        size: ['XXL', 'S', 'L'],
-        material: [
-        '85% Polyamide, 15% Spandex',
-        'We recommend washing inside-out on cold setting',
-        'Hand to dry'
-        ],
-         fit: [
-            'This item has a slim fit.',
-            'Narrow cut, tapered waist, fitted appearance',
-            'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
-        ],
-        description: 'Our Basics line features a premium soft fabric...',
-        tags: ["wig", "heels"],
-        productLine: "Women's Tenacity Strappy Bra",
-
-        defaultColor: "Pink",
-
-        colors: [
-        {
-            name: "Yellow",
-            hex: "#FFFF00",
-            images: [woman1, woman3, collectionMenImage]
-        },
-        {
-            name: "Red",
-            hex: "#FF0000",
-            images: [woman3, collectionMenImage, woman1]
-        },
-        {
-            name: "Pink",
-            hex: "#FFC0CB",
-            images: [woman3, woman1, collectionMenImage]
-        },
-        {
-            name: "Blue",
-            hex: "#0000FF",
-            images: [collectionMenImage, woman3, woman1]
-        }
-        ]
-    },
-
-
-    {
-        id: 2,
         name: "Aeroflex Vault Tank",
         slug: "Training short",
         price: 200,
