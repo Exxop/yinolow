@@ -57,19 +57,19 @@ const ProductDetail = () => {
           <>
             <div className='flex flex-col justify-self-start'>
               <div className='font-roboto'>
-                <p className='text-[9px] md:text-[10px] lg:text-[11px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Fit suggestion</span></p>
+                <p className='text-[9px] md:text-[10px] lg:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Fit suggestion</span></p>
                 {product.fit.map((fit, index) => (
                     <ul key={index} className='list-none font-roboto mt-[-2px] pl-0'>
-                      <li className='font-roboto text-[9px] md:text-[10px] lg:text-[11px] opacity-70 mb-2 list-none'>{fit}</li>
+                      <li className='font-roboto text-[9px] md:text-[10px] lg:text-[9px] opacity-70 mb-2 list-none'>{fit}</li>
                     </ul>
                   ))}
 
               </div>
               <div className='font-roboto'>
-                <p className='text-[9px] md:text-[10px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Materials and washing directions</span></p>
+                <p className='text-[9px] md:text-[10px] lg:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Materials and washing directions</span></p>
                   {product.material.map((material, index) => (
                     <ul key={index} className='list-disc font-roboto mt-[1px] pl-4'>
-                      <li className='font-roboto text-[9px] md:text-[11px] lg:text-[11px] mb-2 opacity-80'>{material}</li>
+                      <li className='font-roboto text-[9px] md:text-[11px] lg:text-[9px] mb-2 opacity-80'>{material}</li>
                     </ul>
                   ))}
 
@@ -85,12 +85,12 @@ const ProductDetail = () => {
             <div className='flex flex-col justify-self-start'>
                 {highlights && highlights.length > 0 && (
                     <div className='font-roboto'>
-                      <p className='text-[9px] md:text-[10px] lg:text-[11px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Highlights</span></p>
+                      <p className='text-[9px] md:text-[10px] lg:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Highlights</span></p>
                       {product?.highlights?.map((highlight, index) => {
                           return (
                             <>  
                               <ul key={index} className='list-none font-roboto mt-[-2px] pl-0'>
-                                <li className='font-roboto text-[9px] md:text-[10px] lg:text-[11px] opacity-70 mb-2 list-none'>{highlight}</li>
+                                <li className='font-roboto text-[9px] md:text-[10px] lg:text-[9px] opacity-70 mb-2 list-none'>{highlight}</li>
                               </ul>
                           </>
                           )  
@@ -100,16 +100,16 @@ const ProductDetail = () => {
               
 
               <div className='font-roboto'>
-                <p className='text-[9px] sm:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Description</span></p>
+                <p className='text-[9px] sm:text-[9.5px] lg:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Description</span></p>
                   {/* {product.material.map((material, index) => (
                     <ul key={index} className='list-disc font-roboto mt-[1px] pl-4'>
                       <li className='font-roboto text-[9px] md:text-[11px] lg:text-[11px] mb-2 opacity-80'>{material}</li>
                     </ul>
                   ))} */}
 
-                  <span className='font-roboto text-[8px] sm:text-[9px] opacity-70 tracking-normal'>
+                  <p className='font-roboto text-[8px] sm:text-[9px] lg:text-[9px] opacity-70 lg:leading-loose'>
                     {product?.description}
-                  </span>
+                  </p>
 
               </div>
 
@@ -121,20 +121,20 @@ const ProductDetail = () => {
         return (
           <>
             <div className='font-roboto text-[9px] md:text-[10px] lg:text-[11px]  mb-2 '>
-                <p className='font-roboto text-[9px] md:text-[10px] lg:text-[11px]  mb-1'>Standard Shipping - &#8373;15 gh</p>
-                <ul className='font-roboto text-[9px] md:text-[9.5px] lg:text-[11px] mb-2 list-disc pl-3 opacity-90'>
+                <p className='font-roboto text-[9px] md:text-[10px] lg:text-[9.5px]  mb-1'>Standard Shipping - &#8373;15 gh</p>
+                <ul className='font-roboto text-[9px] md:text-[9.5px] mb-2 lg:text-[9px] list-disc pl-3 opacity-80'>
                   <li>Estimated Deliver 3-5 business days. *Once your order has shipped</li>
                   <li>Free Standard Shipping on orders over &#8373;500 gh </li>
                 </ul>
 
-              <p className='font-roboto mb-1 text-[9px] md:text-[10px] lg:text-[11px] '>Expedited Shipping - &#8373;25 gh</p>
-              <ul className='mb-2 font-roboto text-[9px] md:text-[9.5px] lg:text-[11px] opacity-90 list-disc pl-3'>
+              <p className='font-roboto mb-1 text-[9px] md:text-[10px] lg:text-[9.5px] '>Expedited Shipping - &#8373;25 gh</p>
+              <ul className='mb-2 font-roboto text-[9px] md:text-[9.5px] lg:text-[9.5px] opacity-80 list-disc pl-3'>
                   <li>Estimated delivery 2-3 business days. *Once your order has shipped</li>
               </ul>
               
 
-              <span className='font-roboto text-[9px] md:text-[10px] lg:text-[11px] '>Returns</span>
-              <ul className='font-roboto text-[9px] md:text-[9.5px] lg:text-[11px] opacity-95 list-disc pl-3'>
+              <span className='font-roboto text-[9px] md:text-[10px] lg:text-[9.5px] '>Returns</span>
+              <ul className='font-roboto text-[9px] md:text-[9.5px] lg:text-[9.5px] opacity-80 list-disc pl-3'>
                 <li>6-Day Return Policy, excluding final sale items, underwear, bottles, and socks</li>
               </ul>
 
@@ -256,24 +256,17 @@ const ProductDetail = () => {
             </div>
         
             {/* Main Product Detail Container  */}
-            <div className="detailInfo lg:absolute gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border border-gray-300 lg:p-4 p-5 lg:shadow-lg
-            
+            <div className="detailInfo lg:absolute gap-6 justify-between lg:block top-[14.5%] right-[2.5%] w-full lg:w-[320px] bg-white z-2 lg:rounded-[10px] lg:border lg:border-gray-400 lg:p-4 p-5 lg:shadow-sm
+            lg:bottom-4 lg:overflow-y-auto
             ">
             
               {/* Product Detail info  flex-1*/}
-              <div className='small-screen border-b-1 pb-0.5 sm:border-none border-gray-200'>
+              <div className='small-screen border-b-1 pb-0.5 sm:border-none'>
                 {/* Product Name  */}
                 <h1 className='text-[13.2px] sm:text-[14px] font-proximanova text-black font-bold uppercase'>{product.name}</h1>
 
                 {/* Product Price  */}
                 <div className='mt-0 p-0 lg:mt-0.5 '>
-                  {/* <div className='flex justify-center items-center'> */}
-                      {/* <p className='text-[12px] lg:text-[11px] font-inter text-black leading-5 tracking-normal font-extrabold'><span className='font-extrabold'>{selectedColor.name}</span></p> */}
-                      {/* <span className="mx-2 text-black-500 sm:hidden">•</span> */}
-
-                      {/* <p className='sm:hidden text-[12px] sm:text-[10.5px] lg:text-[10px] text-black-900 font-inter font-bold tracking-normal leading-5'><span>{product.colors.length} Colors</span></p> */}
-                      {/* <span></span> */}
-                  {/* </div> */}
                   <div className='flex items-center flex-wrap justify-end mb-0 pb-0'>
                     <span className='text-[12px] md:text-[13px] lg:text-[11px] font-proximanova text-black font-extrabold tracking-normal mt-[-6px]'>
                       
@@ -289,18 +282,21 @@ const ProductDetail = () => {
             
 
               <div className='small-screen-part2 flex-1'>
-                <div className='colors mt-1'>
+                <div className='colors mt-1.5'>
                   {/* Selected Color  */}
                   <div className='flex flex-col'>
-                    <p className='text-[13px] sm:text-[10.5px] lg:text-[10px] text-black font-bold font-inter tracking-normal opacity-80 capitalize'><span>{selectedColor?.name}</span></p>
+                    <p className='text-[10px] sm:text-[10.5px] lg:text-[9px] font-roboto tracking-normal opacity-80 uppercase'>{selectedColor?.name}</p>
                   </div>
 
                   {/* Product -- Available Colors  */}
                   <div className='flex justify-items-start mt-1.5 gap-1 '>
                     {product?.colors.map((color) => (
                       <button
-                      key={color}
-                      onClick={() => setSelectedColor(color)}
+                      key={color.name}
+                      onClick={() => {
+                        setSelectedColor(color)
+                      }}
+
                       className={`cursor-pointer w-6 h-6  ${selectedColor === color ? `ring-0.2 ring-${selectedColor}` : `border-${color}-300`} bg-${color}-500`}
                       style={{backgroundColor: color.hex || '#ccc'}}
                       aria-label={`Select color ${color.name}`}
@@ -341,11 +337,11 @@ const ProductDetail = () => {
                         //       : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-80' 
                         //     : 'text-gray-400 hover:bg-[rgba(13,13,13,0.1)] line-through '}
                         // `}
-                        className={`flex-1 sm:text-[10px] text-[10px] font-roboto min-w-[60px] min-h-[22px] border border-gray-200 uppercase overflow-hidden 
+                        className={`flex-1 sm:text-[10px] text-[10px] lg:text-[9px] font-roboto min-w-[60px] lg:min-w-[25px] min-h-[22px] border border-gray-200 uppercase overflow-hidden 
                           ${isAvailable 
                             ? isSelected
-                              ? 'bg-black text-white'
-                              : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-40'
+                              ? 'bg-black text-white cursor-pointer'
+                              : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-40 cursor-pointer'
                               : 'text-gray-400 line-through cursor-not-allowed'
                           }
                           `}
@@ -364,34 +360,33 @@ const ProductDetail = () => {
                 <div className='customButton mt-4 mb-3 w-full flex gap-1.5'>
                   <CustomButton 
                       text={`${selectedSize ? `Add ${selectedSize}  To Bag` : 'Select Size'}`}  
-                      // bgColor='bg-black' 
-                      bgColor={`${selectedSize ? 'bg-black' : 'bg-black opacity-60'}`}
+                      
+                      bgColor={`${selectedSize ? 'bg-black' : 'bg-black opacity-50'}`}
                       textColor='text-white' 
                       padding='px-6' 
-                      textSize='text-[13px]'
-                      // minWidth='min-w-[280px]'
+                      textSize='text-[13px] lg:text-[10px]'
                       minWidth='w-full'
-                      paddingY='py-[11.5px]'
+                      paddingY='py-[9px]'
+                      // paddingY='py-[11.5px]'
                       onClick={() => {
+                        console.log('selected size')
                         if (!selectedSize) return; 
-                          // toast.error('Please select a size.');
-                        //   return;
                         
                         showProductAddedToast({
-                          image: product.images[0],
+                          image: selectedColor.images[0],
                           name: product.name,
                           size: selectedSize,
                           color: selectedColor.name
                         })
                       }}
                   />
-                  <button className='w-10 h-10 bg-black hover:opacity-80 flex items-center justify-center rounded-sm transition duration-500 cursor-pointer'>
-                      <CiHeart className='text-white text-[28px]'/>
+                  <button className='w-10 h-10 lg:w-11 lg:h-8.5 bg-black hover:opacity-80 flex items-center justify-center rounded-sm transition duration-500 cursor-pointer'>
+                      <CiHeart className='text-white text-[28px] lg:text-[23px]'/>
                   </button>
                 </div>
 
                 {/* For Small screens -- Custome Button: fixed at bottom center */}
-                {!isLargeScreen && (isMobile ? visible : true) && (
+                {/* {!isLargeScreen && (isMobile ? visible : true) && (
                     <div 
                     className={`hidden
                       fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-200
@@ -424,13 +419,13 @@ const ProductDetail = () => {
                         
                       />
                     </div>
-                )}
+                )} */}
 
                 <div className='w-full flex flex-col gap-5 font-roboto'>
-                  <div className='flex font-roboto  border-t-1 border-gray-200'>
+                  <div className='productDirection flex font-roboto  border-t-1 border-gray-200'>
                     <button
                       onClick={() => setActiveButton('fabric')}
-                      className={`text-[10.5px] font-roboto text-black opacity-90  flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
+                      className={`text-[10.5px] lg:text-[9px] font-roboto text-black opacity-90 flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
                         activeButton === 'fabric' ? 'border-b border-black' : 'text-gray-500'
                       }`}
                     >
@@ -439,7 +434,7 @@ const ProductDetail = () => {
 
                      <button
                         onClick={() => setActiveButton('description')}
-                        className={`text-[10.5px] font-roboto py-2 flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
+                        className={`text-[10.5px] lg:text-[9px] font-roboto py-2 flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
                         activeButton === 'description' ? 'border-b border-black' : 'text-gray-500'
                         }`}
                      >
@@ -448,12 +443,13 @@ const ProductDetail = () => {
 
                      <button
                       onClick={() => setActiveButton('shipping')}
-                      className={`text-[10.5px] py-2 flex-1 hover:bg-blue-50 cursor-pointer uppercase ${
+                      className={`text-[10.5px] lg:text-[9px] py-2 flex-1 hover:bg-blue-50 lg:leading-tight cursor-pointer uppercase ${
                         activeButton === 'shipping' ? 'border-b border-black' : 'text-gray-500'
                       }`}
                       
                      >
-                      Shipping & Returns
+                      <span className="lg:hidden">Shipping &amp; Returns</span>  
+                      <span className="hidden lg:inline">Shipping &amp;<br />Returns</span>
                     </button>
 
                   </div>
