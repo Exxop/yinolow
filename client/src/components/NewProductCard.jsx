@@ -48,7 +48,7 @@ const NewProductCard = ({
     const selectedColor = colors[selectedColorIndex] || {};
     const selectedImages = selectedColor.images || [];
     const colorName = selectedColor.name || '';
-    const colorCount = colors.length;
+    // const colorCount = colors.length;
     // const productLine = 
 
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
@@ -96,7 +96,13 @@ const NewProductCard = ({
         >
             <div className={`group mb-1 relative overflow-hidden w-full aspect-[3/4] touch-pan-x hover:border-b border-gray-100 ${wrapperClass}`}
                 onMouseEnter={() => setIsHovering(true)}
-                onMouseLeave={() => setIsHovering(false)}>
+               
+                onMouseLeave={() => {
+                    setIsHovering(false);
+                    setHoverDressSizes(false); 
+                    setHoveredSize(null);
+                }}
+            >
 
                 {isLoading ? (
                     <div className="relative w-full h-full">
@@ -128,8 +134,8 @@ const NewProductCard = ({
                             imgSrc={getImageToShow()}
                             className='image-box h-full relative object-cover w-full cursor-pointer no-drag border border-gray-50'
                             onDragStart={handleDragStart}
-                            onMouseEnter={() => setIsHovering(true)}
-                            onMouseLeave={() => setIsHovering(false)}
+                            // onMouseEnter={() => setIsHovering(true)}
+                            // onMouseLeave={() => setIsHovering(false)}
                             onClick={handleNavigateToProductPage}
                         />
                     </Link>
@@ -180,12 +186,19 @@ const NewProductCard = ({
                 </button>
 
                 {/* Left and Right click picture button  */}
-                <div className='next-picture absolute bottom-11.5 flex justify-between w-full h-6'>
+                <div className='next-picture absolute bottom-11.5 flex justify-between w-full h-6'
+                onMouseEnter={() => {
+                    setHoverDressSizes(false); 
+                    setHoveredSize(null);
+                }}
+                
+                >
                     <p
                         onClick={(e) => {
                             e.stopPropagation(); // prevent bubbling to parent
-                            e.preventDefault()
+                            e.preventDefault();
                             showPreviousImage();
+
                         }}
                         className={`hidden w-7.5 h-7.5 text-black text-center items-center justify-center border-1 border-gray-300 rounded-full bg-white lg:flex ml-3 transition-all duration-300 cursor-pointer ${isHovering ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'}`}>
                         <FaAngleLeft /></p>
@@ -201,7 +214,7 @@ const NewProductCard = ({
 
                 {/* Size selection pop container  */}
                 {/* w-[calc(100%-30px)] mx-[15px] */}
-                <div className={`bg-white
+                <div className={`popUpContainer bg-white
                           absolute bottom-[0px]
                           transition-transform duration-200 ease-in-out
                           ${hoverDressSizes
@@ -211,11 +224,23 @@ const NewProductCard = ({
                                 : 'translate-y-full' // fully hidden
                         }
                       `}
+
+                    // This onMouseEnter activates the full size pop-up
+                    onMouseEnter={() => {
+                        console.log('Size popup entered');
+                        setHoverDressSizes(true);
+                    }}
+                    // This onMouseLeave specifically handles leaving the size pop-up itself
+                    // and ensures it collapses back to the "small div" state if the overall card is still hovered,
+                    // or fully hides if the card is no longer hovered.
+                    onMouseLeave={() => {
+                        console.log('Size popup left');
+                        setHoverDressSizes(false);
+                        // No need to setIsHovering(false) here, as the parent onMouseLeave will handle total exit
+                    }}
                 >
                     {/* Pop up item size selection  */}
                     <div className={`hidden space-x-1 w-full z-1 lg:inline-block items-center text-center  transform transition-all duration-500 ease-in-out border border-t-0 border-gray-100 px-2 cursor-pointer`}
-                        // onMouseEnter={() => setHoverDressSizes(true)}
-                        // onMouseLeave={() => setHoverDressSizes(false)}
 
                          onMouseEnter={() => {
                           console.log('Size popup entered');
@@ -225,6 +250,7 @@ const NewProductCard = ({
                           console.log('Size popup left');
                           setHoverDressSizes(false);
                           setHoveredSize(null);
+                          setIsHovering(false);
                         }}
                     >
 
@@ -261,17 +287,22 @@ const NewProductCard = ({
                           const isAvailable = Array.isArray(product.size) && product.size.includes(size);
                           const isSelected = selectedSize === size;
                           const isHovered = hoveredSize === size;
-                          console.log('Size button rendering:', {
-                            size,
-                            isAvailable,
-                            isHovered,
-                            productSizes: product.size,
-                          });
+                    
                           
                           return (
                               <button
                                 key={size}
                                 onClick={() => {
+                                    // setTimeout(() => {
+                                    //     setHoverDressSizes(false);
+                                    //     setIsHovering(false); 
+                                    // }, 1000)
+
+                                    // Hide all hover-related states when a size is clicked
+                                    setHoverDressSizes(false);
+                                    setIsHovering(false); 
+                                    setHoveredSize(null); // Clear individual size hover too
+                                    
                                     // This check prevents any action on unavailable sizes
                                     if (!isAvailable) {
                                     setHoverDressSizes(false);
