@@ -32,7 +32,7 @@ export const products = [
     name: "Apex Vault Short",
     slug: "short sleeve shirt",
     price: 60,
-    defaultColor: "Green",
+    defaultColor: "TACTICAL LOVE",
     size: ['S', 'M', 'L','XL'],
     material: [
       '85% Polyamide, 15% Spandex',
@@ -46,7 +46,7 @@ export const products = [
             'Narrow cut, tapered waist, fitted appearance',
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
-    description: 'The AeroFlex Tank is designed for peak output and unrestricted movement. Engineered from a lightweight, ultra-smooth nylon-elastane blend, this tank delivers breathable support with four-way stretch that moves with you-never against you. ',
+    description: 'The AeroFlex Tank is designed for peak output and unrestricted movement. Engineered from a lightweight, ultra-smooth nylon-elastane blend, this tank delivers breathable support with four-way stretch that moves with you-never against you. The AeroFlex Tank is designed for peak output and unrestricted movement. Engineered from a lightweight, ultra-smooth nylon-elastane blend, this tank delivers breathable support with four-way stretch that moves with you-never against you.',
     highlights: [
         'Four way stretch',
         'Bonded seams for reduced friction',
@@ -57,7 +57,7 @@ export const products = [
     
     colors: [
       {
-        name: "Green",
+        name: "TACTICAL LOVE",
         hex: "#00FF00", // optional
         images: [woman3, woman1, collectionMenImage]
       },
