@@ -6,17 +6,19 @@ const CustomButton = ({
   textSize='md:text-[11px]', 
   bgColor='bg-white',
   textColor='text-black', 
-  padding='px-2.5', 
+  // padding='px-2.5', 
+  padding='',
   minWidth = 'min-w-[140px]', 
-  paddingY='sm:py-3 md:py-3 lg:py-3.5 m:py-3.5', 
+  paddingY='',
+  // paddingY='sm:py-3 md:py-3 lg:py-3.5 m:py-3.5', 
   border='none', 
   zIndex='z-100',
   onClick
 }) => {
-
+//  leading-[100%]
   return (
     <button
-      className={`${padding} ${bgColor} ${textColor} ${minWidth} ${paddingY} ${border} ${zIndex}  font-roboto text-[11px] sm:${textSize} text-center  leading-[100%] transition-all whitespace-nowrap hover:opacity-90 cursor-pointer border-gray-700 uppercase`}
+      className={`${padding} ${paddingY} ${bgColor} ${textColor} ${minWidth}  ${border} ${zIndex} ${textSize} font-roboto text-[11px] text-center  transition-all whitespace-nowrap hover:opacity-90 cursor-pointer border-gray-700 uppercase`}
       onClick={onClick}
     >
       {text}
