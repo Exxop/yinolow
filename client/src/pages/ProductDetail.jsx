@@ -47,7 +47,8 @@ const ProductDetail = () => {
   const isMobiles = useIsMobile();
   const [setRef, visible] = useOnScreenHook({ threshold: 0 });
 
-  const highlights = product.highlights;
+  // Conditionally access product.highlights. If product is undefined, highlights will be undefined.
+  const highlights = product?.highlights;
 
 
   const renderContent = () => {
@@ -58,7 +59,7 @@ const ProductDetail = () => {
             <div className='flex flex-col justify-self-start'>
               <div className='font-roboto'>
                 <p className='text-[9px] md:text-[10px] lg:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 lg:mb-1'><span>Fit suggestion</span></p>
-                {product.fit.map((fit, index) => (
+                {product?.fit?.map((fit, index) => (
                     <ul key={index} className='list-none font-roboto mt-[-2px] pl-0'>
                       <li className='font-roboto text-[9px] md:text-[10px] lg:text-[9px] opacity-70 mb-2 list-none'>{fit}</li>
                     </ul>
@@ -67,7 +68,7 @@ const ProductDetail = () => {
               </div>
               <div className='font-roboto'>
                 <p className='text-[9px] md:text-[10px] lg:text-[9.5px] font-proximanova text-black leading-5 tracking-normal font-bold mt-1 lg:mt-0 '><span>Materials and washing directions</span></p>
-                  {product.material.map((material, index) => (
+                  {product?.material?.map((material, index) => (
                     <ul key={index} className='list-disc font-roboto mt-[1px] pl-4'>
                       <li className='font-roboto text-[9px] md:text-[11px] lg:text-[9px] mb-2 opacity-80'>{material}</li>
                     </ul>
@@ -154,7 +155,7 @@ const ProductDetail = () => {
     if (product) {
       // Only set these states if a valid product object is present
       // setSelectedColor(product.color); // Set initial color from product
-      setSelectedColor(product.colors?.[0] || null);
+      setSelectedColor(product?.colors?.[0] || null);
       setSelectedSize(null); // Reset size for a new product view
 
       setLoading(true); // Start loading for new product data display
@@ -211,11 +212,11 @@ const ProductDetail = () => {
   }
 
   // At this point, 'product' is guaranteed to be a valid object
-  console.log('ProductDetail rendering for:', product.id, product.name);
+  // console.log('ProductDetail rendering for:', product.id, product.name);
 
   // Filter recommended data based on product tags (now that 'product' is defined)
   const recommended = products
-    .filter((p) => p.id !== product.id && p.tags?.some((tag) => product.tags?.includes(tag)))
+    .filter((p) => p.id !== product.id && p.tags?.some((tag) => product?.tags?.includes(tag)))
     .map((p) => ({
       ...p,
       id: String(p.id),
@@ -271,13 +272,13 @@ const ProductDetail = () => {
                     <span className='text-[12px] md:text-[13px] lg:text-[11px] font-proximanova text-black font-extrabold tracking-normal mt-[-6px]'>
                       
                       <span style={{ fontFamily: `'Inter', sans-serif`, fontWeight: 1000, textShadow: '0 0 2px rgba(0, 0, 0, 0.1)' }} className="mr-[1px] font-extrabold text-black text-[11px] md:text-[12px] lg:text-[11px]">&#8373;</span>
-                      <span className='font-proximanova'>{product.price}</span>
+                      <span className='font-proximanova'>{product?.price}</span>
                     </span>
                   </div>
                 </div>
 
                 <p className='font-inter text-black text-[10.7px] sm:text-[10.8px] lg:text-[10px] opacity-80 tracking-normal capitalize lg:border-b-[0.1px] border-gray-300 lg:mt-0 pb-1 mt-[-6px] leading-none'>
-                  {product.productLine}</p>
+                  {product?.productLine}</p>
               </div>
             
 
@@ -290,7 +291,7 @@ const ProductDetail = () => {
 
                   {/* Product -- Available Colors  */}
                   <div className='flex justify-items-start mt-1.5 gap-1 '>
-                    {product?.colors.map((color) => (
+                    {product?.colors?.map((color) => (
                       <button
                       key={color.name}
                       onClick={() => {
@@ -373,10 +374,10 @@ const ProductDetail = () => {
                         if (!selectedSize) return; 
                         
                         showProductAddedToast({
-                          image: selectedColor.images[0],
+                          image: selectedColor?.images[0],
                           name: product.name,
                           size: selectedSize,
-                          color: selectedColor.name
+                          color: selectedColor?.name
                         })
                       }}
                   />
