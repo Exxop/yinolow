@@ -88,6 +88,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["wig", "heels"],
         productLine: "Men's Training short",
 
@@ -139,6 +144,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["wig", "heels"],
         productLine: "Women's Tenacity Strappy Bra",
         defaultColor: "Yellow",
@@ -175,6 +185,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
         defaultColor: "Red",
@@ -220,6 +235,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -261,6 +281,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -307,6 +332,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -354,6 +384,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["shoe", "socks"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -400,6 +435,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["underwear", "sleeve"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -460,6 +500,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["underwear", "sleeve"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -520,6 +565,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["underwear", "sleeve"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -580,6 +630,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["Bra", "gym"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -640,6 +695,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["Bra", "gym"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -701,6 +761,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["Bra", "gym"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -760,6 +825,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["condom", "shorts"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -819,6 +889,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["condom", "shorts"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -878,6 +953,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "shorts"],
         productLine: "Women's Tenacity Strappy Bra",
         defaultColor: "Yellow",
@@ -936,6 +1016,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "shorts"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -995,6 +1080,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -1054,6 +1144,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -1113,6 +1208,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -1172,6 +1272,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
 
@@ -1231,6 +1336,11 @@ export const products = [
             'Zac is 6"/185.4, wearing a size XL with a 48/122c, chest'
         ],
         description: 'Our Basics line features a premium soft fabric, with added quick-dry technology, making it the perfect basic to add to your wardrobe. This Basics Baby Tee is perfect for building the foundation of your gym outfits. The double layered front makes the piece even more versatile and wearable for everyday life. ',
+        highlights: [
+        'Four way stretch',
+        'Bonded seams for reduced friction',
+        'Silver reflective logo on the back nick and side'
+        ],
         tags: ["casual", "leggings"],
         productLine: "Women's Tenacity Strappy Bra",
 
