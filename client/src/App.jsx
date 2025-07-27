@@ -24,7 +24,10 @@ import RouteListener from './components/RouteListener'
 import { SearchProvider } from './context/SearchProvider';
 import { ModalProvider } from './context/ModalProvider';
 import { RequestProvider } from './context/RequestProvider';
+import { CartProvider } from './context/CartProvider';
 import RequestFormModal from './components/RequestFormModal';
+import CartSheet from './components/CartSheet';
+import Cart from './pages/Cart';
 
 
 const Layout = () => {
@@ -41,6 +44,10 @@ const Layout = () => {
       <BottomSheet>
         <ProductDetail />
       </BottomSheet>
+      
+      <CartSheet> 
+        <Cart />
+      </CartSheet>
       <RequestFormModal />
       <RouteListener />
     </div>
@@ -60,14 +67,16 @@ const router = createBrowserRouter(
 function App() {
   return (
     <ModalProvider>
-      <SearchProvider>
-        <RequestProvider>
-          <Toaster position="bottom-center" />
-          <div className="font-bodyFont">
-            <RouterProvider router={router} />
-          </div>
-        </RequestProvider>
-      </SearchProvider>
+      <CartProvider>
+        <SearchProvider>
+          <RequestProvider>
+            <Toaster position="bottom-center" />
+            <div className="font-bodyFont">
+              <RouterProvider router={router} />
+            </div>
+          </RequestProvider>
+        </SearchProvider>
+      </CartProvider>
     </ModalProvider>
   );
 }
