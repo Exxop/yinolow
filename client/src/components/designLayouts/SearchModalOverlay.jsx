@@ -3,7 +3,6 @@ import React, { useState } from 'react'
 // import ModalPortal from '../ModalPortal';
 import SearchProducts from '../SearchProducts';
 import { useSearch } from '../../lib/hooks/useSearch';
-// import { useSearch } from '../../context/SearchContext'
 
 
 const SearchModalOverlay = () => {
@@ -29,7 +28,9 @@ const SearchModalOverlay = () => {
             tabIndex={0}
             >
             <div 
-                className='relative mt-16 !rounded-t-[22px] lg:rounded-none max-h-[90vh] flex flex-col md:grid md:grid-cols-1 bg-white  w-full'
+                className='relative mt-16 !rounded-t-[22px] lg:rounded-none max-h-[90vh] flex flex-col md:grid md:grid-cols-1 bg-white w-full
+                transform transition-transform duration-500 ease-in-out
+                '
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Sticky search bar outside scrollable section */}
