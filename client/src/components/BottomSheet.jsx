@@ -1,6 +1,5 @@
-// import React, { useEffect, useRef } from 'react';
-// import { useModal } from '../lib/hooks/useModal';
-// // import { useModal } from '../context/ModalContextttt';
+//----- BOTTOM SHEET FOR PRODUCT DETAIL -------//
+
 
 
 // const BottomSheet = ({ children }) => {
@@ -55,8 +54,6 @@
 //     </div>
 //   );
 // };
-
-// export default BottomSheet;
 
 
 // src/components/BottomSheet.jsx
