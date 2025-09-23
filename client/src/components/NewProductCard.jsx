@@ -283,15 +283,16 @@ const NewProductCard = ({
                         </div>
 
                         {/* Button size listed */}
-                        {allSizes.map((size) => {
-                          const isAvailable = Array.isArray(product.size) && product.size.includes(size);
-                          const isSelected = selectedSize === size;
-                          const isHovered = hoveredSize === size;
+                        {allSizes.map((sizeOption) => {
+                            const isAvailable = Array.isArray(size) && size.includes(sizeOption);
+
+                            const isSelected = selectedSize === sizeOption;
+                            const isHovered = hoveredSize === sizeOption;
                     
                           
                           return (
                               <button
-                                key={size}
+                                key={sizeOption}
                                 onClick={() => {
                                     // setTimeout(() => {
                                     //     setHoverDressSizes(false);
