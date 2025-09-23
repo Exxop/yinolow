@@ -9,8 +9,8 @@ const CustomButton = ({
   // padding='px-2.5', 
   padding='',
   minWidth = 'min-w-[140px]', 
-  paddingY='',
-  // paddingY='sm:py-3 md:py-3 lg:py-3.5 m:py-3.5', 
+  // paddingY='',
+  paddingY='sm:py-3 md:py-3 lg:py-3.5 m:py-3.5', 
   border='none', 
   zIndex='z-100',
   onClick
