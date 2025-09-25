@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import NewProductCard from './NewProductCard'
 import { TfiLayoutGrid4Alt } from "react-icons/tfi";
 import { TfiLayoutGrid2Alt } from "react-icons/tfi";
@@ -7,36 +7,36 @@ import useIsMobile  from "../lib/helpers/screenDetection"
 
 
 const TrendingProducts = ({ products, onProductClick, isLoading }) => {
-    const [loading, setLoading] = useState(true);
+    // const [loading, setLoading] = useState(true);
     const [layout, setLayout] = useState('four'); // default to 2-column
     const isMobile = useIsMobile();
 
     // Determine when to show only image
     const isGrid = layout == 'two' && isMobile;
 
-    
-    
-    // useEffect(() => {
-    //       const timer = setTimeout(() => {
-    //         setLoading(true);
-    //       }, 100); // simulate loading for 1.5 seconds
-    //       return () => clearTimeout(timer);
-    // }, []);
 
   return (
-    <div className='relative mt-1'>
+    <div className='relative mt-1 bg-white'>
         <div 
+        // sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3
+        // lg:gap-y-5 
+        // ${layout === 'four' ? 'grid-cols-2 gap-x-4' 
+        //                        : 'grid-cols-3 gap-x-2 gap-y-1'}
         className={`
             mt-5
             grid 
-            lg:gap-y-5 
-            sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3
+            
+            lg:grid-cols-2
             max-w-[1440px] 
             transition-all duration-500 
-            ${layout === 'four' ? 'grid-cols-2 gap-x-5' 
-                               : 'grid-cols-4 gap-x-2 gap-y-1'}
-          `}
-        
+            
+            ${isMobile
+                  ? layout === 'four'
+                    ? 'grid-cols-2 gap-x-5'
+                    : 'grid-cols-3 gap-x-2 gap-y-1'
+                  : 'sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-x-5 lg:gap-y-5'}
+                
+        `}
         >
 
           {(isLoading ? Array.from({ length: 16 }) : products).map((product, index) => (
@@ -49,25 +49,9 @@ const TrendingProducts = ({ products, onProductClick, isLoading }) => {
               onClick={() => onProductClick(product)} // forward click event
               wrapperClass='
               w-full 
-              aspect-[4/5]
+              aspect-[3/4]
               '
-            
             />))}
-       
-          {/* {products.map((product, index) => (
-              <NewProductCard 
-                  key={index}
-                  index={index}
-                  product={product}
-                  isLoading={loading}
-                  grid={isGrid}
-                  onClick={() => onProductClick(product)} // forward click event
-                  wrapperClass='
-                  w-full 
-                  aspect-[4/5]
-                  '
-              />
-          ))} */}
         
         </div>
 
