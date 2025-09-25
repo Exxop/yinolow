@@ -18,7 +18,7 @@ import Home from './pages/Home';
 import Hero from './components/Hero'
 import ProductDetail from './pages/ProductDetail';
 import BottomSheet from './components/BottomSheet'
-import SearchModalOverlay from './components/designLayouts/SearchModalOverlay'
+import SearchItem from './components/designLayouts/SearchItem'
 // import SearchProducts from './componenets/SearchProducts';
 import RouteListener from './components/RouteListener'
 import { SearchProvider } from './context/SearchProvider';
@@ -27,7 +27,9 @@ import { RequestProvider } from './context/RequestProvider';
 import { CartProvider } from './context/CartProvider';
 import RequestFormModal from './components/RequestFormModal';
 import CartSheet from './components/CartSheet';
+import SearchSheet from './components/SearchSheet';
 import Cart from './pages/Cart';
+import SearchProducts from './components/SearchProducts';
 
 
 const Layout = () => {
@@ -40,7 +42,11 @@ const Layout = () => {
       <ScrollRestoration />
       <Outlet />
       <Footer />
-      <SearchModalOverlay />
+     
+      <SearchSheet>
+        <SearchItem />
+      </SearchSheet>
+
       <BottomSheet>
         <ProductDetail />
       </BottomSheet>
