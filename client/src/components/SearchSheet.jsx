@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react'
 import { useSearch } from '../lib/hooks/useSearch'
 
 const SearchSheet = ({ children}) => {
-    const [searchTerm, setSearchTerm] = useState('');
     const { isSearchOpen, closeSearch} = useSearch();
 
 
