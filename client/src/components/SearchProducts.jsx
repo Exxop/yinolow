@@ -66,13 +66,12 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
 
 
   return (
-    <div className='bg-white p-5 md:grid md:grid-cols-2'>
-    {/* <div className="w-full md:grid md:grid-cols-2 md:gap-5"> */}
-
-        {/* here  */}
-        <div>  
-             {/* Popular & Recent Searches */}
-            <div className='mt-2 md:mt-3 grid grid-cols-2 md:grid-cols-1 md:gap-7 pb-4 border-b border-gray-300'>
+    // <div className='bg-white p-5 md:grid md:grid-cols-3'>
+     <div className='bg-white pt-5'>
+    
+        {/* Popular & Recent Searches */}
+        {/* <div className='first-div hidden md:block md:col-span-1'>   */}
+            {/* <div className='mt-2 md:mt-3 grid grid-cols-2 md:grid-cols-1 md:gap-7 pb-4 border-b md:border-none border-gray-300'>
                 <div className='popular-searches'>
                     <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
                         Popular searches
@@ -109,18 +108,17 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
                         )}
                     </ul>
                 </div>
-            </div>  
-        </div>
+            </div>   */}
+        {/* </div> */}
 
-        {/* Product List */}
-        {/* Right column */}
-        {/* <div className='mt-4 md:mt-0'> */}
-        <div className='mt-4 md:mt-0'>
+        {/*Right column && Product List */}
+        {/* <div className='second-div mt-4 md:mt-0 md:col-span-3'> */}
+        <div className='second-div '>
 
             {/* Heading Section */}
             {isSearchEmpty ? (
                 // Trending Products 
-                <h3 className='font-proximanova text-black font-bold text-[12px] tracking-normal leading-1.5 uppercase'>
+                <h3 className='font-proximanova text-black font-bold sticky top-0 text-[11px] md:text-[11px] tracking-normal leading-1.5 uppercase'>
                 Trending Products
                 </h3>
             ) : hasResults ? (
@@ -144,8 +142,6 @@ const SearchProducts = ({ onProductClick, searchTerm, setSearchTerm }) => {
                 onProductClick={onProductClick}
                 isLoading={isLoading} // pass to show skeletons
             />
-           
-            
         </div>
     
     </div>
