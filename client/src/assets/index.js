@@ -34,6 +34,7 @@ export const products = [
     price: 60,
     defaultColor: "TACTICAL LOVE",
     size: ['S', 'M', 'L','XL'],
+    createdAt: "2025-08-05T12:00:00Z", // <-- Add this (ISO format preferred)
     material: [
       '85% Polyamide, 15% Spandex',
       'Hand to dry',
@@ -77,6 +78,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['XXL', 'S', 'L'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -133,6 +135,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['M', 'L','XL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -174,6 +177,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['L','XL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -224,6 +228,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'M','XL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -270,6 +275,7 @@ export const products = [
         // colors: ["Red", "Pink"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['L'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -321,6 +327,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'M'],
+        createdAt: "2025-03-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -373,6 +380,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'XL'],
+        createdAt: "2025-02-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -424,6 +432,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'M', 'L','XL', 'XXL'],
+        createdAt: "2025-01-09T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -489,6 +498,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['M', 'XL', 'XXL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -554,6 +564,7 @@ export const products = [
         // colors: ["Red", "Green", "Brown"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['M', 'L','XL','XXL'],
+        createdAt: "2025-04-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -619,6 +630,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'L'],
+        createdAt: "2025-04-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -684,6 +696,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['M', 'L',],
+        createdAt: "2025-07-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -750,6 +763,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S','L'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -814,6 +828,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -878,6 +893,7 @@ export const products = [
         // colors: ["Red", "Green"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['XL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -942,6 +958,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['M', 'L'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -1005,6 +1022,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S', 'L','XL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -1069,6 +1087,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: [ 'XXL','XL'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -1133,6 +1152,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['S'],
+        createdAt: "2025-07-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -1197,6 +1217,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['XL'],
+        createdAt: "2025-05-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -1261,6 +1282,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['XXL'],
+        createdAt: "2025-01-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
@@ -1325,6 +1347,7 @@ export const products = [
         // colors: ["Red", "Green", "Yellow", "Black", "Pink", "Blue"],
         // images: [woman3,woman1,collectionMenImage, woman1, woman3],
         size: ['M', 'L'],
+        createdAt: "2025-09-05T12:00:00Z", // <-- Add this (ISO format preferred)
         material: [
             '85% Polyamide, 15% Spandex',
             'We recommend washing inside-out on cold setting',
