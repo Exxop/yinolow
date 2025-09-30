@@ -15,6 +15,8 @@ import { useModal } from '../lib/hooks/useModal';
 import { showProductAddedToast } from '../lib/helpers/toastHelpers';
 import { useRequest } from '../lib/hooks/useRequest';
 import { isProductNew } from '../lib/helpers/dateHelpers';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../redux/cartReducer';
 
 
 
@@ -26,15 +28,18 @@ const NewProductCard = ({
     isLoading = false,
     grid = false,
 }) => {
+    const dispatch = useDispatch();
+    const { closeSheet } = useModal();
+    const { openRequest } = useRequest();
     const [isHovering, setIsHovering] = useState(false);
     const [hoverDressSizes, setHoverDressSizes] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [selectedSize, setSelectedSize] = useState(null);
     const [hoveredSize, setHoveredSize] = useState(null);
     const [selectedColorIndex, setSelectedColorIndex] = useState(0); // NEW
+    
 
-    const { closeSheet } = useModal();
-    const { openRequest } = useRequest();
+    
 
     const {
         name = '',
@@ -45,6 +50,10 @@ const NewProductCard = ({
         id = '',
         slug = ''
     } = product || {};
+
+    // Default selections
+    const [selectedColorCart, setSelectedColorCart] = useState(product.defaultColor || product.colors[0].name);
+    const [selectedSizeCart, setSelectedSizeCart] = useState(product.size[0]);
 
     const isNewProduct = isProductNew(product?.createdAt)
 
@@ -90,6 +99,22 @@ const NewProductCard = ({
             color: selectedColor.name,
         });
     };
+
+    const handleAddToCart = () => {
+      const selectedColorData = product.colors.find(c => c.name === selectedColorCart);
+
+    dispatch(addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: selectedColorData.images[0], // Use first image of selected color,
+      color: selectedColorCart,
+      size: selectedSizeCart,
+      quantity: 1
+    }));
+    };
+
+
 
 
     return (
@@ -308,10 +333,6 @@ const NewProductCard = ({
                               <button
                                 key={sizeOption}
                                 onClick={() => {
-                                    // setTimeout(() => {
-                                    //     setHoverDressSizes(false);
-                                    //     setIsHovering(false); 
-                                    // }, 1000)
 
                                     // Hide all hover-related states when a size is clicked
                                     setHoverDressSizes(false);
@@ -327,6 +348,8 @@ const NewProductCard = ({
                                         openRequest({ ...product, requestedSize: size });
                                         return;
                                     }
+
+                                    handleAddToCart();
 
                                     handleSizeSelect(size);
                                     setTimeout(() => setSelectedSize(null), 1000);
