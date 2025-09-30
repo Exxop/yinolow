@@ -18,10 +18,13 @@ import useOnScreenHook from '../lib/helpers/useOnScreenHook';
 import useIsMobile from "../lib/helpers/screenDetection"
 import { showProductAddedToast } from '../lib/helpers/toastHelpers';
 import { useModal } from '../lib/hooks/useModal';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../redux/cartReducer';
 
 
 const ProductDetail = () => {
   // --- ALL HOOKS MUST BE DECLARED AT THE TOP LEVEL, UNCONDITIONALLY ---
+  const dispatch = useDispatch();
   const { id } = useParams();
   const { selectedProduct, sheetOpen, openSheet } = useModal();
   const [activeTab, setActiveTab] = useState('recommended');
@@ -49,6 +52,26 @@ const ProductDetail = () => {
 
   // Conditionally access product.highlights. If product is undefined, highlights will be undefined.
   const highlights = product?.highlights;
+
+  // Default selections
+  const [selectedColorCart, setSelectedColorCart] = useState(product.defaultColor || product.colors[0].name);
+  const [selectedSizeCart, setSelectedSizeCart] = useState(product.size[0]);
+
+
+
+  const handleAddToCart = () => {
+      const selectedColorData = product.colors.find(c => c.name === selectedColorCart);
+
+    dispatch(addToCart({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: selectedColorData.images[0], // Use first image of selected color,
+      color: selectedColorCart,
+      size: selectedSizeCart,
+      quantity: 1
+    }));
+  };
 
 
   const renderContent = () => {
@@ -329,15 +352,6 @@ const ProductDetail = () => {
                         key={size}
                         onClick={() => isAvailable && setSelectedSize(size)}
                         disabled={!isAvailable}
-                        // className={`min-w-[3.5rem]
-                        //    sm:text-[10.5px] md:text-[11px] text-[12.5px] lg:text-[10px] font-inter font-semibold  uppercase overflow-hidden
-                        //   ml-0 lg:ml-0 mr-3.5 lg:mr-1 sm:mr-1 sm:mb-1 lg:mb-2 md:mr-1 rounded-[5px] transition-colors duration-100 cursor-pointer
-                        //   ${isAvailable 
-                        //     ? isSelected 
-                        //       ? 'bg-black text-white' 
-                        //       : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-80' 
-                        //     : 'text-gray-400 hover:bg-[rgba(13,13,13,0.1)] line-through '}
-                        // `}
                         className={`flex-1 sm:text-[10px] text-[10px] lg:text-[9px] font-roboto min-w-[60px] lg:min-w-[25px] min-h-[22px] border border-gray-200 uppercase overflow-hidden 
                           ${isAvailable 
                             ? isSelected
@@ -370,57 +384,22 @@ const ProductDetail = () => {
                       paddingY='py-[9px]'
                       // paddingY='py-[11.5px]'
                       onClick={() => {
-                        console.log('selected size')
-                        if (!selectedSize) return; 
+                        if (!selectedSize) return;  
+
+                        handleAddToCart();
                         
                         showProductAddedToast({
                           image: selectedColor?.images[0],
                           name: product.name,
                           size: selectedSize,
                           color: selectedColor?.name
-                        })
+                        });
                       }}
                   />
                   <button className='w-10 h-10 lg:w-11 lg:h-8.5 bg-black hover:opacity-80 flex items-center justify-center rounded-sm transition duration-500 cursor-pointer'>
                       <CiHeart className='text-white text-[28px] lg:text-[23px]'/>
                   </button>
                 </div>
-
-                {/* For Small screens -- Custome Button: fixed at bottom center */}
-                {/* {!isLargeScreen && (isMobile ? visible : true) && (
-                    <div 
-                    className={`hidden
-                      fixed bottom-7 left-1/2 transform -translate-x-1/2 w-full px-4 z-200
-                      lg:hidden flex justify-center
-                      transition-all duration-500 ease-in-out
-                      ${isMobiles && visible ? 'translate-y-0 opacity-100' : isMobiles ? 'translate-y-20 opacity-0 pointer-events-none' : ''}
-                    `}  
-                    >
-                      <CustomButton 
-                        text={`${selectedSize ? `Add  ${selectedSize}  To Bag` : 'Select Size'}`}  
-                        bgColor='bg-black' 
-                        textColor='text-white' 
-                        padding='py-3' 
-                        textSize='text-[15px]'
-                        minWidth='min-w-[360px] md:min-w-[400px]'
-                        paddingY='py-4 md:py-4.5'
-                        border='border-1'
-                        onClick={() => {
-                          if (!selectedSize) return; 
-                            // toast.error('Please select a size.');
-                          //   return;
-                          
-                          showProductAddedToast({
-                            image: product.images[0],
-                            name: product.name,
-                            size: selectedSize,
-                            color: selectedColor.name
-                          })
-                        }}
-                        
-                      />
-                    </div>
-                )} */}
 
                 <div className='w-full flex flex-col gap-5 font-roboto'>
                   <div className='productDirection flex font-roboto  border-t-1 border-gray-200'>
