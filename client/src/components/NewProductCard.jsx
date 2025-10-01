@@ -1,5 +1,3 @@
-
-// gemine
 import React, { useState } from 'react';
 // import { useNavigate } from 'react-router-dom';
 import { Skeleton } from "@mui/material";
@@ -37,7 +35,8 @@ const NewProductCard = ({
     const [selectedSize, setSelectedSize] = useState(null);
     const [hoveredSize, setHoveredSize] = useState(null);
     const [selectedColorIndex, setSelectedColorIndex] = useState(0); // NEW
-    
+    const [toastShown, setToastShown] = useState(false);
+
 
     
 
@@ -46,22 +45,18 @@ const NewProductCard = ({
         price = '',
         productLine ='',
         colors = [],
+        defaultColor='',
         size = [],
         id = '',
         slug = ''
-    } = product || {};
-
-    // Default selections
-    const [selectedColorCart, setSelectedColorCart] = useState(product.defaultColor || product.colors[0].name);
-    const [selectedSizeCart, setSelectedSizeCart] = useState(product.size[0]);
+    } = product || {}; 
 
     const isNewProduct = isProductNew(product?.createdAt)
 
     const selectedColor = colors[selectedColorIndex] || {};
     const selectedImages = selectedColor.images || [];
     const colorName = selectedColor.name || '';
-    // const colorCount = colors.length;
-    // const productLine = 
+    
 
     const allSizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
@@ -90,6 +85,10 @@ const NewProductCard = ({
     };
 
     const handleSizeSelect = (size) => {
+        if (toastShown) return; // 🚫 Prevent duplicate toasts
+
+        setToastShown(true); // ✅ Show only once per interaction
+
         setSelectedSize(size);
 
         showProductAddedToast({
@@ -98,22 +97,29 @@ const NewProductCard = ({
             size,
             color: selectedColor.name,
         });
+
+        // Reset after short delay
+        setTimeout(() => {
+            setToastShown(false);
+        }, 1000);
     };
 
-    const handleAddToCart = () => {
-      const selectedColorData = product.colors.find(c => c.name === selectedColorCart);
+    // handle Cart and toast nofification
+    const handleAddToCart = (colorName, size) => {
+        const selectedColorData = product.colors.find(c => c.name === colorName);
 
-    dispatch(addToCart({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      image: selectedColorData.images[0], // Use first image of selected color,
-      color: selectedColorCart,
-      size: selectedSizeCart,
-      quantity: 1
-    }));
+        handleSizeSelect(size);
+
+        dispatch(addToCart({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: selectedColorData?.images[0], // use image of selected color
+            color: colorName,
+            size,
+            quantity: 1
+        }));
     };
-
 
 
 
@@ -327,77 +333,68 @@ const NewProductCard = ({
 
                             const isSelected = selectedSize === sizeOption;
                             const isHovered = hoveredSize === sizeOption;
-                    
-                          
-                          return (
-                              <button
+
+                            return (
+                                <button
                                 key={sizeOption}
                                 onClick={() => {
-
-                                    // Hide all hover-related states when a size is clicked
-                                    setHoverDressSizes(false);
-                                    setIsHovering(false); 
-                                    setHoveredSize(null); // Clear individual size hover too
-                                    
-                                    // This check prevents any action on unavailable sizes
                                     if (!isAvailable) {
-                                    setHoverDressSizes(false);
-                                    setIsHovering(false);
-        
-                                    console.log(`Requesting notification for size ${size} of product ${name}`);
-                                        openRequest({ ...product, requestedSize: size });
-                                        return;
+                                    console.log(`Requesting notification for size ${sizeOption} of product ${name}`);
+                                    openRequest({ ...product, requestedSize: sizeOption });
+                                    return;
                                     }
 
-                                    handleAddToCart();
-
-                                    handleSizeSelect(size);
+                                    // handle cart and toast notify;
+                                    handleAddToCart(selectedColor.name, sizeOption);
+                                    
+                                    setHoveredSize(null);
+                                    setHoverDressSizes(false);
+                                    setIsHovering(false);
                                     setTimeout(() => setSelectedSize(null), 1000);
                                 }}
-                                    
                                 onMouseEnter={(e) => {
                                     e.stopPropagation();
-                                    console.log('Size button hovered:', size);
-                                    setHoveredSize(size);
+                                    setHoveredSize(sizeOption);
                                 }}
                                 onMouseLeave={(e) => {
                                     e.stopPropagation();
-                                    console.log('Size button hover left:', size);
                                     setHoveredSize(null);
                                 }}
-                                // The 'disabled' attribute has been removed from this line
                                 className={`ButtonSize w-8 h-8
-                                    
-                                    text-black font-inter font-extrabold text-opacity-[80] mt-1.5 mb-1.5 focus:outline-none transition-all ${hoverDressSizes ? 'inline-block opacity-100' : ''}
-                                ${isAvailable 
-                                    ? isSelected 
+                                    text-black font-inter font-extrabold text-opacity-[80] mt-1.5 mb-1.5 focus:outline-none transition-all
+                                    ${hoverDressSizes ? 'inline-block opacity-100' : ''}
+                                    ${
+                                    isAvailable 
+                                        ? isSelected 
                                         ? 'bg-black text-white cursor-pointer' 
-                                        : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] cursor-pointer' 
-                                    : `text-gray-400 hover:bg-[rgba(13,13,13,0.1)] cursor-pointer ${hoveredSize !== size ? 'line-through' : ''}`
-                                }
+                                        : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] cursor-pointer'
+                                        : `text-gray-400 hover:bg-[rgba(13,13,13,0.1)] cursor-pointer ${isHovered ? '' : 'line-through'}`
+                                    }
                                 `}
-                                aria-label={isAvailable ? `Select size ${size}` : `Notify me when size ${size} is available`}
-                              >
-                                  <span className="text-[10px] block leading-none w-full h-full flex items-center justify-center relative">
+                                aria-label={isAvailable ? `Select size ${sizeOption}` : `Notify me when size ${sizeOption} is available`}
+                                >
+                                <span className="text-[10px] block leading-none w-full h-full flex items-center justify-center relative">
+                                    {/* Main size label */}
                                     <span
-                                      className={`absolute transition-opacity duration-150 ${
+                                    className={`absolute transition-opacity duration-150 ${
                                         !isAvailable && isHovered ? 'opacity-0' : 'opacity-100'
-                                      } ${!isAvailable && !isHovered ? 'line-through' : ''}`}
+                                    } ${!isAvailable && !isHovered ? 'line-through' : ''}`}
                                     >
-                                      {size}
+                                    {sizeOption}
                                     </span>
-                    
+
+                                    {/* Bell icon on hover if unavailable */}
                                     <span
-                                      className={`absolute transition-opacity duration-150 ${
+                                    className={`absolute transition-opacity duration-150 ${
                                         !isAvailable && isHovered ? 'opacity-100' : 'opacity-0'
-                                      }`}
+                                    }`}
                                     >
-                                      <FaBell className="text-[11px] text-gray-600" />
+                                    <FaBell className="text-[11px] text-gray-600" />
                                     </span>
-                                  </span>
-                              </button>
-                          )
-                        })}
+                                </span>
+                                </button>
+                            );
+                        })};
                     </div>
                 </div>
 
