@@ -55,10 +55,11 @@ const ProductDetail = () => {
 
   // Default selections
   const [selectedColorCart, setSelectedColorCart] = useState(product.defaultColor || product.colors[0].name);
-  const [selectedSizeCart, setSelectedSizeCart] = useState(product.size[0]);
+  // const [selectedSizeCart, setSelectedSizeCart] = useState(product.size[0]);
 
 
 
+  // handle CartItem
   const handleAddToCart = () => {
       const selectedColorData = product.colors.find(c => c.name === selectedColorCart);
 
@@ -67,8 +68,8 @@ const ProductDetail = () => {
       name: product.name,
       price: product.price,
       image: selectedColorData.images[0], // Use first image of selected color,
-      color: selectedColorCart,
-      size: selectedSizeCart,
+      color: selectedColor?.name,
+      size: selectedSize,
       quantity: 1
     }));
   };
@@ -249,13 +250,6 @@ const ProductDetail = () => {
     .filter((p) => p.id && p.name && p.slug); // Ensure valid structure
    
 
-    // 
-    // useEffect(() => {
-    //   const observer = new IntersectionObserver(([entry]) => {
-    //     setVisible(entry.isIntersecting);
-    //   })
-    // })
-
     // const { data, loading, error } = useFetchHook(`https://api.escuelajs.co/api/v1/products/${id}`)
   return (
       <>
@@ -338,38 +332,34 @@ const ProductDetail = () => {
                     >
                       Size Guide
                     </button>
-                    
                   </div>
 
                   <div className='flex gap-[2px] w-full'>
                     {allSizes.map((size) => {
-                    const isAvailable = product.size.includes(size);
-                    const isSelected = selectedSize === size;
+                      const isAvailable = product.size.includes(size);
+                      const isSelected = selectedSize === size;
 
-                    return (
-                      <button
-                        // ref={setRef } w-12 h-12  lg:w-9 lg:h-9 sm:w-11 sm:h-11
-                        key={size}
-                        onClick={() => isAvailable && setSelectedSize(size)}
-                        disabled={!isAvailable}
-                        className={`flex-1 sm:text-[10px] text-[10px] lg:text-[9px] font-roboto min-w-[60px] lg:min-w-[25px] min-h-[22px] border border-gray-200 uppercase overflow-hidden 
-                          ${isAvailable 
-                            ? isSelected
-                              ? 'bg-black text-white cursor-pointer'
-                              : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-40 cursor-pointer'
-                              : 'text-gray-400 line-through cursor-not-allowed'
-                          }
-                          `}
-                      >
-                        {size}
-                      </button>
-                    );
-                    })}
+                      return (
+                        <button
+                          // ref={setRef } w-12 h-12  lg:w-9 lg:h-9 sm:w-11 sm:h-11
+                          key={size}
+                          onClick={() => isAvailable && setSelectedSize(size)}
+                          disabled={!isAvailable}
+                          className={`flex-1 sm:text-[10px] text-[10px] lg:text-[9px] font-roboto min-w-[60px] lg:min-w-[25px] min-h-[22px] border border-gray-200 uppercase overflow-hidden 
+                            ${isAvailable 
+                              ? isSelected
+                                ? 'bg-black text-white cursor-pointer'
+                                : 'bg-transparent text-black hover:bg-[rgba(13,13,13,0.25)] text-opacity-40 cursor-pointer'
+                                : 'text-gray-400 line-through cursor-not-allowed'
+                            }
+                            `}
+                        >
+                          {size}
+                        </button>
+                      );
+                    })};
                   </div>
-                 
-                  
                 </div>
-
 
                 {/* For large screens -- Custome Button: keep original placement */}
                 <div className='customButton mt-4 mb-3 w-full flex gap-1.5'>
@@ -469,7 +459,6 @@ const ProductDetail = () => {
           </div>
         </div>
       </>
-   
   )
 }
 
