@@ -8,16 +8,23 @@ import { IoSearch } from "react-icons/io5";
 import { PiBagSimpleBold } from "react-icons/pi";
 import { useSearch } from '../lib/hooks/useSearch';
 import { useCart } from '../lib/hooks/useCart';
+import { useSelector, useDispatch } from 'react-redux';
 // import { useSearch } from '../context/SearchContext';
 
 
 
 
 const Navbar = () => {
+  const dispatch = useDispatch();
   const { openSearch } = useSearch();
   const { openCart } = useCart();
   const [hovered, setHovered] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const cartItems = useSelector((state) => state.cart.cartItems);
+  
+  // const totalQuantity = cartItems.reduce((total, item) => total + item.quantity, 0);
+
 
   useEffect(() => {
     const handScroll = () => {
@@ -85,7 +92,7 @@ const Navbar = () => {
             onClick={openCart}
             >
               <PiBagSimpleBold  className={`font-inter font-extrabold text-xl ${(scrolled || hovered) ? 'text-black' : 'text-white'}`}/>
-              <span className='absolute right-0 top-1 text-[10px] text-black font-inter font-bold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-300 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>1</span>
+              <span className='absolute right-0 top-1 text-[10px] text-black font-inter font-bold rounded-full w-4.5 h-4.5 flex bg-white border !border-gray-300 items-center justify-center transform translate-x-1/3 translate-y-[5px]'>{cartItems.length}</span>
             </div>
           </div>
         </nav>
