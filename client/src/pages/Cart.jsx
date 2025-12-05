@@ -39,12 +39,10 @@ const Cart = () => {
   return (
     <div className=''>
      
-      <div className='flex-col items-center justify-center text-center block lg:hidden py-4 border-b border-gray-300'>
-        <p className='text-[11px] font-proximanova font-bold leading-3 '>YOUR BAG</p>
-      </div>
+      
 
 
-      <div className='flex flex-col-reverse lg:flex-row lg:h-screen  lg:overflow-hidden'>
+      <div className='flex flex-col-reverse lg:flex-row lg:h-screen overflow-y-auto lg:overflow-x-hidden'>
 
         {/* Recommended/Recently Viewed products  */}
         <div className='recommeded-div pt-2 lg:w-2/3 w-full lg:overflow-y-auto'>
@@ -68,10 +66,9 @@ const Cart = () => {
         </div>
 
 
-
-        <div className='cart-bag w-full min-h-[70vh] md:min-h-[80vh] p-2 lg:w-1/3 border-b lg:border-b-0 lg:border-l border-gray-300'>
-          {cartItems.length === 0 ? (
-            <div className='flex flex-col items-center justify-center text-center'>
+        <>
+          {cartItems.length === 0 ? (          
+            <div className='cart-empty flex flex-col items-center justify-center text-center w-full min-h-[70vh] md:min-h-[80vh] lg:w-1/3 border-b lg:border-b-0 lg:border-l border-gray-300'>
               <p className='font-proximanova font-bold text-[12px] opacity-78 uppercase'>Your BAG IS EMPTY</p>
               <p className='text-[9px] font-bold font-inter text-black opacity-70 mt-2.5'>Give your bag some love!</p>
               <div className='flex flex-col justify-center items-center gap-2 mt-5 w-41 md:w-45'>
@@ -80,49 +77,58 @@ const Cart = () => {
               </div>
             </div>
           ) : (
-            cartItems.map((item) => (
-              <div key={item.uniqueItemId} className='mb-4'>
-                <div className='flex flex-row justify-start gap-2'>
-                  <img src={item.image} className='w-30 md:w-35 h-40 object-cover' alt={item.name} />
-                  <div className='product-details p-0'>
-                    <p className='text-[12px] font-proximanova opacity-79 uppercase'>{item.name}</p>
-                    <p className='font-inter text-[10px] mt-1 opacity-50'>{item.color} . {item.size}</p>
-                    <span className='text-[12px] font-proximanova mt-1.5'>${item.price}</span>
-                  </div>
-                </div>
-
-                <div className='flex justify-between items-center mt-2 border-b pb-2 border-gray-300'>
-                  <button
-                    className='font-inter text-[11px] font-medium border-[0.1px] border-gray-300 px-3 py-1 rounded-full capitalize'
-                    onClick={() => dispatch(removeItem(item.uniqueItemId))}
-                  >
-                    Delete
-                  </button>
-
-                  <div className='flex justify-between items-center py-1 px-3 w-25 border border-gray-300 rounded-full'>
-                    <button
-                      className='text-[12px]'
-                      onClick={() =>
-                        dispatch(updateQuantity({ uniqueItemId: item.uniqueItemId, quantity: item.quantity - 1 }))
-                      }
-                    >
-                      <FaMinus />
-                    </button>
-                    <p className='text-[12px]'>{item.quantity}</p>
-                    <button
-                      className='text-[12px]'
-                      onClick={() =>
-                        dispatch(updateQuantity({ uniqueItemId: item.uniqueItemId, quantity: item.quantity + 1 }))
-                      }
-                    >
-                      <FaPlus />
-                    </button>
-                  </div>
-                </div>
+            <div className="cart-wrapper lg:w-1/3 lg:border-l border-gray-300 lg:overflow-y-auto">
+              <div className='flex-col sticky top-0 bg-white z-100 items-center justify-center text-center block py-4 border-b border-gray-300'>
+                <p className='text-[11px] font-proximanova font-bold leading-3'>YOUR BAG</p>
               </div>
-            ))
+
+              {cartItems.map((item) => (
+                
+
+                  <div key={item.uniqueItemId} className="cart-item flex flex-col w-full p-2  ">
+                    <div className='flex flex-row justify-start gap-2'>
+                      <img src={item.image} className='w-30 md:w-35 h-40 object-cover' alt={item.name} />
+                      <div className='product-details p-0'>
+                        <p className='text-[12px] font-proximanova opacity-79 uppercase'>{item.name}</p>
+                        <p className='font-inter text-[10px] mt-1 opacity-50'>{item.color} . {item.size}</p>
+                        <span className='text-[12px] font-proximanova mt-1.5'>${item.price}</span>
+                      </div>
+                    </div>
+
+                    <div className='flex justify-between items-center mt-2 border-b pb-2 border-gray-300'>
+                      <button
+                        className='font-inter text-[11px] font-medium border-[0.1px] border-gray-300 px-3 py-1 rounded-full capitalize'
+                        onClick={() => dispatch(removeItem(item.uniqueItemId))}
+                      >
+                        Delete
+                      </button>
+
+                      <div className='flex justify-between items-center py-1 px-3 w-25 border border-gray-300 rounded-full'>
+                        <button
+                          className='text-[12px]'
+                          onClick={() =>
+                            dispatch(updateQuantity({ uniqueItemId: item.uniqueItemId, quantity: item.quantity - 1 }))
+                          }
+                        >
+                          <FaMinus />
+                        </button>
+                        <p className='text-[12px]'>{item.quantity}</p>
+                        <button
+                          className='text-[12px]'
+                          onClick={() =>
+                            dispatch(updateQuantity({ uniqueItemId: item.uniqueItemId, quantity: item.quantity + 1 }))
+                          }
+                        >
+                          <FaPlus />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+              
+              ))}
+            </div>
           )}
-        </div>
+        </>
 
 
 
